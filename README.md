@@ -27,6 +27,15 @@ $accordtale 以下の要件メモから、このリポジトリのParent Issue�
 
 `accordtale` は、タイトル案とMermaidシーケンス図付きのMarkdown本文案を提示します。起草に必要な手順はSkill内に記載しています。
 
+## Sub-issueの本文案を作る
+
+[accordsubtale](skills/accordsubtale/SKILL.md) は、`accordtale` で整理・合意したParent Issueを受け取り、レビュー可能な作業への分割案と、各Sub-issueのタイトル・Markdown本文案を提示します。起草に必要な手順はSkill内に記載しています。
+
+```text
+$accordsubtale このParent Issueをレビュー可能な単位に分割し、Sub-issueの本文案を作ってください。
+<Parent IssueのURL・番号、または本文>
+```
+
 ## 開発プロセスとSkillの更新
 
 開発プロセスの正本は `docs/workflow.md` です。
