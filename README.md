@@ -15,4 +15,21 @@ myriadtaleは、AIを利用した開発のためのSkills、Hooks、テンプレ
 
 2. 開発を始める前に、人間とAIの両方が [開発プロセス](docs/workflow.md) を確認します。
 
-SkillsとHooksの導入手順は、リポジトリに追加する段階で記載します。
+## Parent Issueの本文案を作る
+
+日常のParent Issue起草には [accordtale](skills/accordtale/SKILL.md) を使います。開発フロー全体やルールの確認には [開発プロセス](docs/workflow.md) を参照します。
+
+このリポジトリでCodexを開き、要件メモとともに次のように依頼します。
+
+```text
+$accordtale 以下の要件メモから、このリポジトリのParent Issue本文案を作ってください。
+```
+
+`accordtale` は、タイトル案とMermaidシーケンス図付きのMarkdown本文案を提示します。起草に必要な手順はSkill内に記載しています。
+
+## 開発プロセスとSkillの更新
+
+開発プロセスの正本は `docs/workflow.md` です。
+
+- `docs/workflow.md` を変更したときは、影響するSkillの手順も更新します。
+- Skillを変更したときは、開発プロセスへの影響を確認し、共通ルールが変わる場合は `docs/workflow.md` に反映します。
