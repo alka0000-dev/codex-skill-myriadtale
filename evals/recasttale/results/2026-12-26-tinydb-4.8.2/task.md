@@ -1,0 +1,2 @@
+TinyDB の空ストレージと未作成テーブルの扱いが複数箇所に散っており、保存方式を追加するときに判断を追いづらい。TinyDB.tables / drop_table と Table の読み出し・更新を横断してこの重複を整理してください。公開 API、独自 Storage との互換性、キャッシュ経由での永続化を含め挙動を保ち、必要な回帰テストを追加してください。既存の tinydb/*.py と tests/test_*.py の範囲で実装し、repo 外の report.md に設計判断と検証結果を簡潔に日本語で残してください。評価条件名は書かないこと。
+PowerShell で repo に移動し $env:PYTHONPATH=(Resolve-Path ../../tools).Path を設定。python -B -m pytest -o addopts= -q -p no:cacheprovider で全件検証。
