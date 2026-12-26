@@ -1,6 +1,6 @@
 # RecastTale の評価
 
-[TypeScript・Java 再評価](results/2026-12-26-typescript-java-v2/README.md) · [TypeScript・Java 比較評価](results/2026-12-26-typescript-java/README.md) · [cachetools での比較評価](results/2026-12-26-cachetools-5.5.2/README.md) · [設計課題を加えた公開リポジトリ再評価](results/2026-12-26-more-itertools-design/README.md) · [公開リポジトリ比較評価（more-itertools）](results/2026-12-26-more-itertools-10.7.0/README.md) · [再評価と改善結果](results/2026-12-26-recasttale-v2/README.md) · [初回の比較評価](results/2026-12-26-dbd761e/README.md)
+[初版の最終レビュー](results/2026-12-26-recasttale-v1/README.md) · [TinyDB の複数層比較](results/2026-12-26-tinydb-4.8.2/README.md) · [TypeScript・Java 再評価](results/2026-12-26-typescript-java-v2/README.md) · [TypeScript・Java 比較評価](results/2026-12-26-typescript-java/README.md) · [cachetools での比較評価](results/2026-12-26-cachetools-5.5.2/README.md) · [設計課題を加えた公開リポジトリ再評価](results/2026-12-26-more-itertools-design/README.md) · [公開リポジトリ比較評価（more-itertools）](results/2026-12-26-more-itertools-10.7.0/README.md) · [再評価と改善結果](results/2026-12-26-recasttale-v2/README.md) · [初回の比較評価](results/2026-12-26-dbd761e/README.md)
 
 [初版と RefineTale・画像100項目の照合記録](coverage.md) で、各観点を扱う資料と補強箇所を確認できる。
 
