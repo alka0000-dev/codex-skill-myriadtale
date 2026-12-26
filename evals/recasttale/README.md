@@ -1,5 +1,7 @@
 # RecastTale の評価
 
+[TypeScript・Java 比較評価](results/2026-12-26-typescript-java/README.md) · [cachetools での比較評価](results/2026-12-26-cachetools-5.5.2/README.md) · [設計課題を加えた公開リポジトリ再評価](results/2026-12-26-more-itertools-design/README.md) · [公開リポジトリ比較評価（more-itertools）](results/2026-12-26-more-itertools-10.7.0/README.md) · [再評価と改善結果](results/2026-12-26-recasttale-v2/README.md) · [初回の比較評価](results/2026-12-26-dbd761e/README.md)
+
 [初版と RefineTale・画像100項目の照合記録](coverage.md) で、各観点を扱う資料と補強箇所を確認できる。
 
 各ケースで入力を別々の一時ディレクトリに保存し、新しいセッションに Skill のパス、対象ファイルと依頼文だけを渡す。評価者は実行後に差分と回答を確認する。実行した検証と、回答で提案された検証を分けて記録する。
