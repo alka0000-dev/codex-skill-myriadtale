@@ -1,0 +1,210 @@
+diff --git a/src/Semaphore.ts b/src/Semaphore.ts
+index b912f2d..e9cdd32 100644
+--- a/src/Semaphore.ts
++++ b/src/Semaphore.ts
+@@ -26,12 +26,12 @@ class Semaphore implements SemaphoreInterface {
+ 
+         return new Promise((resolve, reject) => {
+             const task: QueueEntry = { resolve, reject, weight, priority };
+-            const i = findIndexFromEnd(this._queue, (other) => priority <= other.priority);
+-            if (i === -1 && weight <= this._value) {
++            const index = insertionIndex(this._queue, priority);
++            if (index === 0 && weight <= this._value) {
+                 // Needs immediate dispatch, skip the queue
+                 this._dispatchItem(task);
+             } else {
+-                this._queue.splice(i + 1, 0, task);
++                this._queue.splice(index, 0, task);
+             }
+         });
+     }
+@@ -139,17 +139,16 @@ class Semaphore implements SemaphoreInterface {
+ }
+ 
+ function insertSorted<T extends Priority>(a: T[], v: T) {
+-    const i = findIndexFromEnd(a, (other) => v.priority <= other.priority);
+-    a.splice(i + 1, 0, v);
++    a.splice(insertionIndex(a, v.priority), 0, v);
+ }
+ 
+-function findIndexFromEnd<T>(a: T[], predicate: (e: T) => boolean): number {
+-    for (let i = a.length - 1; i >= 0; i--) {
+-        if (predicate(a[i])) {
+-            return i;
++function insertionIndex(queue: Priority[], priority: number): number {
++    for (let i = queue.length - 1; i >= 0; i--) {
++        if (priority <= queue[i].priority) {
++            return i + 1;
+         }
+     }
+-    return -1;
++    return 0;
+ }
+ 
+ export default Semaphore;
+diff --git a/src/withTimeout.ts b/src/withTimeout.ts
+index 77e232f..c0919d8 100644
+--- a/src/withTimeout.ts
++++ b/src/withTimeout.ts
+@@ -6,18 +6,18 @@ import SemaphoreInterface from './SemaphoreInterface';
+ export function withTimeout(mutex: MutexInterface, timeout: number, timeoutError?: Error): MutexInterface;
+ export function withTimeout(semaphore: SemaphoreInterface, timeout: number, timeoutError?: Error): SemaphoreInterface;
+ export function withTimeout(sync: MutexInterface | SemaphoreInterface, timeout: number, timeoutError = E_TIMEOUT): any {
++    function lockArguments(weightOrPriority?: number, priority?: number): [number | undefined, number?] {
++        if (!isSemaphore(sync)) return [weightOrPriority];
++
++        if (weightOrPriority !== undefined && weightOrPriority <= 0) {
++            throw new Error(`invalid weight ${weightOrPriority}: must be positive`);
++        }
++        return [weightOrPriority, priority];
++    }
++
+     return {
+         acquire: (weightOrPriority?: number, priority?: number): Promise<MutexInterface.Releaser | [number, SemaphoreInterface.Releaser]> => {
+-            let weight: number | undefined;
+-            if (isSemaphore(sync)) {
+-                weight = weightOrPriority;
+-            } else {
+-                weight = undefined;
+-                priority = weightOrPriority;
+-            }
+-            if (weight !== undefined && weight <= 0) {
+-                throw new Error(`invalid weight ${weight}: must be positive`);
+-            }
++            const args = lockArguments(weightOrPriority, priority);
+ 
+             return new Promise(async (resolve, reject) => {
+                 let isTimeout = false;
+@@ -28,10 +28,7 @@ export function withTimeout(sync: MutexInterface | SemaphoreInterface, timeout:
+                 }, timeout);
+ 
+                 try {
+-                    const ticket = await (isSemaphore(sync)
+-                        ? sync.acquire(weight, priority)
+-                        : sync.acquire(priority)
+-                    );
++                    const ticket = await sync.acquire(...args);
+                     if (isTimeout) {
+                         const release = Array.isArray(ticket) ? ticket[1] : ticket;
+ 
+@@ -79,23 +76,11 @@ export function withTimeout(sync: MutexInterface | SemaphoreInterface, timeout:
+         },
+ 
+         waitForUnlock: (weightOrPriority?: number, priority?: number): Promise<void> => {
+-            let weight: number | undefined;
+-            if (isSemaphore(sync)) {
+-                weight = weightOrPriority;
+-            } else {
+-                weight = undefined;
+-                priority = weightOrPriority;
+-            }
+-            if (weight !== undefined && weight <= 0) {
+-                throw new Error(`invalid weight ${weight}: must be positive`);
+-            }
++            const args = lockArguments(weightOrPriority, priority);
+ 
+             return new Promise((resolve, reject) => {
+                 const handle = setTimeout(() => reject(timeoutError), timeout);
+-                (isSemaphore(sync)
+-                    ? sync.waitForUnlock(weight, priority)
+-                    : sync.waitForUnlock(priority)
+-                ).then(() => {
++                sync.waitForUnlock(...args).then(() => {
+                     clearTimeout(handle);
+                     resolve();
+                 });
+diff --git a/test/semaphoreSuite.ts b/test/semaphoreSuite.ts
+index c75a179..7eba0b2 100644
+--- a/test/semaphoreSuite.ts
++++ b/test/semaphoreSuite.ts
+@@ -75,6 +75,24 @@ export const semaphoreSuite = (factory: (maxConcurrency: number, err?: Error) =>
+         assert.deepStrictEqual(values, [0, +1, -1]);
+     });
+ 
++    test('acquire and waitForUnlock preserve FIFO within each priority', async () => {
++        const [, release] = await semaphore.acquire(2);
++        const acquired: number[] = [];
++        const notified: number[] = [];
++        [1, 0, 1, 2].forEach((priority, index) => {
++            semaphore.acquire(2, priority).then(([, unlock]) => {
++                acquired.push(index);
++                unlock();
++            });
++            semaphore.waitForUnlock(2, priority).then(() => notified.push(index));
++        });
++
++        release();
++        await clock.tickAsync(0);
++        assert.deepStrictEqual(acquired, [3, 0, 2, 1]);
++        assert.deepStrictEqual(notified, [3, 0, 2, 1]);
++    });
++
+     test('acquire allows light high-priority tasks to skip the line', async () => {
+         let executed = false;
+         semaphore.acquire(3, 0);
+@@ -585,15 +603,16 @@ export const semaphoreSuite = (factory: (maxConcurrency: number, err?: Error) =>
+         assert.strictEqual(flag, true);
+     });
+ 
+-    test('trying to acquire with a negative weight throws', () => {
+-        assert.throws(() => semaphore.acquire(-1));
++    test('invalid weights throw synchronously before scheduling timeouts', () => {
++        for (const weight of [0, -1]) {
++            const error = new Error(`invalid weight ${weight}: must be positive`);
++            assert.throws(() => semaphore.acquire(weight, 2), error);
++            assert.throws(() => semaphore.waitForUnlock(weight, 2), error);
++        }
++        assert.strictEqual(clock.countTimers(), 0);
+     });
+ 
+     test('trying to release with a negative weight throws', () => {
+         assert.throws(() => semaphore.release(-1));
+     });
+-
+-    test('trying to waitForUnlock with a negative weight throws', () => {
+-        assert.throws(() => semaphore.waitForUnlock(-1));
+-    });
+ };
+diff --git a/test/withTimeout.ts b/test/withTimeout.ts
+index 1603655..6167077 100644
+--- a/test/withTimeout.ts
++++ b/test/withTimeout.ts
+@@ -12,6 +12,38 @@ import { semaphoreSuite } from './semaphoreSuite';
+ import { withTimeout } from '../src/withTimeout';
+ 
+ suite('withTimeout', () => {
++    test('forwards negative priority as the only mutex argument', async () => {
++        const mutex = new Mutex();
++        const calls: Array<Array<number | undefined>> = [];
++        mutex.acquire = async (...args) => {
++            calls.push(args);
++            return () => undefined;
++        };
++        mutex.waitForUnlock = async (...args) => { calls.push(args); };
++        const wrapped = withTimeout(mutex, 100);
++
++        await wrapped.acquire(-2);
++        await wrapped.waitForUnlock(-2);
++        assert.deepStrictEqual(calls, [[-2], [-2]]);
++    });
++
++    test('forwards optional weight and explicit priority to both semaphore operations', async () => {
++        const semaphore = new Semaphore(1);
++        const calls: Array<Array<number | undefined>> = [];
++        semaphore.acquire = async (...args) => {
++            calls.push(args);
++            return [1, () => undefined];
++        };
++        semaphore.waitForUnlock = async (...args) => { calls.push(args); };
++        const wrapped = withTimeout(semaphore, 100);
++
++        await wrapped.acquire(undefined, -2);
++        await wrapped.waitForUnlock(undefined, -2);
++        await wrapped.acquire(2, 0);
++        await wrapped.waitForUnlock(2, 0);
++        assert.deepStrictEqual(calls, [[undefined, -2], [undefined, -2], [2, 0], [2, 0]]);
++    });
++
+     suite('Mutex', () => {
+         suite('timeout behavior', () => {
+             let clock: InstalledClock;

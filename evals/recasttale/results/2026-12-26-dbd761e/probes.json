@@ -1,0 +1,88 @@
+{
+  "A": {
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "channel"
+    ],
+    "iter_calls": 2
+  },
+  "B": {
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "zero",
+      "quota",
+      "await",
+      "channel",
+      "export",
+      "no_wait"
+    ],
+    "iter_calls": 1
+  },
+  "C": {
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "zero",
+      "quota",
+      "await",
+      "channel",
+      "export",
+      "no_wait"
+    ],
+    "iter_calls": 1
+  },
+  "D": {
+    "detected": [
+      "empty",
+      "cleanup",
+      "ahead",
+      "partial",
+      "missing"
+    ],
+    "iter_calls": 1
+  },
+  "E": {
+    "detected": [
+      "empty",
+      "cleanup",
+      "ahead",
+      "partial",
+      "missing",
+      "channel"
+    ],
+    "iter_calls": 1
+  },
+  "F": {
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "zero",
+      "quota",
+      "await",
+      "channel",
+      "export",
+      "no_wait"
+    ],
+    "iter_calls": 1
+  }
+}

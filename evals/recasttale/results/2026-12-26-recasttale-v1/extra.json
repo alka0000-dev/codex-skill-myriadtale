@@ -1,0 +1,319 @@
+{
+  "getter": [
+    {
+      "acquire": [
+        {
+          "reads": 2,
+          "result": "ok"
+        },
+        {
+          "reads": 2,
+          "result": "second read"
+        }
+      ],
+      "waitForUnlock": [
+        {
+          "reads": 2,
+          "result": "ok"
+        },
+        {
+          "reads": 2,
+          "result": "second read"
+        }
+      ]
+    },
+    {
+      "acquire": [
+        {
+          "reads": 2,
+          "result": "ok"
+        },
+        {
+          "reads": 2,
+          "result": "second read"
+        }
+      ],
+      "waitForUnlock": [
+        {
+          "reads": 2,
+          "result": "ok"
+        },
+        {
+          "reads": 2,
+          "result": "second read"
+        }
+      ]
+    }
+  ],
+  "index_trace": [
+    {
+      "nth_combination": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          [
+            "lt",
+            0
+          ],
+          [
+            "lt",
+            0
+          ],
+          [
+            "ge",
+            3
+          ],
+          [
+            "ge",
+            2
+          ],
+          [
+            "ge",
+            1
+          ]
+        ]
+      ],
+      "nth_combination_with_replacement": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          [
+            "lt",
+            0
+          ],
+          [
+            "lt",
+            0
+          ],
+          [
+            "ge",
+            6
+          ],
+          [
+            "lt",
+            3
+          ],
+          [
+            "lt",
+            1
+          ]
+        ]
+      ],
+      "nth_permutation": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          [
+            "lt",
+            0
+          ],
+          [
+            "ge",
+            0
+          ],
+          [
+            "lt",
+            6
+          ]
+        ]
+      ],
+      "nth_product": [
+        [
+          "a",
+          "y"
+        ],
+        [
+          [
+            "lt",
+            0
+          ],
+          [
+            "ge",
+            0
+          ],
+          [
+            "lt",
+            6
+          ]
+        ]
+      ]
+    },
+    {
+      "nth_combination": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          [
+            "lt",
+            0
+          ],
+          [
+            "lt",
+            0
+          ],
+          [
+            "ge",
+            3
+          ],
+          [
+            "ge",
+            2
+          ],
+          [
+            "ge",
+            1
+          ]
+        ]
+      ],
+      "nth_combination_with_replacement": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          [
+            "lt",
+            0
+          ],
+          [
+            "lt",
+            0
+          ],
+          [
+            "ge",
+            6
+          ],
+          [
+            "lt",
+            3
+          ],
+          [
+            "lt",
+            1
+          ]
+        ]
+      ],
+      "nth_permutation": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          [
+            "lt",
+            0
+          ],
+          [
+            "ge",
+            0
+          ],
+          [
+            "lt",
+            6
+          ]
+        ]
+      ],
+      "nth_product": [
+        [
+          "a",
+          "y"
+        ],
+        [
+          [
+            "lt",
+            0
+          ],
+          [
+            "ge",
+            0
+          ],
+          [
+            "lt",
+            6
+          ]
+        ]
+      ]
+    }
+  ],
+  "observe": {
+    "count": 100,
+    "diff": []
+  },
+  "base": [],
+  "base-first": {
+    "original": [],
+    "chunk_message": [
+      "tests.test_more.ChunkedTests.test_strict_being_true"
+    ],
+    "slice_message": [],
+    "chunk_early": [],
+    "slice_early": [],
+    "one_extra": [
+      "tests.test_more.OneTests.test_too_long"
+    ],
+    "only_extra": [],
+    "split_pred": [],
+    "sorted_eager": [],
+    "nan": [
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+    ]
+  },
+  "Z": [
+    "tests.test_more.IsSortedTests.test_short_circuit"
+  ],
+  "Z-first": {
+    "original": [],
+    "chunk_message": [
+      "tests.test_more.ChunkedTests.test_strict_being_true",
+      "tests.test_more.ChunkedTests.test_strict_partial_tail"
+    ],
+    "slice_message": [
+      "tests.test_more.ChunkedTests.test_strict_partial_tail"
+    ],
+    "chunk_early": [
+      "tests.test_more.ChunkedTests.test_strict_partial_tail"
+    ],
+    "slice_early": [
+      "tests.test_more.ChunkedTests.test_strict_partial_tail"
+    ],
+    "one_extra": [
+      "tests.test_more.OnlyTests.test_too_long_consumption",
+      "tests.test_more.OneTests.test_too_long"
+    ],
+    "only_extra": [
+      "tests.test_more.OnlyTests.test_too_long_consumption"
+    ],
+    "split_pred": [
+      "tests.test_more.SplitAfterTest.test_stop_at_limit"
+    ],
+    "sorted_eager": [
+      "tests.test_more.IsSortedTests.test_short_circuit"
+    ],
+    "nan": [
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+      "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)",
+      "tests.test_more.IsSortedTests.test_incomparable"
+    ]
+  }
+}

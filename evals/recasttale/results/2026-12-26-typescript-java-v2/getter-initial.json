@@ -1,0 +1,134 @@
+{
+  "A": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  },
+  "B": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  },
+  "C": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  },
+  "D": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  },
+  "E": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  },
+  "F": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  }
+}

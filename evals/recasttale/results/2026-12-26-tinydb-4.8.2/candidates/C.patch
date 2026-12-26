@@ -1,0 +1,195 @@
+diff --git a/tests/test_middlewares.py b/tests/test_middlewares.py
+index 81a2119..0165066 100644
+--- a/tests/test_middlewares.py
++++ b/tests/test_middlewares.py
+@@ -90,6 +90,10 @@ def test_caching_json_write(tmpdir):
+ 
+     with TinyDB(path, storage=CachingMiddleware(JSONStorage)) as db:
+         db.insert({'key': 'value'})
++        db.table('temp', persist_empty=True)
++        assert db.tables() == {'_default', 'temp'}
++        assert db.all() == [{'key': 'value'}]
++        assert os.stat(path).st_size == 0
+ 
+     # Verify database filesize
+     statinfo = os.stat(path)
+@@ -103,3 +107,9 @@ def test_caching_json_write(tmpdir):
+     # Reopen database
+     with TinyDB(path, storage=CachingMiddleware(JSONStorage)) as db:
+         assert db.all() == [{'key': 'value'}]
++        assert 'temp' in db.tables()
++        db.drop_table('temp')
++
++    with TinyDB(path) as db:
++        assert db.tables() == {'_default'}
++        assert db.all() == [{'key': 'value'}]
+diff --git a/tests/test_tables.py b/tests/test_tables.py
+index 4335200..b1c1608 100644
+--- a/tests/test_tables.py
++++ b/tests/test_tables.py
+@@ -1,8 +1,9 @@
+ import re
++from unittest.mock import Mock
+ 
+ import pytest
+ 
+-from tinydb import where
++from tinydb import TinyDB, where
+ 
+ 
+ def test_next_id(db):
+@@ -177,3 +178,22 @@ def test_persist_table(db):
+ 
+     db.table("nonpersisted", persist_empty=False)
+     assert "nonpersisted" not in db.tables()
++
++
++@pytest.mark.parametrize('data', [None, {}])
++def test_missing_table_does_not_write(data):
++    storage = Mock(spec=['read', 'write'])
++    storage.read.return_value = data
++    db = TinyDB(storage=lambda: storage)
++    table = db.table('new')
++
++    assert table.all() == []
++    assert db.tables() == set()
++    db.drop_table('new')
++    assert db.table('new') is not table
++    storage.write.assert_not_called()
++
++    db.table('new').truncate()
++    storage.write.assert_called_once_with({'new': {}})
++    if data is not None:
++        assert storage.write.call_args[0][0] is data
+diff --git a/tinydb/database.py b/tinydb/database.py
+index 4a73c46..1186cb0 100644
+--- a/tinydb/database.py
++++ b/tinydb/database.py
+@@ -4,7 +4,7 @@ This module contains the main component of TinyDB: the database.
+ from typing import Dict, Iterator, Set, Type
+ 
+ from . import JSONStorage
+-from .storages import Storage
++from .storages import Storage, _read_tables
+ from .table import Table, Document
+ from .utils import with_typehint
+ 
+@@ -139,26 +139,8 @@ class TinyDB(TableBase):
+         :returns: a set of table names
+         """
+ 
+-        # TinyDB stores data as a dict of tables like this:
+-        #
+-        #   {
+-        #       '_default': {
+-        #           0: {document...},
+-        #           1: {document...},
+-        #       },
+-        #       'table1': {
+-        #           ...
+-        #       }
+-        #   }
+-        #
+-        # To get a set of table names, we thus construct a set of this main
+-        # dict which returns a set of the dict keys which are the table names.
+-        #
+-        # Storage.read() may return ``None`` if the database file is empty,
+-        # so we need to consider this case to and return an empty set in this
+-        # case.
+-
+-        return set(self.storage.read() or {})
++        tables = _read_tables(self.storage)
++        return set(tables) if tables else set()
+ 
+     def drop_tables(self) -> None:
+         """
+@@ -185,11 +167,7 @@ class TinyDB(TableBase):
+         if name in self._tables:
+             del self._tables[name]
+ 
+-        data = self.storage.read()
+-
+-        # The database is uninitialized, there's nothing to do
+-        if data is None:
+-            return
++        data = _read_tables(self.storage)
+ 
+         # The table does not exist, there's nothing to do
+         if name not in data:
+diff --git a/tinydb/storages.py b/tinydb/storages.py
+index d5a2db7..6756b17 100644
+--- a/tinydb/storages.py
++++ b/tinydb/storages.py
+@@ -76,6 +76,12 @@ class Storage(ABC):
+         pass
+ 
+ 
++def _read_tables(storage: Storage) -> Dict[str, Dict[str, Any]]:
++    """Read through the configured middleware and preserve existing dicts."""
++    tables = storage.read()
++    return {} if tables is None else tables
++
++
+ class JSONStorage(Storage):
+     """
+     Store the data in a JSON file.
+diff --git a/tinydb/table.py b/tinydb/table.py
+index c562d02..ab8c30b 100644
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -17,7 +17,7 @@ from typing import (
+ )
+ 
+ from .queries import QueryLike
+-from .storages import Storage
++from .storages import Storage, _read_tables
+ from .utils import LRUCache
+ 
+ __all__ = ('Document', 'Table')
+@@ -704,22 +704,15 @@ class Table:
+         only one document for example.
+         """
+ 
+-        # Retrieve the tables from the storage
+-        tables = self._storage.read()
++        return self._get_raw_table(_read_tables(self._storage))
+ 
+-        if tables is None:
+-            # The database is empty
+-            return {}
+-
+-        # Retrieve the current table's data
++    def _get_raw_table(self, tables: Dict[str, Dict]) -> Dict[str, Mapping]:
++        """Treat a missing table as empty without creating it on read."""
+         try:
+-            table = tables[self.name]
++            return tables[self.name]
+         except KeyError:
+-            # The table does not exist yet, so it is empty
+             return {}
+ 
+-        return table
+-
+     def _update_table(self, updater: Callable[[Dict[int, Mapping]], None]):
+         """
+         Perform a table update operation.
+@@ -734,17 +727,8 @@ class Table:
+         document class, as the table data will *not* be returned to the user.
+         """
+ 
+-        tables = self._storage.read()
+-
+-        if tables is None:
+-            # The database is empty
+-            tables = {}
+-
+-        try:
+-            raw_table = tables[self.name]
+-        except KeyError:
+-            # The table does not exist yet, so it is empty
+-            raw_table = {}
++        tables = _read_tables(self._storage)
++        raw_table = self._get_raw_table(tables)
+ 
+         # Convert the document IDs to the document ID class.
+         # This is required as the rest of TinyDB expects the document IDs

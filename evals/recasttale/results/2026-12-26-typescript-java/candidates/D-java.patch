@@ -1,0 +1,162 @@
+diff --git a/com.eclipsesource.json/src/main/java/com/eclipsesource/json/Json.java b/com.eclipsesource.json/src/main/java/com/eclipsesource/json/Json.java
+index 7bbc660..4a4f64f 100644
+--- a/com.eclipsesource.json/src/main/java/com/eclipsesource/json/Json.java
++++ b/com.eclipsesource.json/src/main/java/com/eclipsesource/json/Json.java
+@@ -102,9 +102,7 @@ public final class Json {
+    * @return a JSON value that represents the given value
+    */
+   public static JsonValue value(float value) {
+-    if (Float.isInfinite(value) || Float.isNaN(value)) {
+-      throw new IllegalArgumentException("Infinite and NaN values not permitted in JSON");
+-    }
++    checkFinite(value);
+     return new JsonNumber(cutOffPointZero(Float.toString(value)));
+   }
+ 
+@@ -116,9 +114,7 @@ public final class Json {
+    * @return a JSON value that represents the given value
+    */
+   public static JsonValue value(double value) {
+-    if (Double.isInfinite(value) || Double.isNaN(value)) {
+-      throw new IllegalArgumentException("Infinite and NaN values not permitted in JSON");
+-    }
++    checkFinite(value);
+     return new JsonNumber(cutOffPointZero(Double.toString(value)));
+   }
+ 
+@@ -321,6 +317,12 @@ public final class Json {
+     return handler.getValue();
+   }
+ 
++  private static void checkFinite(double value) {
++    if (Double.isInfinite(value) || Double.isNaN(value)) {
++      throw new IllegalArgumentException("Infinite and NaN values not permitted in JSON");
++    }
++  }
++
+   private static String cutOffPointZero(String string) {
+     if (string.endsWith(".0")) {
+       return string.substring(0, string.length() - 2);
+diff --git a/com.eclipsesource.json/src/main/java/com/eclipsesource/json/JsonObject.java b/com.eclipsesource.json/src/main/java/com/eclipsesource/json/JsonObject.java
+index 12ece65..2cd9e0e 100644
+--- a/com.eclipsesource.json/src/main/java/com/eclipsesource/json/JsonObject.java
++++ b/com.eclipsesource.json/src/main/java/com/eclipsesource/json/JsonObject.java
+@@ -325,15 +325,8 @@ public class JsonObject extends JsonValue implements Iterable<Member> {
+    * @return the object itself, to enable method chaining
+    */
+   public JsonObject add(String name, JsonValue value) {
+-    if (name == null) {
+-      throw new NullPointerException("name is null");
+-    }
+-    if (value == null) {
+-      throw new NullPointerException("value is null");
+-    }
+-    table.add(name, names.size());
+-    names.add(name);
+-    values.add(value);
++    checkMember(name, value);
++    appendMember(name, value);
+     return this;
+   }
+ 
+@@ -486,23 +479,31 @@ public class JsonObject extends JsonValue implements Iterable<Member> {
+    * @return the object itself, to enable method chaining
+    */
+   public JsonObject set(String name, JsonValue value) {
+-    if (name == null) {
+-      throw new NullPointerException("name is null");
+-    }
+-    if (value == null) {
+-      throw new NullPointerException("value is null");
+-    }
++    checkMember(name, value);
+     int index = indexOf(name);
+     if (index != -1) {
+       values.set(index, value);
+     } else {
+-      table.add(name, names.size());
+-      names.add(name);
+-      values.add(value);
++      appendMember(name, value);
+     }
+     return this;
+   }
+ 
++  private static void checkMember(String name, JsonValue value) {
++    if (name == null) {
++      throw new NullPointerException("name is null");
++    }
++    if (value == null) {
++      throw new NullPointerException("value is null");
++    }
++  }
++
++  private void appendMember(String name, JsonValue value) {
++    table.add(name, names.size());
++    names.add(name);
++    values.add(value);
++  }
++
+   /**
+    * Removes a member with the specified name from this object. If this object contains multiple
+    * members with the given name, only the last one is removed. If this object does not contain a
+diff --git a/com.eclipsesource.json/src/test/java/com/eclipsesource/json/JsonObject_Test.java b/com.eclipsesource.json/src/test/java/com/eclipsesource/json/JsonObject_Test.java
+index 5c72d1b..3764361 100644
+--- a/com.eclipsesource.json/src/test/java/com/eclipsesource/json/JsonObject_Test.java
++++ b/com.eclipsesource.json/src/test/java/com/eclipsesource/json/JsonObject_Test.java
+@@ -631,6 +631,27 @@ public class JsonObject_Test {
+     assertSame(object, object.set("a", Json.NULL));
+   }
+ 
++  @Test
++  public void set_checksNameBeforeValue() {
++    assertException(NullPointerException.class, "name is null", new Runnable() {
++      public void run() {
++        object.set(null, (JsonValue)null);
++      }
++    });
++    assertTrue(object.isEmpty());
++  }
++
++  @Test
++  public void set_rejectsNullWithoutChangingExistingMember() {
++    object.add("a", Json.TRUE);
++    assertException(NullPointerException.class, "value is null", new Runnable() {
++      public void run() {
++        object.set("a", (JsonValue)null);
++      }
++    });
++    assertSame(Json.TRUE, object.get("a"));
++  }
++
+   @Test
+   public void set_addsElementIfMissing() {
+     object.set("a", Json.TRUE);
+diff --git a/com.eclipsesource.json/src/test/java/com/eclipsesource/json/Json_Test.java b/com.eclipsesource.json/src/test/java/com/eclipsesource/json/Json_Test.java
+index 26e3663..ba2abe3 100644
+--- a/com.eclipsesource.json/src/test/java/com/eclipsesource/json/Json_Test.java
++++ b/com.eclipsesource.json/src/test/java/com/eclipsesource/json/Json_Test.java
+@@ -81,6 +81,11 @@ public class Json_Test {
+         Json.value(Float.POSITIVE_INFINITY);
+       }
+     });
++    assertException(IllegalArgumentException.class, message, new Runnable() {
++      public void run() {
++        Json.value(Float.NEGATIVE_INFINITY);
++      }
++    });
+   }
+ 
+   @Test
+@@ -116,6 +121,11 @@ public class Json_Test {
+         Json.value(Double.POSITIVE_INFINITY);
+       }
+     });
++    assertException(IllegalArgumentException.class, message, new Runnable() {
++      public void run() {
++        Json.value(Double.NEGATIVE_INFINITY);
++      }
++    });
+   }
+ 
+   @Test

@@ -1,0 +1,119 @@
+{
+  "A": {
+    "added": 25,
+    "removed": 21,
+    "test_lines": 93,
+    "chars": 1102,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "zero",
+      "channel"
+    ],
+    "iter_calls": 1,
+    "hits": 9
+  },
+  "B": {
+    "added": 24,
+    "removed": 21,
+    "test_lines": 95,
+    "chars": 710,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "ahead",
+      "partial",
+      "missing",
+      "channel"
+    ],
+    "iter_calls": 1,
+    "hits": 7
+  },
+  "C": {
+    "added": 25,
+    "removed": 21,
+    "test_lines": 75,
+    "chars": 679,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "channel"
+    ],
+    "iter_calls": 1,
+    "hits": 8
+  },
+  "D": {
+    "added": 23,
+    "removed": 22,
+    "test_lines": 92,
+    "chars": 1187,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "zero",
+      "channel"
+    ],
+    "iter_calls": 1,
+    "hits": 9
+  },
+  "E": {
+    "added": 24,
+    "removed": 21,
+    "test_lines": 95,
+    "chars": 1016,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "zero",
+      "channel"
+    ],
+    "iter_calls": 1,
+    "hits": 9
+  },
+  "F": {
+    "added": 21,
+    "removed": 22,
+    "test_lines": 74,
+    "chars": 677,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "zero",
+      "channel"
+    ],
+    "iter_calls": 2,
+    "hits": 9
+  }
+}

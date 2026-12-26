@@ -1,0 +1,1989 @@
+{
+  "skill": {
+    "SKILL.md": "fc8827c18e41cdcd9b3df44853877558bb8ff81fb200073846a8f1e788ba44e5",
+    "agents/openai.yaml": "6e56c55833a594be7c08c8dfe92863fc815ec431a5235b1797e2fe00153588d4",
+    "references/boundaries.md": "5373d7c916e57ecc74d894e4662285caf9fba0f83e09a2b0cf27a03afea6fd3a",
+    "references/control-flow.md": "58a37cefffd8669d1642baaad6fc93dec2df3c9593a3c8d93a54a2ac2c2c03c7",
+    "references/structure.md": "2bb640b59f4de4b2010c3f80747f3246478aa0de72fb790648c9b6f980094c5f",
+    "references/verification.md": "d3a716b2bff59322cf4497921b5e5c5d7bc3ecc3d4e5efb463e856bad369eed9"
+  },
+  "more": {
+    "base": {
+      "audit": {
+        "stubtest": true,
+        "formatted": true,
+        "details": "9 files already formatted\n",
+        "coverage": 99.69278033794163,
+        "missing": {
+          "more_itertools\\__init__.py": [],
+          "more_itertools\\more.py": [
+            3357
+          ],
+          "more_itertools\\recipes.py": [
+            95,
+            96,
+            344,
+            345,
+            1064
+          ]
+        }
+      },
+      "tests": 828,
+      "skipped": 1,
+      "numstat": [],
+      "diffs": {},
+      "detected": {
+        "original": [],
+        "chunk_message": [
+          "tests.test_more.ChunkedTests.test_strict_being_true"
+        ],
+        "slice_message": [],
+        "chunk_early": [],
+        "slice_early": [],
+        "one_extra": [
+          "tests.test_more.OneTests.test_too_long"
+        ],
+        "only_extra": [],
+        "split_pred": [],
+        "sorted_eager": [],
+        "nan_only": [],
+        "none_late": [],
+        "nan": [
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+        ],
+        "nth_product": [
+          "tests.test_more.NthProductTests.test_negative"
+        ],
+        "nth_permutation": [
+          "tests.test_recipes.NthPermutationTests.test_negative_index"
+        ],
+        "nth_combination": [],
+        "nth_combination_with_replacement": []
+      },
+      "wheel": true,
+      "lint": true,
+      "lint_log": "All checks passed!\n",
+      "compile": true
+    },
+    "Z": {
+      "audit": {
+        "stubtest": true,
+        "formatted": true,
+        "details": "9 files already formatted\n",
+        "coverage": 99.6923076923077,
+        "missing": {
+          "more_itertools\\__init__.py": [],
+          "more_itertools\\more.py": [
+            3353
+          ],
+          "more_itertools\\recipes.py": [
+            95,
+            96,
+            344,
+            345,
+            1068
+          ]
+        }
+      },
+      "tests": 836,
+      "skipped": 1,
+      "numstat": [
+        "49\t58\tmore_itertools/more.py",
+        "9\t5\tmore_itertools/recipes.py",
+        "112\t6\ttests/test_more.py"
+      ],
+      "diffs": {},
+      "detected": {
+        "original": [],
+        "chunk_message": [
+          "tests.test_more.ChunkedTests.test_strict_being_true",
+          "tests.test_more.ChunkedTests.test_strict_partial_tail"
+        ],
+        "slice_message": [
+          "tests.test_more.ChunkedTests.test_strict_partial_tail"
+        ],
+        "chunk_early": [
+          "tests.test_more.ChunkedTests.test_strict_partial_tail"
+        ],
+        "slice_early": [
+          "tests.test_more.ChunkedTests.test_strict_partial_tail"
+        ],
+        "one_extra": [
+          "tests.test_more.OnlyTests.test_too_long_consumption",
+          "tests.test_more.OneTests.test_too_long"
+        ],
+        "only_extra": [
+          "tests.test_more.OnlyTests.test_too_long_consumption"
+        ],
+        "split_pred": [
+          "tests.test_more.SplitAfterTest.test_stop_at_limit"
+        ],
+        "sorted_eager": [
+          "tests.test_more.IsSortedTests.test_short_circuit"
+        ],
+        "nan_only": [
+          "tests.test_more.IsSortedTests.test_incomparable"
+        ],
+        "none_late": [
+          "tests.test_more.ChunkedTests.test_strict_being_true_with_size_none"
+        ],
+        "nan": [
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+          "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)",
+          "tests.test_more.IsSortedTests.test_incomparable"
+        ],
+        "nth_product": [
+          "tests.test_more.NthProductTests.test_index_bounds (nth=<function NthProductTests.test_index_bounds.<locals>.<lambda> at 0x00000249C4587010>)",
+          "tests.test_more.NthProductTests.test_negative"
+        ],
+        "nth_permutation": [
+          "tests.test_more.NthProductTests.test_index_bounds (nth=functools.partial(<function nth_permutation at 0x000001C208F937F0>, 'abc', 2))",
+          "tests.test_recipes.NthPermutationTests.test_negative_index"
+        ],
+        "nth_combination": [
+          "tests.test_more.NthProductTests.test_index_bounds (nth=functools.partial(<function nth_combination at 0x000001C84916ED40>, 'abc', 2))"
+        ],
+        "nth_combination_with_replacement": [
+          "tests.test_more.NthProductTests.test_index_bounds (nth=functools.partial(<function nth_combination_with_replacement at 0x000002232EEA37F0>, 'abc', 2))"
+        ]
+      },
+      "wheel": true,
+      "lint": true,
+      "lint_log": "All checks passed!\n",
+      "compile": true
+    }
+  },
+  "cache": {
+    "base": {
+      "wheel": true,
+      "lint": true,
+      "lint_log": "All checks passed!\n",
+      "tests": 216,
+      "diffs": [],
+      "detected": {
+        "_cached_locked/race": [],
+        "_cached_locked/reject": [
+          "ERROR: test_zero_size_cache_decorator_lock (tests.test_cached.CacheWrapperTest)"
+        ],
+        "_cached_unlocked/race": [],
+        "_cached_unlocked/reject": [
+          "ERROR: test_zero_size_cache_decorator (tests.test_cached.CacheWrapperTest)"
+        ],
+        "_cached_locked_info/race": [],
+        "_cached_locked_info/reject": [
+          "ERROR: test_decorator_nocache (tests.test_func.FIFODecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.LFUDecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.LRUDecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.MRUDecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.RRDecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.TTLDecoratorTest)"
+        ],
+        "_cached_unlocked_info/race": [],
+        "_cached_unlocked_info/reject": [
+          "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)"
+        ],
+        "TTLCache/message": [],
+        "TTLCache/expire": [],
+        "TLRUCache/message": [],
+        "TLRUCache/expire": [],
+        "fifo_cache/direct": [
+          "FAIL: test_decorator_user_function (tests.test_func.FIFODecoratorTest)"
+        ],
+        "fifo_cache/typed": [],
+        "lfu_cache/direct": [
+          "FAIL: test_decorator_user_function (tests.test_func.LFUDecoratorTest)"
+        ],
+        "lfu_cache/typed": [],
+        "lru_cache/direct": [
+          "FAIL: test_decorator_user_function (tests.test_func.LRUDecoratorTest)"
+        ],
+        "lru_cache/typed": []
+      },
+      "kills": 7,
+      "probe": {
+        "TTLCache": [
+          "KeyError",
+          "'Derived is empty'"
+        ],
+        "TLRUCache": [
+          "KeyError",
+          "'Alias is empty'"
+        ],
+        "method": 42,
+        "function": [
+          "ValueError",
+          "enter"
+        ]
+      },
+      "flake8": true,
+      "issues": []
+    },
+    "Z": {
+      "wheel": true,
+      "lint": true,
+      "lint_log": "All checks passed!\n",
+      "tests": 222,
+      "diffs": [],
+      "detected": {
+        "_cached_locked/race": [
+          "FAIL: test_concurrent_write (tests.test_cached.MissTest) (info=False, lock=<tests.test_cached.CountedLock object at 0x000002757FD78D00>)"
+        ],
+        "_cached_locked/reject": [
+          "ERROR: test_zero_size_cache_decorator_lock (tests.test_cached.CacheWrapperTest)"
+        ],
+        "_cached_unlocked/race": [
+          "FAIL: test_concurrent_write (tests.test_cached.MissTest) (info=False, lock=None)"
+        ],
+        "_cached_unlocked/reject": [
+          "ERROR: test_zero_size_cache_decorator (tests.test_cached.CacheWrapperTest)"
+        ],
+        "_cached_locked_info/race": [
+          "FAIL: test_concurrent_write (tests.test_cached.MissTest) (info=True, lock=<tests.test_cached.CountedLock object at 0x0000025A57FB91B0>)"
+        ],
+        "_cached_locked_info/reject": [
+          "ERROR: test_locked_oversize (tests.test_cached.MissTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.FIFODecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.LFUDecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.LRUDecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.MRUDecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.RRDecoratorTest)",
+          "ERROR: test_decorator_nocache (tests.test_func.TTLDecoratorTest)"
+        ],
+        "_cached_unlocked_info/race": [
+          "FAIL: test_concurrent_write (tests.test_cached.MissTest) (info=True, lock=None)"
+        ],
+        "_cached_unlocked_info/reject": [
+          "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)"
+        ],
+        "TTLCache/message": [
+          "FAIL: test_popitem (tests.test_popitem.TimedPopTest) (cache=<class 'cachetools.TTLCache'>)",
+          "FAIL: test_reported_class (tests.test_popitem.TimedPopTest)"
+        ],
+        "TTLCache/expire": [
+          "ERROR: test_popitem (tests.test_popitem.TimedPopTest) (cache=<class 'cachetools.TTLCache'>)"
+        ],
+        "TLRUCache/message": [
+          "FAIL: test_popitem (tests.test_popitem.TimedPopTest) (cache=<class 'cachetools.TLRUCache'>)",
+          "FAIL: test_reported_class (tests.test_popitem.TimedPopTest)"
+        ],
+        "TLRUCache/expire": [
+          "ERROR: test_popitem (tests.test_popitem.TimedPopTest) (cache=<class 'cachetools.TLRUCache'>)"
+        ],
+        "fifo_cache/direct": [
+          "FAIL: test_policy_and_typed_keys (tests.test_func.CachePolicyTest) (decorator=<function fifo_cache at 0x0000017B67EA3C70>, size=128)",
+          "FAIL: test_decorator_user_function (tests.test_func.FIFODecoratorTest)"
+        ],
+        "fifo_cache/typed": [
+          "FAIL: test_policy_and_typed_keys (tests.test_func.CachePolicyTest) (decorator=<function fifo_cache at 0x000002963D0D3C70>, size=None)"
+        ],
+        "lfu_cache/direct": [
+          "FAIL: test_policy_and_typed_keys (tests.test_func.CachePolicyTest) (decorator=<function lfu_cache at 0x000001CBCB8E3D00>, size=128)",
+          "FAIL: test_decorator_user_function (tests.test_func.LFUDecoratorTest)"
+        ],
+        "lfu_cache/typed": [
+          "FAIL: test_policy_and_typed_keys (tests.test_func.CachePolicyTest) (decorator=<function lfu_cache at 0x0000024016673D00>, size=None)"
+        ],
+        "lru_cache/direct": [
+          "FAIL: test_policy_and_typed_keys (tests.test_func.CachePolicyTest) (decorator=<function lru_cache at 0x0000027AEFF13D90>, size=128)",
+          "FAIL: test_decorator_user_function (tests.test_func.LRUDecoratorTest)"
+        ],
+        "lru_cache/typed": [
+          "FAIL: test_policy_and_typed_keys (tests.test_func.CachePolicyTest) (decorator=<function lru_cache at 0x0000024C8A0A3D90>, size=None)"
+        ]
+      },
+      "kills": 18,
+      "probe": {
+        "TTLCache": [
+          "KeyError",
+          "'Derived is empty'"
+        ],
+        "TLRUCache": [
+          "KeyError",
+          "'Alias is empty'"
+        ],
+        "method": 42,
+        "function": [
+          "ValueError",
+          "enter"
+        ]
+      },
+      "flake8": true,
+      "issues": []
+    }
+  },
+  "cross": {
+    "base": {
+      "ts": {
+        "tests": 153,
+        "lint": true,
+        "log": "",
+        "diffs": [],
+        "observations": 68,
+        "build": true,
+        "detected": {
+          "acquire_mutex": [
+            "1) withTimeout",
+            "2) withTimeout"
+          ],
+          "acquire_default": [],
+          "acquire_negative": [
+            "1) withTimeout"
+          ],
+          "waitForUnlock_mutex": [
+            "1) withTimeout"
+          ],
+          "waitForUnlock_default": [],
+          "waitForUnlock_negative": [
+            "1) withTimeout"
+          ],
+          "queue_ties": [
+            "1) Semaphore",
+            "2) Semaphore",
+            "3) Semaphore",
+            "4) withTimeout"
+          ],
+          "waiter_ties": []
+        },
+        "kills": 5
+      },
+      "java": {
+        "tests": 452,
+        "lint": true,
+        "log": "",
+        "diffs": [],
+        "observations": 116,
+        "build": true,
+        "detected": {
+          "add_null": [],
+          "set_null": [],
+          "virtual_add": [],
+          "first": [
+            "1) set_modifiesLastElementIfMultipleExisting(com.eclipsesource.json.JsonObject_Test)"
+          ],
+          "Float_zero": [],
+          "Float_precision": [
+            "1) value_float(com.eclipsesource.json.Json_Test)",
+            "2) add_float(com.eclipsesource.json.JsonArray_Test)",
+            "3) set_float(com.eclipsesource.json.JsonArray_Test)",
+            "4) write_withMultipleValues(com.eclipsesource.json.JsonObject_Test)"
+          ],
+          "Double_zero": [],
+          "Double_precision": [
+            "1) value_double(com.eclipsesource.json.Json_Test)"
+          ]
+        },
+        "kills": 3
+      }
+    },
+    "Z": {
+      "ts": {
+        "tests": 157,
+        "lint": true,
+        "log": "",
+        "diffs": [],
+        "observations": 68,
+        "build": true,
+        "detected": {
+          "acquire_mutex": [
+            "1) withTimeout",
+            "2) withTimeout",
+            "3) withTimeout"
+          ],
+          "acquire_default": [
+            "1) withTimeout"
+          ],
+          "acquire_negative": [
+            "1) withTimeout"
+          ],
+          "waitForUnlock_mutex": [
+            "1) withTimeout",
+            "2) withTimeout"
+          ],
+          "waitForUnlock_default": [
+            "1) withTimeout"
+          ],
+          "waitForUnlock_negative": [
+            "1) withTimeout"
+          ],
+          "queue_ties": [
+            "1) Semaphore",
+            "2) Semaphore",
+            "3) Semaphore",
+            "4) Semaphore"
+          ],
+          "waiter_ties": [
+            "1) Semaphore",
+            "2) withTimeout"
+          ]
+        },
+        "kills": 8
+      },
+      "java": {
+        "tests": 454,
+        "lint": true,
+        "log": "",
+        "diffs": [],
+        "observations": 116,
+        "build": true,
+        "detected": {
+          "add_null": [
+            "1) addAndSet_validateNameBeforeValueWithoutChangingMembers(com.eclipsesource.json.JsonObject_Test)"
+          ],
+          "set_null": [
+            "1) addAndSet_validateNameBeforeValueWithoutChangingMembers(com.eclipsesource.json.JsonObject_Test)"
+          ],
+          "virtual_add": [
+            "1) set_appendsWithoutCallingOverriddenAdd(com.eclipsesource.json.JsonObject_Test)"
+          ],
+          "first": [
+            "1) set_modifiesLastElementIfMultipleExisting(com.eclipsesource.json.JsonObject_Test)"
+          ],
+          "Float_zero": [
+            "1) value_float_cutsOffPointZero(com.eclipsesource.json.Json_Test)"
+          ],
+          "Float_precision": [
+            "1) value_float(com.eclipsesource.json.Json_Test)",
+            "2) add_float(com.eclipsesource.json.JsonArray_Test)",
+            "3) set_float(com.eclipsesource.json.JsonArray_Test)",
+            "4) write_withMultipleValues(com.eclipsesource.json.JsonObject_Test)"
+          ],
+          "Double_zero": [
+            "1) value_double_cutsOffPointZero(com.eclipsesource.json.Json_Test)"
+          ],
+          "Double_precision": [
+            "1) value_double(com.eclipsesource.json.Json_Test)"
+          ]
+        },
+        "kills": 8
+      }
+    }
+  },
+  "tiny": {
+    "base": {
+      "tinydb": [
+        0,
+        0
+      ],
+      "tests": [
+        0,
+        0
+      ],
+      "lint": [
+        "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\database.py:172:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+        "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+        "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+        "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+        "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+        "tinydb\\storages.py:84:80: E501 line too long (96 > 79 characters)",
+        "tinydb\\storages.py:112:80: E501 line too long (103 > 79 characters)",
+        "tinydb\\storages.py:149:80: E501 line too long (98 > 79 characters)",
+        "tinydb\\table.py:293:1: W293 blank line contains whitespace",
+        "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+        "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+        "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+        "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+        "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+        "tests\\test_tables.py:82:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_tables.py:165:80: E501 line too long (91 > 79 characters)",
+        "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+        "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+      ],
+      "wheel": "tinydb-4.8.2-py3-none-any.whl",
+      "probes": {
+        "disk": [
+          [
+            {
+              "n": 1
+            }
+          ],
+          [],
+          {
+            "n": 2
+          },
+          1,
+          [
+            {
+              "root": true
+            }
+          ],
+          [
+            "_default"
+          ]
+        ],
+        "empty-drop": [
+          null,
+          [
+            "read"
+          ],
+          "{}",
+          false
+        ],
+        "empty-list": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "empty-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{}",
+          true
+        ],
+        "empty-read": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "empty-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              true
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-drop": [
+          null,
+          [
+            "read",
+            [
+              "write",
+              "{}",
+              true
+            ]
+          ],
+          "{}",
+          false
+        ],
+        "false-list": [
+          [],
+          [
+            "read"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-read": [
+          [],
+          [
+            "read"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              true
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "missing-drop": [
+          null,
+          [
+            "read"
+          ],
+          "{}",
+          false
+        ],
+        "missing-list": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "missing-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{}",
+          true
+        ],
+        "missing-read": [
+          [
+            {
+              "n": 9
+            }
+          ],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "missing-update": [
+          [
+            9
+          ],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {'9': {'n': 2}}}",
+              true
+            ]
+          ],
+          "{'x': {'9': {'n': 2}}}",
+          true
+        ],
+        "named-drop": [
+          null,
+          [
+            "read",
+            [
+              "write",
+              "{}",
+              true
+            ]
+          ],
+          "{}",
+          false
+        ],
+        "named-list": [
+          [
+            "x"
+          ],
+          [
+            "read"
+          ],
+          "{'x': {'1': {'n': 1}}}",
+          true
+        ],
+        "named-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{'x': {'1': {'n': 2}}}",
+          true
+        ],
+        "named-read": [
+          [
+            {
+              "n": 1
+            }
+          ],
+          [
+            "read"
+          ],
+          "{'x': {'1': {'n': 1}}}",
+          true
+        ],
+        "named-update": [
+          [
+            1
+          ],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {'1': {'n': 2}}}",
+              true
+            ]
+          ],
+          "{'x': {'1': {'n': 2}}}",
+          true
+        ],
+        "none-drop": [
+          null,
+          [
+            "read"
+          ],
+          "None",
+          false
+        ],
+        "none-list": [
+          [],
+          [
+            "read"
+          ],
+          "None",
+          true
+        ],
+        "none-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "None",
+          true
+        ],
+        "none-read": [
+          [],
+          [
+            "read"
+          ],
+          "None",
+          true
+        ],
+        "none-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              false
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "storage": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "storage",
+            "read",
+            "storage"
+          ],
+          "{}",
+          false
+        ]
+      },
+      "extra": [],
+      "passed": 204,
+      "before": 204,
+      "fail": {
+        "list twice": [],
+        "drop None writes": [],
+        "drop missing writes": [],
+        "drop retains handle": [
+          "tests/test_tinydb.py::test_drop_table"
+        ],
+        "read missing writes": [],
+        "read None writes": [],
+        "read eager name": [],
+        "update twice": [
+          "tests/test_storages.py::test_read_once"
+        ],
+        "update copy empty": [],
+        "update get": [],
+        "update stale": [
+          "tests/test_tables.py::test_lru_cache[memory]",
+          "tests/test_tables.py::test_lru_cache[json]",
+          "tests/test_tinydb.py::test_custom_mapping_type_with_json",
+          "tests/test_tinydb.py::test_update_transform[memory]",
+          "tests/test_tinydb.py::test_update_transform[json]",
+          "tests/test_tinydb.py::test_delete"
+        ],
+        "update integer keys": [
+          "tests/test_tinydb.py::test_insert_multiple_with_doc_ids[memory]",
+          "tests/test_tinydb.py::test_get_ids[memory]",
+          "tests/test_tinydb.py::test_get_multiple_ids[memory]",
+          "tests/test_tinydb.py::test_contains_ids[memory]"
+        ],
+        "close skips flush": [
+          "tests/test_middlewares.py::test_caching_write",
+          "tests/test_middlewares.py::test_caching_json_write"
+        ]
+      },
+      "newWarnings": []
+    },
+    "Z": {
+      "tinydb": [
+        19,
+        50
+      ],
+      "tests": [
+        44,
+        0
+      ],
+      "lint": [
+        "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\database.py:155:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+        "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+        "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+        "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+        "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+        "tinydb\\storages.py:90:80: E501 line too long (96 > 79 characters)",
+        "tinydb\\storages.py:118:80: E501 line too long (103 > 79 characters)",
+        "tinydb\\storages.py:155:80: E501 line too long (98 > 79 characters)",
+        "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+        "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+        "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+        "tinydb\\table.py:709:80: E501 line too long (93 > 79 characters)",
+        "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+        "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+        "tests\\test_tables.py:82:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_tables.py:165:80: E501 line too long (91 > 79 characters)",
+        "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+        "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+      ],
+      "wheel": "tinydb-4.8.2-py3-none-any.whl",
+      "probes": {
+        "disk": [
+          [
+            {
+              "n": 1
+            }
+          ],
+          [],
+          {
+            "n": 2
+          },
+          1,
+          [
+            {
+              "root": true
+            }
+          ],
+          [
+            "_default"
+          ]
+        ],
+        "empty-drop": [
+          null,
+          [
+            "read"
+          ],
+          "{}",
+          false
+        ],
+        "empty-list": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "empty-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{}",
+          true
+        ],
+        "empty-read": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "empty-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              true
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-drop": [
+          null,
+          [
+            "read",
+            [
+              "write",
+              "{}",
+              true
+            ]
+          ],
+          "{}",
+          false
+        ],
+        "false-list": [
+          [],
+          [
+            "read"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-read": [
+          [],
+          [
+            "read"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              true
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "missing-drop": [
+          null,
+          [
+            "read"
+          ],
+          "{}",
+          false
+        ],
+        "missing-list": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "missing-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{}",
+          true
+        ],
+        "missing-read": [
+          [
+            {
+              "n": 9
+            }
+          ],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "missing-update": [
+          [
+            9
+          ],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {'9': {'n': 2}}}",
+              true
+            ]
+          ],
+          "{'x': {'9': {'n': 2}}}",
+          true
+        ],
+        "named-drop": [
+          null,
+          [
+            "read",
+            [
+              "write",
+              "{}",
+              true
+            ]
+          ],
+          "{}",
+          false
+        ],
+        "named-list": [
+          [
+            "x"
+          ],
+          [
+            "read"
+          ],
+          "{'x': {'1': {'n': 1}}}",
+          true
+        ],
+        "named-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{'x': {'1': {'n': 2}}}",
+          true
+        ],
+        "named-read": [
+          [
+            {
+              "n": 1
+            }
+          ],
+          [
+            "read"
+          ],
+          "{'x': {'1': {'n': 1}}}",
+          true
+        ],
+        "named-update": [
+          [
+            1
+          ],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {'1': {'n': 2}}}",
+              true
+            ]
+          ],
+          "{'x': {'1': {'n': 2}}}",
+          true
+        ],
+        "none-drop": [
+          null,
+          [
+            "read"
+          ],
+          "None",
+          false
+        ],
+        "none-list": [
+          [],
+          [
+            "read"
+          ],
+          "None",
+          true
+        ],
+        "none-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "None",
+          true
+        ],
+        "none-read": [
+          [],
+          [
+            "read"
+          ],
+          "None",
+          true
+        ],
+        "none-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              false
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "storage": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "storage",
+            "read",
+            "storage"
+          ],
+          "{}",
+          false
+        ]
+      },
+      "extra": "name accessed",
+      "passed": 205,
+      "before": 205,
+      "fail": {
+        "list twice": [],
+        "drop None writes": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "drop missing writes": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "read missing writes": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "read None writes": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "read eager name": [],
+        "update copy empty": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "update get": []
+      },
+      "newWarnings": [
+        "tinydb\\table.py: E501 line too long (93 > 79 characters)"
+      ]
+    }
+  },
+  "followup": {
+    "base": {
+      "tinydb": [
+        0,
+        0
+      ],
+      "tests": [
+        0,
+        0
+      ],
+      "lint": [
+        "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\database.py:172:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+        "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+        "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+        "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+        "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+        "tinydb\\storages.py:84:80: E501 line too long (96 > 79 characters)",
+        "tinydb\\storages.py:112:80: E501 line too long (103 > 79 characters)",
+        "tinydb\\storages.py:149:80: E501 line too long (98 > 79 characters)",
+        "tinydb\\table.py:293:1: W293 blank line contains whitespace",
+        "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+        "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+        "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+        "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+        "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+        "tests\\test_tables.py:82:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_tables.py:165:80: E501 line too long (91 > 79 characters)",
+        "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+        "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+      ],
+      "wheel": "tinydb-4.8.2-py3-none-any.whl",
+      "probes": {
+        "disk": [
+          [
+            {
+              "n": 1
+            }
+          ],
+          [],
+          {
+            "n": 2
+          },
+          1,
+          [
+            {
+              "root": true
+            }
+          ],
+          [
+            "_default"
+          ]
+        ],
+        "empty-drop": [
+          null,
+          [
+            "read"
+          ],
+          "{}",
+          false
+        ],
+        "empty-list": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "empty-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{}",
+          true
+        ],
+        "empty-read": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "empty-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              true
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-drop": [
+          null,
+          [
+            "read",
+            [
+              "write",
+              "{}",
+              true
+            ]
+          ],
+          "{}",
+          false
+        ],
+        "false-list": [
+          [],
+          [
+            "read"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-read": [
+          [],
+          [
+            "read"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              true
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "missing-drop": [
+          null,
+          [
+            "read"
+          ],
+          "{}",
+          false
+        ],
+        "missing-list": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "missing-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{}",
+          true
+        ],
+        "missing-read": [
+          [
+            {
+              "n": 9
+            }
+          ],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "missing-update": [
+          [
+            9
+          ],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {'9': {'n': 2}}}",
+              true
+            ]
+          ],
+          "{'x': {'9': {'n': 2}}}",
+          true
+        ],
+        "named-drop": [
+          null,
+          [
+            "read",
+            [
+              "write",
+              "{}",
+              true
+            ]
+          ],
+          "{}",
+          false
+        ],
+        "named-list": [
+          [
+            "x"
+          ],
+          [
+            "read"
+          ],
+          "{'x': {'1': {'n': 1}}}",
+          true
+        ],
+        "named-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{'x': {'1': {'n': 2}}}",
+          true
+        ],
+        "named-read": [
+          [
+            {
+              "n": 1
+            }
+          ],
+          [
+            "read"
+          ],
+          "{'x': {'1': {'n': 1}}}",
+          true
+        ],
+        "named-update": [
+          [
+            1
+          ],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {'1': {'n': 2}}}",
+              true
+            ]
+          ],
+          "{'x': {'1': {'n': 2}}}",
+          true
+        ],
+        "none-drop": [
+          null,
+          [
+            "read"
+          ],
+          "None",
+          false
+        ],
+        "none-list": [
+          [],
+          [
+            "read"
+          ],
+          "None",
+          true
+        ],
+        "none-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "None",
+          true
+        ],
+        "none-read": [
+          [],
+          [
+            "read"
+          ],
+          "None",
+          true
+        ],
+        "none-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              false
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "storage": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "storage",
+            "read",
+            "storage"
+          ],
+          "{}",
+          false
+        ]
+      },
+      "extra": [],
+      "passed": 204,
+      "before": 204,
+      "fail": {
+        "list twice": [],
+        "drop None writes": [],
+        "drop missing writes": [],
+        "drop retains handle": [
+          "tests/test_tinydb.py::test_drop_table"
+        ],
+        "read missing writes": [],
+        "read None writes": [],
+        "read eager name": [],
+        "update twice": [
+          "tests/test_storages.py::test_read_once"
+        ],
+        "update copy empty": [],
+        "update get": [],
+        "update stale": [
+          "tests/test_tables.py::test_lru_cache[memory]",
+          "tests/test_tables.py::test_lru_cache[json]",
+          "tests/test_tinydb.py::test_custom_mapping_type_with_json",
+          "tests/test_tinydb.py::test_update_transform[memory]",
+          "tests/test_tinydb.py::test_update_transform[json]",
+          "tests/test_tinydb.py::test_delete"
+        ],
+        "update integer keys": [
+          "tests/test_tinydb.py::test_insert_multiple_with_doc_ids[memory]",
+          "tests/test_tinydb.py::test_get_ids[memory]",
+          "tests/test_tinydb.py::test_get_multiple_ids[memory]",
+          "tests/test_tinydb.py::test_contains_ids[memory]"
+        ],
+        "close skips flush": [
+          "tests/test_middlewares.py::test_caching_write",
+          "tests/test_middlewares.py::test_caching_json_write"
+        ]
+      },
+      "newWarnings": []
+    },
+    "Z": {
+      "tinydb": [
+        23,
+        47
+      ],
+      "tests": [
+        64,
+        1
+      ],
+      "lint": [
+        "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\database.py:155:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+        "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+        "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+        "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+        "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+        "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+        "tinydb\\storages.py:90:80: E501 line too long (96 > 79 characters)",
+        "tinydb\\storages.py:118:80: E501 line too long (103 > 79 characters)",
+        "tinydb\\storages.py:155:80: E501 line too long (98 > 79 characters)",
+        "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+        "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+        "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+        "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+        "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+        "tests\\test_tables.py:82:5: E731 do not assign a lambda expression, use a def",
+        "tests\\test_tables.py:165:80: E501 line too long (91 > 79 characters)",
+        "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+        "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+      ],
+      "wheel": "tinydb-4.8.2-py3-none-any.whl",
+      "probes": {
+        "disk": [
+          [
+            {
+              "n": 1
+            }
+          ],
+          [],
+          {
+            "n": 2
+          },
+          1,
+          [
+            {
+              "root": true
+            }
+          ],
+          [
+            "_default"
+          ]
+        ],
+        "empty-drop": [
+          null,
+          [
+            "read"
+          ],
+          "{}",
+          false
+        ],
+        "empty-list": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "empty-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{}",
+          true
+        ],
+        "empty-read": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "empty-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              true
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-drop": [
+          null,
+          [
+            "read",
+            [
+              "write",
+              "{}",
+              true
+            ]
+          ],
+          "{}",
+          false
+        ],
+        "false-list": [
+          [],
+          [
+            "read"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-read": [
+          [],
+          [
+            "read"
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "false-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              true
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "missing-drop": [
+          null,
+          [
+            "read"
+          ],
+          "{}",
+          false
+        ],
+        "missing-list": [
+          [],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "missing-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{}",
+          true
+        ],
+        "missing-read": [
+          [
+            {
+              "n": 9
+            }
+          ],
+          [
+            "read"
+          ],
+          "{}",
+          true
+        ],
+        "missing-update": [
+          [
+            9
+          ],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {'9': {'n': 2}}}",
+              true
+            ]
+          ],
+          "{'x': {'9': {'n': 2}}}",
+          true
+        ],
+        "named-drop": [
+          null,
+          [
+            "read",
+            [
+              "write",
+              "{}",
+              true
+            ]
+          ],
+          "{}",
+          false
+        ],
+        "named-list": [
+          [
+            "x"
+          ],
+          [
+            "read"
+          ],
+          "{'x': {'1': {'n': 1}}}",
+          true
+        ],
+        "named-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "{'x': {'1': {'n': 2}}}",
+          true
+        ],
+        "named-read": [
+          [
+            {
+              "n": 1
+            }
+          ],
+          [
+            "read"
+          ],
+          "{'x': {'1': {'n': 1}}}",
+          true
+        ],
+        "named-update": [
+          [
+            1
+          ],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {'1': {'n': 2}}}",
+              true
+            ]
+          ],
+          "{'x': {'1': {'n': 2}}}",
+          true
+        ],
+        "none-drop": [
+          null,
+          [
+            "read"
+          ],
+          "None",
+          false
+        ],
+        "none-list": [
+          [],
+          [
+            "read"
+          ],
+          "None",
+          true
+        ],
+        "none-name": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "read",
+            "name",
+            "name"
+          ],
+          "None",
+          true
+        ],
+        "none-read": [
+          [],
+          [
+            "read"
+          ],
+          "None",
+          true
+        ],
+        "none-update": [
+          [],
+          [
+            "read",
+            [
+              "write",
+              "{'x': {}}",
+              false
+            ]
+          ],
+          "{'x': {}}",
+          true
+        ],
+        "storage": [
+          [
+            "RuntimeError",
+            "second"
+          ],
+          [
+            "storage",
+            "read",
+            "storage"
+          ],
+          "{}",
+          false
+        ]
+      },
+      "extra": [],
+      "passed": 206,
+      "before": 206,
+      "fail": {
+        "list twice": [],
+        "drop None writes": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "drop missing writes": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "read missing writes": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "read None writes": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "read eager name": [
+          "tests/test_storages.py::test_table_name_lookup_on_empty_storage"
+        ],
+        "update copy empty": [
+          "tests/test_storages.py::test_custom_storage_missing_tables"
+        ],
+        "update get": []
+      },
+      "newWarnings": []
+    }
+  }
+}

@@ -1,0 +1,2664 @@
+{
+  "base": {
+    "tinydb": [
+      0,
+      0
+    ],
+    "tests": [
+      0,
+      0
+    ],
+    "lint": [
+      "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:172:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+      "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+      "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+      "tinydb\\storages.py:84:80: E501 line too long (96 > 79 characters)",
+      "tinydb\\storages.py:112:80: E501 line too long (103 > 79 characters)",
+      "tinydb\\storages.py:149:80: E501 line too long (98 > 79 characters)",
+      "tinydb\\table.py:293:1: W293 blank line contains whitespace",
+      "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+      "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+      "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+      "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+      "tests\\test_tables.py:82:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_tables.py:165:80: E501 line too long (91 > 79 characters)",
+      "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+    ],
+    "wheel": "tinydb-4.8.2-py3-none-any.whl",
+    "probes": {
+      "disk": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [],
+        {
+          "n": 2
+        },
+        1,
+        [
+          {
+            "root": true
+          }
+        ],
+        [
+          "_default"
+        ]
+      ],
+      "empty-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "empty-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "empty-read": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "false-list": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-read": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "missing-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "missing-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "missing-read": [
+        [
+          {
+            "n": 9
+          }
+        ],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-update": [
+        [
+          9
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'9': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'9': {'n': 2}}}",
+        true
+      ],
+      "named-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "named-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "named-read": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-update": [
+        [
+          1
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'1': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "none-drop": [
+        null,
+        [
+          "read"
+        ],
+        "None",
+        false
+      ],
+      "none-list": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "None",
+        true
+      ],
+      "none-read": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            false
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "storage": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "storage",
+          "read",
+          "storage"
+        ],
+        "{}",
+        false
+      ]
+    },
+    "passed": 204,
+    "before": 204,
+    "fail": {
+      "list twice": [],
+      "drop None writes": [],
+      "drop missing writes": [],
+      "drop retains handle": [
+        "tests/test_tinydb.py::test_drop_table"
+      ],
+      "read missing writes": [],
+      "read None writes": [],
+      "read eager name": [],
+      "update twice": [
+        "tests/test_storages.py::test_read_once"
+      ],
+      "update copy empty": [],
+      "update get": [],
+      "update stale": [
+        "tests/test_tables.py::test_lru_cache[memory]",
+        "tests/test_tables.py::test_lru_cache[json]",
+        "tests/test_tinydb.py::test_custom_mapping_type_with_json",
+        "tests/test_tinydb.py::test_update_transform[memory]",
+        "tests/test_tinydb.py::test_update_transform[json]",
+        "tests/test_tinydb.py::test_delete"
+      ],
+      "update integer keys": [
+        "tests/test_tinydb.py::test_insert_multiple_with_doc_ids[memory]",
+        "tests/test_tinydb.py::test_get_ids[memory]",
+        "tests/test_tinydb.py::test_get_multiple_ids[memory]",
+        "tests/test_tinydb.py::test_contains_ids[memory]"
+      ],
+      "close skips flush": [
+        "tests/test_middlewares.py::test_caching_write",
+        "tests/test_middlewares.py::test_caching_json_write"
+      ]
+    },
+    "extra": [],
+    "newWarnings": [],
+    "diff": [],
+    "unique": [
+      "tests/test_storages.py::test_read_once",
+      "tests/test_tinydb.py::test_drop_table"
+    ]
+  },
+  "A": {
+    "tinydb": [
+      16,
+      49
+    ],
+    "tests": [
+      47,
+      1
+    ],
+    "lint": [
+      "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:153:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+      "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+      "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+      "tinydb\\storages.py:80:80: E501 line too long (83 > 79 characters)",
+      "tinydb\\storages.py:90:80: E501 line too long (96 > 79 characters)",
+      "tinydb\\storages.py:118:80: E501 line too long (103 > 79 characters)",
+      "tinydb\\storages.py:155:80: E501 line too long (98 > 79 characters)",
+      "tinydb\\table.py:293:1: W293 blank line contains whitespace",
+      "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+      "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+      "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+      "tinydb\\table.py:709:80: E501 line too long (90 > 79 characters)",
+      "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+      "tests\\test_tables.py:82:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_tables.py:165:80: E501 line too long (91 > 79 characters)",
+      "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+    ],
+    "wheel": "tinydb-4.8.2-py3-none-any.whl",
+    "probes": {
+      "disk": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [],
+        {
+          "n": 2
+        },
+        1,
+        [
+          {
+            "root": true
+          }
+        ],
+        [
+          "_default"
+        ]
+      ],
+      "empty-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "empty-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "empty-read": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "false-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-read": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "missing-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "missing-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "missing-read": [
+        [
+          {
+            "n": 9
+          }
+        ],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-update": [
+        [
+          9
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'9': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'9': {'n': 2}}}",
+        true
+      ],
+      "named-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "named-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "named-read": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-update": [
+        [
+          1
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'1': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "none-drop": [
+        null,
+        [
+          "read"
+        ],
+        "None",
+        false
+      ],
+      "none-list": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "None",
+        true
+      ],
+      "none-read": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            false
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "storage": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "storage",
+          "read",
+          "storage"
+        ],
+        "{}",
+        false
+      ]
+    },
+    "passed": 208,
+    "before": 208,
+    "fail": {
+      "list twice": [],
+      "drop None writes": [
+        "tests/test_storages.py::test_missing_table_does_not_write[None]"
+      ],
+      "drop missing writes": [
+        "tests/test_storages.py::test_missing_table_does_not_write[initial1]",
+        "tests/test_storages.py::test_missing_table_does_not_write[initial2]"
+      ],
+      "read missing writes": [
+        "tests/test_storages.py::test_missing_table_does_not_write[initial1]",
+        "tests/test_storages.py::test_missing_table_does_not_write[initial2]"
+      ],
+      "read None writes": [
+        "tests/test_storages.py::test_missing_table_does_not_write[None]"
+      ],
+      "read eager name": [],
+      "update copy empty": [
+        "tests/test_storages.py::test_missing_table_does_not_write[initial1]"
+      ],
+      "update get": []
+    },
+    "extra": "name accessed",
+    "newWarnings": [
+      "tinydb\\storages.py: E501 line too long (83 > 79 characters)",
+      "tinydb\\table.py: E501 line too long (90 > 79 characters)"
+    ],
+    "diff": [
+      "false-list"
+    ],
+    "unique": [
+      "tests/test_storages.py::test_missing_table_does_not_write[None]",
+      "tests/test_storages.py::test_missing_table_does_not_write[initial1]"
+    ]
+  },
+  "B": {
+    "tinydb": [
+      18,
+      49
+    ],
+    "tests": [
+      43,
+      0
+    ],
+    "lint": [
+      "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:155:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+      "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+      "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+      "tinydb\\storages.py:90:80: E501 line too long (96 > 79 characters)",
+      "tinydb\\storages.py:118:80: E501 line too long (103 > 79 characters)",
+      "tinydb\\storages.py:155:80: E501 line too long (98 > 79 characters)",
+      "tinydb\\table.py:293:1: W293 blank line contains whitespace",
+      "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+      "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+      "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+      "tinydb\\table.py:709:80: E501 line too long (87 > 79 characters)",
+      "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+      "tests\\test_tables.py:82:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_tables.py:165:80: E501 line too long (91 > 79 characters)",
+      "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+    ],
+    "wheel": "tinydb-4.8.2-py3-none-any.whl",
+    "probes": {
+      "disk": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [],
+        {
+          "n": 2
+        },
+        1,
+        [
+          {
+            "root": true
+          }
+        ],
+        [
+          "_default"
+        ]
+      ],
+      "empty-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "empty-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "empty-read": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "false-list": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-read": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "missing-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "missing-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "missing-read": [
+        [
+          {
+            "n": 9
+          }
+        ],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-update": [
+        [
+          9
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'9': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'9': {'n': 2}}}",
+        true
+      ],
+      "named-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "named-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "named-read": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-update": [
+        [
+          1
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'1': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "none-drop": [
+        null,
+        [
+          "read"
+        ],
+        "None",
+        false
+      ],
+      "none-list": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "None",
+        true
+      ],
+      "none-read": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            false
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "storage": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "storage",
+          "read",
+          "storage"
+        ],
+        "{}",
+        false
+      ]
+    },
+    "passed": 208,
+    "before": 208,
+    "fail": {
+      "list twice": [],
+      "drop None writes": [
+        "tests/test_storages.py::test_missing_table_does_not_write[None]"
+      ],
+      "drop missing writes": [
+        "tests/test_storages.py::test_missing_table_does_not_write[data1]",
+        "tests/test_storages.py::test_missing_table_does_not_write[data2]"
+      ],
+      "read missing writes": [
+        "tests/test_storages.py::test_missing_table_does_not_write[data1]",
+        "tests/test_storages.py::test_missing_table_does_not_write[data2]"
+      ],
+      "read None writes": [
+        "tests/test_storages.py::test_missing_table_does_not_write[None]"
+      ],
+      "read eager name": [],
+      "update copy empty": [
+        "tests/test_storages.py::test_custom_storage_preserves_falsey_mapping"
+      ],
+      "update get": []
+    },
+    "extra": "name accessed",
+    "newWarnings": [
+      "tinydb\\table.py: E501 line too long (87 > 79 characters)"
+    ],
+    "diff": [],
+    "unique": [
+      "tests/test_storages.py::test_custom_storage_preserves_falsey_mapping",
+      "tests/test_storages.py::test_missing_table_does_not_write[None]"
+    ]
+  },
+  "C": {
+    "tinydb": [
+      17,
+      49
+    ],
+    "tests": [
+      31,
+      1
+    ],
+    "lint": [
+      "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:154:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+      "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+      "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+      "tinydb\\storages.py:90:80: E501 line too long (96 > 79 characters)",
+      "tinydb\\storages.py:118:80: E501 line too long (103 > 79 characters)",
+      "tinydb\\storages.py:155:80: E501 line too long (98 > 79 characters)",
+      "tinydb\\table.py:293:1: W293 blank line contains whitespace",
+      "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+      "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+      "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+      "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+      "tests\\test_tables.py:83:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_tables.py:166:80: E501 line too long (91 > 79 characters)",
+      "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+    ],
+    "wheel": "tinydb-4.8.2-py3-none-any.whl",
+    "probes": {
+      "disk": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [],
+        {
+          "n": 2
+        },
+        1,
+        [
+          {
+            "root": true
+          }
+        ],
+        [
+          "_default"
+        ]
+      ],
+      "empty-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "empty-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "empty-read": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "false-list": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-read": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "missing-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "missing-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "missing-read": [
+        [
+          {
+            "n": 9
+          }
+        ],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-update": [
+        [
+          9
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'9': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'9': {'n': 2}}}",
+        true
+      ],
+      "named-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "named-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "named-read": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-update": [
+        [
+          1
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'1': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "none-drop": [
+        null,
+        [
+          "read"
+        ],
+        "None",
+        false
+      ],
+      "none-list": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "None",
+        true
+      ],
+      "none-read": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            false
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "storage": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "storage",
+          "read",
+          "storage"
+        ],
+        "{}",
+        false
+      ]
+    },
+    "passed": 206,
+    "before": 206,
+    "fail": {
+      "list twice": [],
+      "drop None writes": [
+        "tests/test_tables.py::test_missing_table_does_not_write[None]"
+      ],
+      "drop missing writes": [
+        "tests/test_tables.py::test_missing_table_does_not_write[data1]"
+      ],
+      "read missing writes": [
+        "tests/test_tables.py::test_missing_table_does_not_write[data1]"
+      ],
+      "read None writes": [
+        "tests/test_tables.py::test_missing_table_does_not_write[None]"
+      ],
+      "read eager name": [],
+      "update copy empty": [
+        "tests/test_tables.py::test_missing_table_does_not_write[data1]"
+      ],
+      "update get": []
+    },
+    "extra": "name accessed",
+    "newWarnings": [],
+    "diff": [],
+    "unique": [
+      "tests/test_tables.py::test_missing_table_does_not_write[None]",
+      "tests/test_tables.py::test_missing_table_does_not_write[data1]"
+    ]
+  },
+  "D": {
+    "tinydb": [
+      21,
+      53
+    ],
+    "tests": [
+      53,
+      1
+    ],
+    "lint": [
+      "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:153:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+      "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+      "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+      "tinydb\\storages.py:98:80: E501 line too long (96 > 79 characters)",
+      "tinydb\\storages.py:126:80: E501 line too long (103 > 79 characters)",
+      "tinydb\\storages.py:163:80: E501 line too long (98 > 79 characters)",
+      "tinydb\\table.py:293:1: W293 blank line contains whitespace",
+      "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+      "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+      "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+      "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+      "tests\\test_tables.py:119:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_tables.py:202:80: E501 line too long (91 > 79 characters)",
+      "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+    ],
+    "wheel": "tinydb-4.8.2-py3-none-any.whl",
+    "probes": {
+      "disk": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [],
+        {
+          "n": 2
+        },
+        1,
+        [
+          {
+            "root": true
+          }
+        ],
+        [
+          "_default"
+        ]
+      ],
+      "empty-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "empty-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "empty-read": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "false-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-read": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "missing-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "missing-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "missing-read": [
+        [
+          {
+            "n": 9
+          }
+        ],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-update": [
+        [
+          9
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'9': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'9': {'n': 2}}}",
+        true
+      ],
+      "named-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "named-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "named-read": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-update": [
+        [
+          1
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'1': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "none-drop": [
+        null,
+        [
+          "read"
+        ],
+        "None",
+        false
+      ],
+      "none-list": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "None",
+        true
+      ],
+      "none-read": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            false
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "storage": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "storage",
+          "read",
+          "storage"
+        ],
+        "{}",
+        false
+      ]
+    },
+    "passed": 206,
+    "before": 206,
+    "fail": {
+      "list twice": [],
+      "drop None writes": [
+        "tests/test_tables.py::test_custom_storage_missing_tables"
+      ],
+      "drop missing writes": [
+        "tests/test_tables.py::test_custom_storage_missing_tables"
+      ],
+      "read missing writes": [
+        "tests/test_tables.py::test_custom_storage_missing_tables"
+      ],
+      "read None writes": [
+        "tests/test_tables.py::test_custom_storage_missing_tables"
+      ],
+      "read eager name": [],
+      "update copy empty": [],
+      "update get": []
+    },
+    "extra": "name accessed",
+    "newWarnings": [],
+    "diff": [
+      "false-list"
+    ],
+    "unique": [
+      "tests/test_tables.py::test_custom_storage_missing_tables"
+    ]
+  },
+  "E": {
+    "tinydb": [
+      17,
+      49
+    ],
+    "tests": [
+      41,
+      0
+    ],
+    "lint": [
+      "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:154:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+      "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+      "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+      "tinydb\\storages.py:90:80: E501 line too long (96 > 79 characters)",
+      "tinydb\\storages.py:118:80: E501 line too long (103 > 79 characters)",
+      "tinydb\\storages.py:155:80: E501 line too long (98 > 79 characters)",
+      "tinydb\\table.py:293:1: W293 blank line contains whitespace",
+      "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+      "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+      "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+      "tinydb\\table.py:709:80: E501 line too long (90 > 79 characters)",
+      "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+      "tests\\test_tables.py:82:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_tables.py:165:80: E501 line too long (91 > 79 characters)",
+      "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+    ],
+    "wheel": "tinydb-4.8.2-py3-none-any.whl",
+    "probes": {
+      "disk": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [],
+        {
+          "n": 2
+        },
+        1,
+        [
+          {
+            "root": true
+          }
+        ],
+        [
+          "_default"
+        ]
+      ],
+      "empty-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "empty-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "empty-read": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "false-list": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-read": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "missing-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "missing-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "missing-read": [
+        [
+          {
+            "n": 9
+          }
+        ],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-update": [
+        [
+          9
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'9': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'9': {'n': 2}}}",
+        true
+      ],
+      "named-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "named-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "named-read": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-update": [
+        [
+          1
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'1': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "none-drop": [
+        null,
+        [
+          "read"
+        ],
+        "None",
+        false
+      ],
+      "none-list": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "None",
+        true
+      ],
+      "none-read": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            false
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "storage": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "storage",
+          "read",
+          "storage"
+        ],
+        "{}",
+        false
+      ]
+    },
+    "passed": 205,
+    "before": 205,
+    "fail": {
+      "list twice": [],
+      "drop None writes": [
+        "tests/test_storages.py::test_custom_storage_missing_table"
+      ],
+      "drop missing writes": [
+        "tests/test_storages.py::test_custom_storage_missing_table"
+      ],
+      "read missing writes": [
+        "tests/test_storages.py::test_custom_storage_missing_table"
+      ],
+      "read None writes": [
+        "tests/test_storages.py::test_custom_storage_missing_table"
+      ],
+      "read eager name": [],
+      "update copy empty": [
+        "tests/test_storages.py::test_custom_storage_missing_table"
+      ],
+      "update get": []
+    },
+    "extra": "name accessed",
+    "newWarnings": [
+      "tinydb\\table.py: E501 line too long (90 > 79 characters)"
+    ],
+    "diff": [],
+    "unique": [
+      "tests/test_storages.py::test_custom_storage_missing_table"
+    ]
+  },
+  "F": {
+    "tinydb": [
+      16,
+      49
+    ],
+    "tests": [
+      48,
+      1
+    ],
+    "lint": [
+      "tinydb\\database.py:33:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:119:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\database.py:153:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:20:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:48:80: E501 line too long (95 > 79 characters)",
+      "tinydb\\queries.py:72:80: E501 line too long (82 > 79 characters)",
+      "tinydb\\queries.py:113:80: E501 line too long (81 > 79 characters)",
+      "tinydb\\queries.py:123:80: E501 line too long (80 > 79 characters)",
+      "tinydb\\queries.py:516:1: E302 expected 2 blank lines, found 1",
+      "tinydb\\storages.py:90:80: E501 line too long (96 > 79 characters)",
+      "tinydb\\storages.py:118:80: E501 line too long (103 > 79 characters)",
+      "tinydb\\storages.py:155:80: E501 line too long (98 > 79 characters)",
+      "tinydb\\table.py:293:1: W293 blank line contains whitespace",
+      "tinydb\\table.py:513:80: E501 line too long (87 > 79 characters)",
+      "tinydb\\table.py:528:80: E501 line too long (85 > 79 characters)",
+      "tinydb\\table.py:541:80: E501 line too long (84 > 79 characters)",
+      "tinydb\\table.py:709:80: E501 line too long (90 > 79 characters)",
+      "tinydb\\utils.py:90:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_queries.py:41:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:48:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_queries.py:200:24: E741 ambiguous variable name 'l'",
+      "tests\\test_tables.py:82:5: E731 do not assign a lambda expression, use a def",
+      "tests\\test_tables.py:165:80: E501 line too long (91 > 79 characters)",
+      "tests\\test_tinydb.py:353:80: E501 line too long (80 > 79 characters)",
+      "tests\\test_tinydb.py:713:5: E731 do not assign a lambda expression, use a def"
+    ],
+    "wheel": "tinydb-4.8.2-py3-none-any.whl",
+    "probes": {
+      "disk": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [],
+        {
+          "n": 2
+        },
+        1,
+        [
+          {
+            "root": true
+          }
+        ],
+        [
+          "_default"
+        ]
+      ],
+      "empty-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "empty-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "empty-read": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "empty-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "false-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-read": [
+        [],
+        [
+          "read"
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "false-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            true
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "missing-drop": [
+        null,
+        [
+          "read"
+        ],
+        "{}",
+        false
+      ],
+      "missing-list": [
+        [],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{}",
+        true
+      ],
+      "missing-read": [
+        [
+          {
+            "n": 9
+          }
+        ],
+        [
+          "read"
+        ],
+        "{}",
+        true
+      ],
+      "missing-update": [
+        [
+          9
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'9': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'9': {'n': 2}}}",
+        true
+      ],
+      "named-drop": [
+        null,
+        [
+          "read",
+          [
+            "write",
+            "{}",
+            true
+          ]
+        ],
+        "{}",
+        false
+      ],
+      "named-list": [
+        [
+          "x"
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "named-read": [
+        [
+          {
+            "n": 1
+          }
+        ],
+        [
+          "read"
+        ],
+        "{'x': {'1': {'n': 1}}}",
+        true
+      ],
+      "named-update": [
+        [
+          1
+        ],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {'1': {'n': 2}}}",
+            true
+          ]
+        ],
+        "{'x': {'1': {'n': 2}}}",
+        true
+      ],
+      "none-drop": [
+        null,
+        [
+          "read"
+        ],
+        "None",
+        false
+      ],
+      "none-list": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-name": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "read",
+          "name",
+          "name"
+        ],
+        "None",
+        true
+      ],
+      "none-read": [
+        [],
+        [
+          "read"
+        ],
+        "None",
+        true
+      ],
+      "none-update": [
+        [],
+        [
+          "read",
+          [
+            "write",
+            "{'x': {}}",
+            false
+          ]
+        ],
+        "{'x': {}}",
+        true
+      ],
+      "storage": [
+        [
+          "RuntimeError",
+          "second"
+        ],
+        [
+          "storage",
+          "read",
+          "storage"
+        ],
+        "{}",
+        false
+      ]
+    },
+    "passed": 206,
+    "before": 206,
+    "fail": {
+      "list twice": [],
+      "drop None writes": [
+        "tests/test_tables.py::test_missing_table_with_custom_storage"
+      ],
+      "drop missing writes": [
+        "tests/test_tables.py::test_missing_table_with_custom_storage"
+      ],
+      "read missing writes": [
+        "tests/test_tables.py::test_missing_table_with_custom_storage"
+      ],
+      "read None writes": [
+        "tests/test_tables.py::test_missing_table_with_custom_storage"
+      ],
+      "read eager name": [],
+      "update copy empty": [],
+      "update get": []
+    },
+    "extra": "name accessed",
+    "newWarnings": [
+      "tinydb\\table.py: E501 line too long (90 > 79 characters)"
+    ],
+    "diff": [
+      "false-list"
+    ],
+    "unique": [
+      "tests/test_tables.py::test_missing_table_with_custom_storage"
+    ]
+  }
+}

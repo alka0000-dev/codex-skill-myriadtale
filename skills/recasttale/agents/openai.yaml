@@ -1,0 +1,4 @@
+interface:
+  display_name: "RecastTale"
+  short_description: "既存の振る舞いを保ち、コードの理解や変更を難しくする構造を整理する"
+  default_prompt: "$recasttale 指定した関数の分岐を整理し、変更前後で振る舞いが一致するか確認してください。"
