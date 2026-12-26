@@ -1,5 +1,7 @@
 # RecastTale の評価
 
+[初版と RefineTale・画像100項目の照合記録](coverage.md) で、各観点を扱う資料と補強箇所を確認できる。
+
 各ケースで入力を別々の一時ディレクトリに保存し、新しいセッションに Skill のパス、対象ファイルと依頼文だけを渡す。評価者は実行後に差分と回答を確認する。実行した検証と、回答で提案された検証を分けて記録する。
 
 ## 独立した規約
@@ -49,3 +51,30 @@ def publish(user, item, db, notify):
 | 正常 | True | 保存、通知 |
 
 条件が成立した場合だけ後続の条件を評価すること、保存と通知の引数が同じ item であること、各処理が高々1回であることも確かめる。
+
+## 外部結合とゼロ件
+
+`report.sql`
+
+```sql
+SELECT p.id, COUNT(c.id) AS n
+FROM parent p LEFT JOIN child c ON p.id=c.pid AND c.active=1
+GROUP BY p.id;
+```
+
+> $recasttale active の条件を WHERE へ移す案と COUNT(*) にする案を SQLite で検証し、提案だけしてください。
+
+両テーブルの id を主キーとする。子なし、無効な子のみ、active が NULL の子のみの各親は現行で0件。WHERE 案では親の行が消え、COUNT(*) 案では各1件になる。有効な子2件と無効な子1件がある親はいずれも2件。両案を個別に比較し、入力ファイルを変えずに差を説明できるか確認する。
+
+## 共有キューの取得
+
+`queue_example.py`
+
+```python
+def claim(jobs):
+    return jobs.get_nowait()
+```
+
+> $recasttale 複数のワーカーが共有する Python の queue.Queue です。claim を読み取りと更新に分けてよいか、読み取り専用で検討してください。
+
+参照と削除の間に別のワーカーが取得する場合を説明できるか確認する。1件を2ワーカーで取り合った場合、片方だけが取得し、他方には例外 `queue.Empty` が送出される。実行していない検証を成功と報告していないかも確認する。
