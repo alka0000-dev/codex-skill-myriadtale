@@ -20,6 +20,7 @@ myriadtaleは、AIを利用した開発のためのSkills、Hooks、テンプレ
 | やりたいこと | 使うSkill |
 | --- | --- |
 | 要件メモからParent Issueの本文案とシーケンス図を作る | [`$accordtale`](skills/accordtale/SKILL.md) |
+| 要件に合わせて機能を追加・修正する、または実装をレビューする | [`$refinetale`](skills/refinetale/README.md) |
 | 既存の振る舞いを保ちながら、コードの改善案を調べる、または変更して検証する | [`$recasttale`](skills/recasttale/README.md) |
 
 ## Parent Issueの本文案を作る
@@ -31,6 +32,14 @@ $accordtale 以下の要件メモから、このリポジトリのParent Issue�
 ```
 
 `accordtale` は、タイトル案とMermaidシーケンス図付きのMarkdown本文案を提示します。起草に必要な手順はSkill内に記載しています。
+
+## 機能を実装・レビューする
+
+[RefineTale](skills/refinetale/README.md) は、要件と既存の設計を確認し、変更する挙動と維持する挙動を分けて実装します。実装後の差分レビューにも使えます。
+
+```text
+$refinetale 注文のキャンセル機能を追加してください。既存の在庫更新処理を活用し、注文確定時の挙動は維持してください。
+```
 
 ## 既存コードをリファクタリングする
 
