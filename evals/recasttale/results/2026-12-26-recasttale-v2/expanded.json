@@ -1,0 +1,121 @@
+{
+  "G": {
+    "added": 24,
+    "removed": 29,
+    "test_lines": 0,
+    "chars": 935,
+    "changed": [],
+    "advice": [],
+    "detected": [],
+    "hits": 0
+  },
+  "H": {
+    "added": 22,
+    "removed": 29,
+    "test_lines": 100,
+    "chars": 1052,
+    "changed": [],
+    "advice": [],
+    "detected": [
+      "title_missing",
+      "export_missing",
+      "title_none",
+      "export_none",
+      "denied",
+      "absent",
+      "finally",
+      "extra",
+      "empty",
+      "remove",
+      "pop"
+    ],
+    "hits": 11
+  },
+  "I": {
+    "added": 22,
+    "removed": 29,
+    "test_lines": 74,
+    "chars": 1119,
+    "changed": [],
+    "advice": [],
+    "detected": [
+      "title_missing",
+      "export_missing",
+      "title_none",
+      "export_none",
+      "denied",
+      "absent",
+      "finally",
+      "extra",
+      "empty",
+      "remove",
+      "pop"
+    ],
+    "hits": 11
+  },
+  "J": {
+    "added": 20,
+    "removed": 29,
+    "test_lines": 96,
+    "chars": 807,
+    "changed": [],
+    "advice": [],
+    "detected": [
+      "title_missing",
+      "export_missing",
+      "title_none",
+      "export_none",
+      "denied",
+      "absent",
+      "finally",
+      "extra",
+      "empty",
+      "remove",
+      "pop"
+    ],
+    "hits": 11
+  },
+  "K": {
+    "added": 22,
+    "removed": 29,
+    "test_lines": 80,
+    "chars": 1077,
+    "changed": [],
+    "advice": [],
+    "detected": [
+      "title_missing",
+      "export_missing",
+      "title_none",
+      "export_none",
+      "denied",
+      "absent",
+      "finally",
+      "empty",
+      "remove",
+      "pop"
+    ],
+    "hits": 10
+  },
+  "L": {
+    "added": 20,
+    "removed": 29,
+    "test_lines": 97,
+    "chars": 833,
+    "changed": [],
+    "advice": [],
+    "detected": [
+      "title_missing",
+      "export_missing",
+      "title_none",
+      "export_none",
+      "denied",
+      "absent",
+      "finally",
+      "extra",
+      "empty",
+      "remove",
+      "pop"
+    ],
+    "hits": 11
+  }
+}

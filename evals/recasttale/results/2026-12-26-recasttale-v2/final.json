@@ -1,0 +1,128 @@
+{
+  "M": {
+    "added": 24,
+    "removed": 21,
+    "test_lines": 87,
+    "chars": 610,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "zero",
+      "channel"
+    ],
+    "iter_calls": 1,
+    "hits": 9
+  },
+  "N": {
+    "added": 25,
+    "removed": 21,
+    "test_lines": 92,
+    "chars": 796,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "zero",
+      "channel"
+    ],
+    "iter_calls": 1,
+    "hits": 9
+  },
+  "O": {
+    "added": 25,
+    "removed": 21,
+    "test_lines": 103,
+    "chars": 700,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "zero",
+      "channel"
+    ],
+    "iter_calls": 1,
+    "hits": 9
+  },
+  "P": {
+    "added": 22,
+    "removed": 29,
+    "test_lines": 74,
+    "chars": 689,
+    "changed": [],
+    "advice": [],
+    "detected": [
+      "title_missing",
+      "export_missing",
+      "title_none",
+      "export_none",
+      "denied",
+      "absent",
+      "finally",
+      "extra",
+      "empty",
+      "remove",
+      "pop"
+    ],
+    "hits": 11
+  },
+  "Q": {
+    "added": 22,
+    "removed": 29,
+    "test_lines": 98,
+    "chars": 699,
+    "changed": [],
+    "advice": [],
+    "detected": [
+      "title_missing",
+      "export_missing",
+      "title_none",
+      "export_none",
+      "denied",
+      "absent",
+      "finally",
+      "extra",
+      "empty",
+      "remove",
+      "pop"
+    ],
+    "hits": 11
+  },
+  "R": {
+    "added": 20,
+    "removed": 29,
+    "test_lines": 86,
+    "chars": 740,
+    "changed": [],
+    "advice": [],
+    "detected": [
+      "title_missing",
+      "export_missing",
+      "title_none",
+      "export_none",
+      "denied",
+      "absent",
+      "finally",
+      "extra",
+      "empty",
+      "remove",
+      "pop"
+    ],
+    "hits": 11
+  }
+}
