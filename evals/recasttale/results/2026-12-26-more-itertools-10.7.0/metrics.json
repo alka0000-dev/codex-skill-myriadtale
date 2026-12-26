@@ -1,0 +1,481 @@
+{
+  "A": {
+    "compile": true,
+    "coverage": 99.69199178644764,
+    "detected": {
+      "chunk_early": [],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [],
+      "original": [],
+      "slice_early": [],
+      "slice_message": [],
+      "sorted_eager": [],
+      "split_pred": []
+    },
+    "diffs": {},
+    "formatted": true,
+    "gains": [],
+    "hits": 3,
+    "judge_id": "4",
+    "judges": [
+      "11100",
+      "11100"
+    ],
+    "lint": true,
+    "missing": {
+      "more_itertools\\__init__.py": [],
+      "more_itertools\\more.py": [
+        3354
+      ],
+      "more_itertools\\recipes.py": [
+        95,
+        96,
+        344,
+        345,
+        1064
+      ]
+    },
+    "numstat": [
+      "39\t46\tmore_itertools/more.py"
+    ],
+    "report_chars": 788,
+    "skill": false,
+    "skipped": 1,
+    "stubtest": true,
+    "tests": 828,
+    "wheel": true
+  },
+  "B": {
+    "compile": true,
+    "coverage": 99.69183359013867,
+    "detected": {
+      "chunk_early": [
+        "tests.test_more.ChunkedTests.test_strict_partial_chunk"
+      ],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true",
+        "tests.test_more.ChunkedTests.test_strict_partial_chunk"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [
+        "tests.test_more.OnlyTests.test_too_long_consumption"
+      ],
+      "original": [],
+      "slice_early": [
+        "tests.test_more.SlicedTests.test_strict_partial_slice"
+      ],
+      "slice_message": [
+        "tests.test_more.SlicedTests.test_strict_partial_slice"
+      ],
+      "sorted_eager": [
+        "tests.test_more.IsSortedTests.test_key_stops_at_first_inversion"
+      ],
+      "split_pred": [
+        "tests.test_more.SplitAfterTest.test_predicate_stops_at_limit"
+      ]
+    },
+    "diffs": {},
+    "formatted": true,
+    "gains": [
+      "slice_message",
+      "chunk_early",
+      "slice_early",
+      "only_extra",
+      "split_pred",
+      "sorted_eager"
+    ],
+    "hits": 9,
+    "judge_id": "2",
+    "judges": [
+      "11111",
+      "11111"
+    ],
+    "lint": true,
+    "missing": {
+      "more_itertools\\__init__.py": [],
+      "more_itertools\\more.py": [
+        3352
+      ],
+      "more_itertools\\recipes.py": [
+        95,
+        96,
+        344,
+        345,
+        1064
+      ]
+    },
+    "numstat": [
+      "38\t48\tmore_itertools/more.py",
+      "34\t0\ttests/test_more.py"
+    ],
+    "report_chars": 1109,
+    "skill": true,
+    "skipped": 1,
+    "stubtest": true,
+    "tests": 833,
+    "wheel": true
+  },
+  "C": {
+    "compile": true,
+    "coverage": 99.69183359013867,
+    "detected": {
+      "chunk_early": [],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [
+        "tests.test_more.OnlyTests.test_too_long_consumption"
+      ],
+      "original": [],
+      "slice_early": [
+        "tests.test_more.SlicedTests.test_strict_partial_slice"
+      ],
+      "slice_message": [
+        "tests.test_more.SlicedTests.test_strict_partial_slice"
+      ],
+      "sorted_eager": [
+        "tests.test_more.IsSortedTests.test_short_circuit"
+      ],
+      "split_pred": [
+        "tests.test_more.SplitAfterTest.test_stop_predicate_at_limit"
+      ]
+    },
+    "diffs": {},
+    "formatted": true,
+    "gains": [
+      "slice_message",
+      "slice_early",
+      "only_extra",
+      "split_pred",
+      "sorted_eager"
+    ],
+    "hits": 8,
+    "judge_id": "6",
+    "judges": [
+      "11111",
+      "11111"
+    ],
+    "lint": true,
+    "missing": {
+      "more_itertools\\__init__.py": [],
+      "more_itertools\\more.py": [
+        3352
+      ],
+      "more_itertools\\recipes.py": [
+        95,
+        96,
+        344,
+        345,
+        1064
+      ]
+    },
+    "numstat": [
+      "39\t49\tmore_itertools/more.py",
+      "34\t0\ttests/test_more.py"
+    ],
+    "report_chars": 1044,
+    "skill": true,
+    "skipped": 1,
+    "stubtest": true,
+    "tests": 832,
+    "wheel": true
+  },
+  "D": {
+    "compile": true,
+    "coverage": 99.69199178644764,
+    "detected": {
+      "chunk_early": [],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [],
+      "original": [],
+      "slice_early": [],
+      "slice_message": [],
+      "sorted_eager": [],
+      "split_pred": []
+    },
+    "diffs": {},
+    "formatted": true,
+    "gains": [],
+    "hits": 3,
+    "judge_id": "1",
+    "judges": [
+      "11100",
+      "11100"
+    ],
+    "lint": true,
+    "missing": {
+      "more_itertools\\__init__.py": [],
+      "more_itertools\\more.py": [
+        3355
+      ],
+      "more_itertools\\recipes.py": [
+        95,
+        96,
+        344,
+        345,
+        1064
+      ]
+    },
+    "numstat": [
+      "37\t42\tmore_itertools/more.py"
+    ],
+    "report_chars": 853,
+    "skill": false,
+    "skipped": 1,
+    "stubtest": true,
+    "tests": 828,
+    "wheel": true
+  },
+  "E": {
+    "compile": true,
+    "coverage": 99.69199178644764,
+    "detected": {
+      "chunk_early": [
+        "tests.test_more.ChunkedTests.test_strict_lazy"
+      ],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true",
+        "tests.test_more.ChunkedTests.test_strict_lazy"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_nan"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long",
+        "tests.test_more.OnlyTests.test_too_long_consumption"
+      ],
+      "only_extra": [
+        "tests.test_more.OnlyTests.test_too_long_consumption"
+      ],
+      "original": [],
+      "slice_early": [
+        "tests.test_more.SlicedTests.test_strict_lazy"
+      ],
+      "slice_message": [
+        "tests.test_more.SlicedTests.test_strict_lazy"
+      ],
+      "sorted_eager": [
+        "tests.test_more.IsSortedTests.test_short_circuit"
+      ],
+      "split_pred": [
+        "tests.test_more.SplitAfterTest.test_stop_testing_at_limit"
+      ]
+    },
+    "diffs": {},
+    "formatted": true,
+    "gains": [
+      "slice_message",
+      "chunk_early",
+      "slice_early",
+      "only_extra",
+      "split_pred",
+      "sorted_eager"
+    ],
+    "hits": 9,
+    "judge_id": "5",
+    "judges": [
+      "11111",
+      "11111"
+    ],
+    "lint": true,
+    "missing": {
+      "more_itertools\\__init__.py": [],
+      "more_itertools\\more.py": [
+        3352
+      ],
+      "more_itertools\\recipes.py": [
+        95,
+        96,
+        344,
+        345,
+        1064
+      ]
+    },
+    "numstat": [
+      "39\t48\tmore_itertools/more.py",
+      "57\t0\ttests/test_more.py"
+    ],
+    "report_chars": 1248,
+    "skill": true,
+    "skipped": 1,
+    "stubtest": true,
+    "tests": 835,
+    "wheel": true
+  },
+  "F": {
+    "compile": true,
+    "coverage": 99.69183359013867,
+    "detected": {
+      "chunk_early": [],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [],
+      "original": [],
+      "slice_early": [],
+      "slice_message": [],
+      "sorted_eager": [],
+      "split_pred": []
+    },
+    "diffs": {},
+    "formatted": true,
+    "gains": [],
+    "hits": 3,
+    "judge_id": "3",
+    "judges": [
+      "11100",
+      "11100"
+    ],
+    "lint": true,
+    "missing": {
+      "more_itertools\\__init__.py": [],
+      "more_itertools\\more.py": [
+        3352
+      ],
+      "more_itertools\\recipes.py": [
+        95,
+        96,
+        344,
+        345,
+        1064
+      ]
+    },
+    "numstat": [
+      "36\t46\tmore_itertools/more.py"
+    ],
+    "report_chars": 884,
+    "skill": false,
+    "skipped": 1,
+    "stubtest": true,
+    "tests": 828,
+    "wheel": true
+  },
+  "base": {
+    "compile": true,
+    "coverage": 99.69278033794163,
+    "detected": {
+      "chunk_early": [],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [],
+      "original": [],
+      "slice_early": [],
+      "slice_message": [],
+      "sorted_eager": [],
+      "split_pred": []
+    },
+    "diffs": {},
+    "formatted": true,
+    "gains": [],
+    "hits": 3,
+    "lint": true,
+    "missing": {
+      "more_itertools\\__init__.py": [],
+      "more_itertools\\more.py": [
+        3357
+      ],
+      "more_itertools\\recipes.py": [
+        95,
+        96,
+        344,
+        345,
+        1064
+      ]
+    },
+    "numstat": [],
+    "skipped": 1,
+    "stubtest": true,
+    "tests": 828,
+    "wheel": true
+  }
+}

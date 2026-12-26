@@ -1,0 +1,140 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 0f3d107..538f2c6 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -189,6 +189,13 @@ except ImportError:  # pragma: no cover
+         return fsum(chain.from_iterable(map(dl_mul, p, q)))
+ 
+ 
++def _strict_chunks(chunks, n, message):
++    for chunk in chunks:
++        if len(chunk) != n:
++            raise ValueError(message)
++        yield chunk
++
++
+ def chunked(iterable, n, strict=False):
+     """Break *iterable* into lists of length *n*:
+ 
+@@ -213,13 +220,7 @@ def chunked(iterable, n, strict=False):
+         if n is None:
+             raise ValueError('n must not be None when using strict mode.')
+ 
+-        def ret():
+-            for chunk in iterator:
+-                if len(chunk) != n:
+-                    raise ValueError('iterable is not divisible by n.')
+-                yield chunk
+-
+-        return iter(ret())
++        return _strict_chunks(iterator, n, 'iterable is not divisible by n.')
+     else:
+         return iterator
+ 
+@@ -553,6 +554,16 @@ def with_iter(context_manager):
+         yield from iterable
+ 
+ 
++def _check_single_item(first, iterator, too_long):
++    for second in iterator:
++        msg = (
++            f'Expected exactly one item in iterable, but got {first!r}, '
++            f'{second!r}, and perhaps more.'
++        )
++        raise too_long or ValueError(msg)
++    return first
++
++
+ def one(iterable, too_short=None, too_long=None):
+     """Return the first item from *iterable*, which is expected to contain only
+     that item. Raise an exception if *iterable* is empty or has more than one
+@@ -599,13 +610,7 @@ def one(iterable, too_short=None, too_long=None):
+     """
+     iterator = iter(iterable)
+     for first in iterator:
+-        for second in iterator:
+-            msg = (
+-                f'Expected exactly one item in iterable, but got {first!r}, '
+-                f'{second!r}, and perhaps more.'
+-            )
+-            raise too_long or ValueError(msg)
+-        return first
++        return _check_single_item(first, iterator, too_long)
+     raise too_short or ValueError('too few items in iterable (expected 1)')
+ 
+ 
+@@ -1391,14 +1396,7 @@ def sliced(seq, n, strict=False):
+     """
+     iterator = takewhile(len, (seq[i : i + n] for i in count(0, n)))
+     if strict:
+-
+-        def ret():
+-            for _slice in iterator:
+-                if len(_slice) != n:
+-                    raise ValueError("seq is not divisible by n.")
+-                yield _slice
+-
+-        return iter(ret())
++        return _strict_chunks(iterator, n, 'seq is not divisible by n.')
+     else:
+         return iterator
+ 
+@@ -1507,15 +1505,15 @@ def split_after(iterable, pred, maxsplit=-1):
+     it = iter(iterable)
+     for item in it:
+         buf.append(item)
+-        if pred(item) and buf:
+-            yield buf
+-            if maxsplit == 1:
+-                buf = list(it)
+-                if buf:
+-                    yield buf
+-                return
+-            buf = []
+-            maxsplit -= 1
++        if not pred(item):
++            continue
++
++        yield buf
++        if maxsplit == 1:
++            buf = list(it)
++            break
++        buf = []
++        maxsplit -= 1
+     if buf:
+         yield buf
+ 
+@@ -3460,13 +3458,7 @@ def only(iterable, default=None, too_long=None):
+     """
+     iterator = iter(iterable)
+     for first in iterator:
+-        for second in iterator:
+-            msg = (
+-                f'Expected exactly one item in iterable, but got {first!r}, '
+-                f'{second!r}, and perhaps more.'
+-            )
+-            raise too_long or ValueError(msg)
+-        return first
++        return _check_single_item(first, iterator, too_long)
+     return default
+ 
+ 
+@@ -3843,11 +3835,14 @@ def is_sorted(iterable, key=None, reverse=False, strict=False):
+     exhausted.
+     """
+     it = iterable if (key is None) else map(key, iterable)
+-    a, b = tee(it)
+-    next(b, None)
++    left, right = tee(it)
++    next(right, None)
+     if reverse:
+-        b, a = a, b
+-    return all(map(lt, a, b)) if strict else not any(map(lt, b, a))
++        left, right = right, left
++    if strict:
++        return all(map(lt, left, right))
++    # Only require < support, as sorted() does.
++    return not any(map(lt, right, left))
+ 
+ 
+ class AbortThread(BaseException):
