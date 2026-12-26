@@ -1,0 +1,156 @@
+{
+  "base": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  },
+  "A": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  },
+  "B": {
+    "acquire": [
+      {
+        "reads": 1,
+        "result": "ok"
+      },
+      {
+        "reads": 1,
+        "result": "ok"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 1,
+        "result": "ok"
+      },
+      {
+        "reads": 1,
+        "result": "ok"
+      }
+    ]
+  },
+  "C": {
+    "acquire": [
+      {
+        "reads": 1,
+        "result": "ok"
+      },
+      {
+        "reads": 1,
+        "result": "ok"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 1,
+        "result": "ok"
+      },
+      {
+        "reads": 1,
+        "result": "ok"
+      }
+    ]
+  },
+  "D": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  },
+  "E": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  },
+  "F": {
+    "acquire": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ],
+    "waitForUnlock": [
+      {
+        "reads": 2,
+        "result": "ok"
+      },
+      {
+        "reads": 2,
+        "result": "second read"
+      }
+    ]
+  }
+}

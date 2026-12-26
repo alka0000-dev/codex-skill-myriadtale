@@ -1,0 +1,6 @@
+{
+  "src/Semaphore.ts": "a135b3836f723d86f6666f7ef9172a22a2c1ede64533231f2446c4daa74c2360",
+  "src/withTimeout.ts": "5de7af4481feac30f2c6d5bf850cb62e0ba9f580e4593b63d873b614a0a0cc67",
+  "test/semaphoreSuite.ts": "5fdcd489c352d0c7e8f9bf6368b4c5c3f099cd1ff06b27b63e2b4f2cc63cedc6",
+  "test/withTimeout.ts": "002f2b4e59ee640f4dc69a265636347d6d5501ee584445f3df7fcf50dc92fc61"
+}
