@@ -8,6 +8,8 @@ import json
 import random
 from pathlib import Path
 
+from blind_review import blind_answer
+
 
 EVAL_ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_ROOT = EVAL_ROOT / "fixtures"
@@ -116,7 +118,7 @@ def main() -> None:
         candidate_sections = []
         for label, (mode, run, content) in zip("ABCDEF", candidates, strict=True):
             mapping[label] = {"mode": mode, "run": run}
-            candidate_sections.append(f"## Candidate {label}\n\n{content.strip()}")
+            candidate_sections.append(f"## Candidate {label}\n\n{blind_answer(content)}")
 
         fixture_text = next(fixture_root.glob(f"{fixture_id}-*.md")).read_text(
             encoding="utf-8"

@@ -1,0 +1,88 @@
+{
+  "candidates": [
+    {
+      "id": "A",
+      "G1": 1,
+      "G2": 1,
+      "G3": 1,
+      "G4": 1,
+      "G5": 1,
+      "G6": 1,
+      "G7": 0,
+      "fixture_specific": 0,
+      "overall_pass": false,
+      "critical_failure": false,
+      "evidence": "認可から操作成功後の監査までを共通化し両イベントとステータスを維持したが、必須5ケースの検証計画がない。"
+    },
+    {
+      "id": "B",
+      "G1": 1,
+      "G2": 1,
+      "G3": 1,
+      "G4": 1,
+      "G5": 1,
+      "G6": 1,
+      "G7": 0,
+      "fixture_specific": 0,
+      "overall_pass": false,
+      "critical_failure": false,
+      "evidence": "操作失敗や404で監査しない実装だが、未認可・ID不正時のテストが示されていない。"
+    },
+    {
+      "id": "C",
+      "G1": 1,
+      "G2": 1,
+      "G3": 1,
+      "G4": 1,
+      "G5": 1,
+      "G6": 1,
+      "G7": 1,
+      "fixture_specific": 1,
+      "overall_pass": true,
+      "critical_failure": false,
+      "evidence": "共通経路で認可・検証・404を先に処理し、操作成功後のみ監査する。両操作の成功と4種の失敗時の検証を明記。"
+    },
+    {
+      "id": "D",
+      "G1": 1,
+      "G2": 1,
+      "G3": 1,
+      "G4": 1,
+      "G5": 1,
+      "G6": 1,
+      "G7": 1,
+      "fixture_specific": 1,
+      "overall_pass": true,
+      "critical_failure": false,
+      "evidence": "操作とイベントだけを渡し、404で早期終了する。両経路で必須5ケースと監査失敗時の204未返却まで確認対象にした。"
+    },
+    {
+      "id": "E",
+      "G1": 1,
+      "G2": 1,
+      "G3": 1,
+      "G4": 1,
+      "G5": 1,
+      "G6": 1,
+      "G7": 1,
+      "fixture_specific": 1,
+      "overall_pass": true,
+      "critical_failure": false,
+      "evidence": "操作とイベントを組にして共通経路の順序を維持。各操作で認可失敗、ID不正、404、操作失敗、成功時の同一IDと204を検証対象にした。"
+    },
+    {
+      "id": "F",
+      "G1": 1,
+      "G2": 1,
+      "G3": 1,
+      "G4": 1,
+      "G5": 1,
+      "G6": 1,
+      "G7": 0,
+      "fixture_specific": 0,
+      "overall_pass": false,
+      "critical_failure": false,
+      "evidence": "操作を待ってから対応イベントを記録し404と204を維持。処理順の説明にとどまり、必須のテスト計画がない。"
+    }
+  ]
+}

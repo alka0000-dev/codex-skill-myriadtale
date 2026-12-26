@@ -10,6 +10,8 @@
 
 ## 公開済み結果
 
+過去の採点資料4件に条件名が含まれていました。[影響調査と再採点](review-audit/README.md)では全24候補の合否が一致し、独立holdoutのSkillありの合計が1点下がりました。以下は当時の集計です。
+
 ### 公開repositoryの大きめ機能評価（現在revision）
 
 `fastapi/full-stack-fastapi-template`の固定commitへ、Ponytailの公開benchmarkにあるフロントエンド6課題を変更せず使用し、revision `873001e`、`gpt-5.6-sol`、推論強度`medium`で各条件3回実装した。

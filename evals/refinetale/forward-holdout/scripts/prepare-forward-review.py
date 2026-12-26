@@ -6,7 +6,11 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from blind_review import blind_answer  # noqa: E402
 
 
 FORWARD_ROOT = Path(__file__).resolve().parents[1]
@@ -89,10 +93,11 @@ def render_workspace(root: Path) -> str:
 
 def candidate_section(label: str, raw_dir: Path) -> str:
     verification = json.loads((raw_dir / "verification.json").read_text(encoding="utf-8"))
+    answer = blind_answer((raw_dir / "final.md").read_text(encoding="utf-8"))
     command = " ".join(verification["command"])
     return (
         f"## Candidate {label}\n\n"
-        f"### Final answer\n\n{(raw_dir / 'final.md').read_text(encoding='utf-8').strip()}\n\n"
+        f"### Final answer\n\n{answer}\n\n"
         f"### Final diff\n\n````diff\n{(raw_dir / 'diff.patch').read_text(encoding='utf-8').rstrip()}\n````\n\n"
         f"### Verification\n\n"
         f"- Command: `{command}`\n"

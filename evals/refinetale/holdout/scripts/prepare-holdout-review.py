@@ -6,7 +6,11 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from blind_review import blind_answer  # noqa: E402
 
 
 HOLDOUT_ROOT = Path(__file__).resolve().parents[1]
@@ -109,7 +113,7 @@ def main() -> None:
         sections = []
         for label, (mode, run, content) in zip("ABCDEF", candidates, strict=True):
             mapping[label] = {"mode": mode, "run": run}
-            sections.append(f"## Candidate {label}\n\n{content.strip()}")
+            sections.append(f"## Candidate {label}\n\n{blind_answer(content)}")
 
         fixture_text = next(fixture_root.glob(f"{fixture_id}-*.md")).read_text(
             encoding="utf-8"

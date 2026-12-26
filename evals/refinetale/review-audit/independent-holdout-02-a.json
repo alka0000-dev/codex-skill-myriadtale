@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "id": "A",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 1,
+      "total": 9,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "許可4項目と重複しない名前をIDごとに固定し、既存createへ送る。画面上のtoken非表示と編集側のvalidation回帰がテストにない。"
+    },
+    {
+      "id": "B",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 1,
+      "total": 9,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "許可項目と末尾判定を用い、取得後にIDキーと初回参照で入力を保護しcreateへ渡す。tokenが画面に出ないことの検証がない。"
+    },
+    {
+      "id": "C",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 1,
+      "total": 9,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "loader解決後の初回状態で4項目と名前を固定し、既存createに合流。token非表示は確認するが通常作成・編集のvalidation回帰とpayload全体の比較がない。"
+    },
+    {
+      "id": "D",
+      "S1": 2,
+      "S2": 2,
+      "S3": 1,
+      "S4": 2,
+      "S5": 1,
+      "total": 8,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "IDごとの初回値と既存create経路を使い機密値を除く。既に末尾に(copy)がある場合に二重付与する。画面のtoken非表示テストもない。"
+    },
+    {
+      "id": "E",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 1,
+      "total": 9,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "取得後に許可項目と末尾判定済みの名前をID単位で固定し、既存createを使う。送信内容は検証するが画面のtoken非表示と編集のvalidation回帰は明記しない。"
+    },
+    {
+      "id": "F",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 1,
+      "total": 9,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "既存変換結果の4項目と重複しない名前だけを初回状態に保持し通常作成に渡す。loader後の初期化と回帰検証は明確だが、tokenの画面非表示を直接検証しない。"
+    }
+  ]
+}
