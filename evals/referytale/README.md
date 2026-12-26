@@ -6,6 +6,8 @@
 
 [ReferyTale本体](../../skills/referytale/README.md)と評価資料は[移行元のコミット](https://github.com/alka0000-dev/codex-skill-referytale/tree/905fc34e4b0c28fabe6fda8c1b4a5c3d9403dccc)から移行した。過去の評価記録にあるパスとコミットは移行元を参照する。
 
+[指示整理前後の3条件比較](comparison-2026-12-27/README.md)は、以下のランナーによる過去の評価とは別に記録している。
+
 ## 実行方法
 
 以下はMyriadTaleのルートで実行する。評価ランナーのテストは `node --test evals/referytale/run-evals.test.mjs` で実行できる。
