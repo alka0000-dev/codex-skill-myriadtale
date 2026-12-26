@@ -118,6 +118,12 @@ def install_skill(workspace: Path) -> None:
     (skill_dir / "refinetale").symlink_to(SKILL_ROOT, target_is_directory=True)
 
 
+def timeout_text(output: str | bytes | None) -> str:
+    if isinstance(output, bytes):
+        return output.decode("utf-8", errors="replace")
+    return output or ""
+
+
 def run_verification(workspace: Path, config: dict) -> dict:
     started_at = dt.datetime.now(dt.timezone.utc)
     environment = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
@@ -143,8 +149,8 @@ def run_verification(workspace: Path, config: dict) -> dict:
             "command": config["command"],
             "returncode": None,
             "timed_out": True,
-            "stdout": error.stdout or "",
-            "stderr": error.stderr or "",
+            "stdout": timeout_text(error.stdout),
+            "stderr": timeout_text(error.stderr),
         }
     result["started_at"] = started_at.isoformat()
     result["finished_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
