@@ -165,6 +165,7 @@ def collect_diff(workspace: Path) -> str:
             "diff",
             "--no-ext-diff",
             "--binary",
+            "HEAD",
             "--",
             ".",
             ":(exclude).agents",
