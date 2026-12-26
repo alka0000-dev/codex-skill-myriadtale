@@ -19,19 +19,8 @@ myriadtaleは、AIを利用した開発のためのSkills、Hooks、テンプレ
 
 | やりたいこと | 使うSkill |
 | --- | --- |
-| 要件メモからParent Issueの本文案とシーケンス図を作る | [`$accordtale`](skills/accordtale/SKILL.md) |
 | 要件に合わせて機能を追加・修正する、または実装をレビューする | [`$refinetale`](skills/refinetale/README.md) |
 | 既存の振る舞いを保ちながら、コードの改善案を調べる、または変更して検証する | [`$recasttale`](skills/recasttale/README.md) |
-
-## Parent Issueの本文案を作る
-
-このリポジトリでCodexを開き、要件メモとともに次のように依頼します。
-
-```text
-$accordtale 以下の要件メモから、このリポジトリのParent Issue本文案を作ってください。
-```
-
-`accordtale` は、タイトル案とMermaidシーケンス図付きのMarkdown本文案を提示します。起草に必要な手順はSkill内に記載しています。
 
 ## 機能を実装・レビューする
 
