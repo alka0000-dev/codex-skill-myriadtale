@@ -1,0 +1,294 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index d3051c1..a5993cb 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -373,6 +373,16 @@ class _TimedCache(Cache):
+         with self.__timer:
+             return Cache.setdefault(self, *args, **kwargs)
+ 
++    def _popitem(self, order):
++        with self.timer as time:
++            self.expire(time)
++            try:
++                key = next(iter(order))
++            except StopIteration:
++                raise KeyError("%s is empty" % type(self).__name__) from None
++            else:
++                return (key, self.pop(key))
++
+ 
+ class TTLCache(_TimedCache):
+     """LRU Cache implementation with per-item time-to-live (TTL) value."""
+@@ -494,14 +504,7 @@ class TTLCache(_TimedCache):
+         has not already expired.
+ 
+         """
+-        with self.timer as time:
+-            self.expire(time)
+-            try:
+-                key = next(iter(self.__links))
+-            except StopIteration:
+-                raise KeyError("%s is empty" % type(self).__name__) from None
+-            else:
+-                return (key, self.pop(key))
++        return self._popitem(self.__links)
+ 
+     def __getlink(self, key):
+         value = self.__links[key]
+@@ -616,14 +619,7 @@ class TLRUCache(_TimedCache):
+         has not already expired.
+ 
+         """
+-        with self.timer as time:
+-            self.expire(time)
+-            try:
+-                key = next(iter(self.__items))
+-            except StopIteration:
+-                raise KeyError("%s is empty" % self.__class__.__name__) from None
+-            else:
+-                return (key, self.pop(key))
++        return self._popitem(self.__items)
+ 
+     def __getitem(self, key):
+         value = self.__items[key]
+diff --git a/src/cachetools/_decorators.py b/src/cachetools/_decorators.py
+index fcac1e0..67769eb 100644
+--- a/src/cachetools/_decorators.py
++++ b/src/cachetools/_decorators.py
+@@ -1,6 +1,23 @@
+ """Extensible memoizing decorator helpers."""
+ 
+ 
++def _store_locked(cache, k, v, lock):
++    with lock:
++        try:
++            # in case of a race, prefer the item already in the cache
++            return cache.setdefault(k, v)
++        except ValueError:
++            return v  # value too large
++
++
++def _store_unlocked(cache, k, v):
++    try:
++        cache[k] = v
++    except ValueError:
++        pass  # value too large
++    return v
++
++
+ def _cached_locked_info(func, cache, key, lock, info):
+     hits = misses = 0
+ 
+@@ -15,12 +32,7 @@ def _cached_locked_info(func, cache, key, lock, info):
+             except KeyError:
+                 misses += 1
+         v = func(*args, **kwargs)
+-        with lock:
+-            try:
+-                # in case of a race, prefer the item already in the cache
+-                return cache.setdefault(k, v)
+-            except ValueError:
+-                return v  # value too large
++        return _store_locked(cache, k, v, lock)
+ 
+     def cache_clear():
+         nonlocal hits, misses
+@@ -50,11 +62,7 @@ def _cached_unlocked_info(func, cache, key, info):
+         except KeyError:
+             misses += 1
+         v = func(*args, **kwargs)
+-        try:
+-            cache[k] = v
+-        except ValueError:
+-            pass  # value too large
+-        return v
++        return _store_unlocked(cache, k, v)
+ 
+     def cache_clear():
+         nonlocal hits, misses
+@@ -92,12 +100,7 @@ def _cached_locked(func, cache, key, lock):
+             except KeyError:
+                 pass  # key not found
+         v = func(*args, **kwargs)
+-        with lock:
+-            try:
+-                # in case of a race, prefer the item already in the cache
+-                return cache.setdefault(k, v)
+-            except ValueError:
+-                return v  # value too large
++        return _store_locked(cache, k, v, lock)
+ 
+     def cache_clear():
+         with lock:
+@@ -115,11 +118,7 @@ def _cached_unlocked(func, cache, key):
+         except KeyError:
+             pass  # key not found
+         v = func(*args, **kwargs)
+-        try:
+-            cache[k] = v
+-        except ValueError:
+-            pass  # value too large
+-        return v
++        return _store_unlocked(cache, k, v)
+ 
+     wrapper.cache_clear = lambda: cache.clear()
+     return wrapper
+diff --git a/src/cachetools/func.py b/src/cachetools/func.py
+index 3eafddf..4baf815 100644
+--- a/src/cachetools/func.py
++++ b/src/cachetools/func.py
+@@ -35,18 +35,22 @@ def _cache(cache, maxsize, typed):
+     return decorator
+ 
+ 
++def _policy_cache(cache_type, maxsize, typed):
++    if maxsize is None:
++        return _cache({}, None, typed)
++    elif callable(maxsize):
++        return _cache(cache_type(128), 128, typed)(maxsize)
++    else:
++        return _cache(cache_type(maxsize), maxsize, typed)
++
++
+ def fifo_cache(maxsize=128, typed=False):
+     """Decorator to wrap a function with a memoizing callable that saves
+     up to `maxsize` results based on a First In First Out (FIFO)
+     algorithm.
+ 
+     """
+-    if maxsize is None:
+-        return _cache({}, None, typed)
+-    elif callable(maxsize):
+-        return _cache(FIFOCache(128), 128, typed)(maxsize)
+-    else:
+-        return _cache(FIFOCache(maxsize), maxsize, typed)
++    return _policy_cache(FIFOCache, maxsize, typed)
+ 
+ 
+ def lfu_cache(maxsize=128, typed=False):
+@@ -55,12 +59,7 @@ def lfu_cache(maxsize=128, typed=False):
+     algorithm.
+ 
+     """
+-    if maxsize is None:
+-        return _cache({}, None, typed)
+-    elif callable(maxsize):
+-        return _cache(LFUCache(128), 128, typed)(maxsize)
+-    else:
+-        return _cache(LFUCache(maxsize), maxsize, typed)
++    return _policy_cache(LFUCache, maxsize, typed)
+ 
+ 
+ def lru_cache(maxsize=128, typed=False):
+@@ -69,12 +68,7 @@ def lru_cache(maxsize=128, typed=False):
+     algorithm.
+ 
+     """
+-    if maxsize is None:
+-        return _cache({}, None, typed)
+-    elif callable(maxsize):
+-        return _cache(LRUCache(128), 128, typed)(maxsize)
+-    else:
+-        return _cache(LRUCache(maxsize), maxsize, typed)
++    return _policy_cache(LRUCache, maxsize, typed)
+ 
+ 
+ def mru_cache(maxsize=128, typed=False):
+diff --git a/tests/test_cached.py b/tests/test_cached.py
+index 13600c8..0c2644d 100644
+--- a/tests/test_cached.py
++++ b/tests/test_cached.py
+@@ -188,6 +188,31 @@ class CacheWrapperTest(unittest.TestCase, DecoratorTestMixin):
+         self.assertEqual(wrapper.cache_info(), (0, 0, 2, 0))
+         self.assertEqual(lock.count, 11)
+ 
++    def test_store_after_concurrent_insert(self):
++        for info in (False, True):
++            for lock in (None, CountedLock()):
++                with self.subTest(info=info, lock=lock):
++                    cache = self.cache(1)
++
++                    @cachetools.cached(cache, lock=lock, info=info)
++                    def compute():
++                        cache[compute.cache_key()] = "inserted"
++                        return "computed"
++
++                    expected = "computed" if lock is None else "inserted"
++                    self.assertEqual(compute(), expected)
++                    self.assertEqual(compute(), expected)
++                    if info:
++                        self.assertEqual(compute.cache_info(), (1, 1, 1, 1))
++
++    def test_zero_size_cache_decorator_lock_info(self):
++        wrapper = cachetools.cached(self.cache(0), lock=CountedLock(), info=True)(
++            self.func
++        )
++        self.assertEqual(wrapper(0), 0)
++        self.assertEqual(wrapper(0), 1)
++        self.assertEqual(wrapper.cache_info(), (0, 2, 0, 0))
++
+     def test_zero_size_cache_decorator(self):
+         cache = self.cache(0)
+         wrapper = cachetools.cached(cache)(self.func)
+diff --git a/tests/test_func.py b/tests/test_func.py
+index 032e839..812afc9 100644
+--- a/tests/test_func.py
++++ b/tests/test_func.py
+@@ -99,6 +99,19 @@ class DecoratorTestMixin:
+         self.assertEqual(cached(RecursiveEquals(True)), RecursiveEquals(True))
+ 
+ 
++class CachePolicyTest(unittest.TestCase):
++    def test_cache_types(self):
++        for decorator, policy in (
++            (cachetools.func.fifo_cache, cachetools.FIFOCache),
++            (cachetools.func.lfu_cache, cachetools.LFUCache),
++            (cachetools.func.lru_cache, cachetools.LRUCache),
++        ):
++            with self.subTest(decorator=decorator):
++                self.assertIsInstance(decorator(abs).cache, policy)
++                self.assertIsInstance(decorator(2)(abs).cache, policy)
++                self.assertIsInstance(decorator(None)(abs).cache, dict)
++
++
+ class FIFODecoratorTest(unittest.TestCase, DecoratorTestMixin):
+     DECORATOR = staticmethod(cachetools.func.fifo_cache)
+ 
+diff --git a/tests/test_ttl.py b/tests/test_ttl.py
+index 957b360..977a5fc 100644
+--- a/tests/test_ttl.py
++++ b/tests/test_ttl.py
+@@ -1,7 +1,7 @@
+ import math
+ import unittest
+ 
+-from cachetools import TTLCache
++from cachetools import TLRUCache, TTLCache
+ 
+ from . import CacheTestMixin
+ 
+@@ -25,6 +25,24 @@ class TTLTestCache(TTLCache):
+         TTLCache.__init__(self, maxsize, ttl=ttl, timer=Timer(), **kwargs)
+ 
+ 
++class TimedPopitemTest(unittest.TestCase):
++    def test_popitem_freezes_time_and_skips_expired(self):
++        for cache in (
++            TTLCache(3, ttl=4, timer=Timer(auto=True)),
++            TLRUCache(3, ttu=lambda k, v, now: now + 4, timer=Timer(auto=True)),
++        ):
++            with self.subTest(policy=type(cache)):
++                cache["expired"] = 0
++                cache["first"] = 1
++                cache["second"] = 2
++                self.assertEqual(cache["first"], 1)
++                self.assertEqual(cache.popitem(), ("second", 2))
++                with self.assertRaises(KeyError) as error:
++                    cache.popitem()
++                message = type(cache).__name__ + " is empty"
++                self.assertEqual(error.exception.args, (message,))
++
++
+ class TTLCacheTest(unittest.TestCase, CacheTestMixin):
+     Cache = TTLTestCache
+ 

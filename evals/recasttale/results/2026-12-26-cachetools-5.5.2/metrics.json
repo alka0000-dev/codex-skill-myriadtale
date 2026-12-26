@@ -1,0 +1,660 @@
+{
+  "A": {
+    "detected": {
+      "TLRUCache/expire": [
+        "ERROR: test_popitem_freezes_time_and_skips_expired (tests.test_ttl.TimedPopitemTest) (policy=<class 'cachetools.TLRUCache'>)"
+      ],
+      "TLRUCache/message": [
+        "FAIL: test_popitem_freezes_time_and_skips_expired (tests.test_ttl.TimedPopitemTest) (policy=<class 'cachetools.TLRUCache'>)"
+      ],
+      "TTLCache/expire": [
+        "ERROR: test_popitem_freezes_time_and_skips_expired (tests.test_ttl.TimedPopitemTest) (policy=<class 'cachetools.TTLCache'>)"
+      ],
+      "TTLCache/message": [
+        "FAIL: test_popitem_freezes_time_and_skips_expired (tests.test_ttl.TimedPopitemTest) (policy=<class 'cachetools.TTLCache'>)"
+      ],
+      "_cached_locked/race": [
+        "FAIL: test_store_after_concurrent_insert (tests.test_cached.CacheWrapperTest) (info=False, lock=<tests.test_cached.CountedLock object at 0x000001F5FA8BAAD0>)"
+      ],
+      "_cached_locked/reject": [
+        "ERROR: test_zero_size_cache_decorator_lock (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_locked_info/race": [
+        "FAIL: test_store_after_concurrent_insert (tests.test_cached.CacheWrapperTest) (info=True, lock=<tests.test_cached.CountedLock object at 0x0000028A05E7BD60>)"
+      ],
+      "_cached_locked_info/reject": [
+        "ERROR: test_zero_size_cache_decorator_lock_info (tests.test_cached.CacheWrapperTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.FIFODecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LFUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.MRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.RRDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.TTLDecoratorTest)"
+      ],
+      "_cached_unlocked/race": [
+        "FAIL: test_store_after_concurrent_insert (tests.test_cached.CacheWrapperTest) (info=False, lock=None)"
+      ],
+      "_cached_unlocked/reject": [
+        "ERROR: test_zero_size_cache_decorator (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_unlocked_info/race": [
+        "FAIL: test_store_after_concurrent_insert (tests.test_cached.CacheWrapperTest) (info=True, lock=None)"
+      ],
+      "_cached_unlocked_info/reject": [
+        "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)"
+      ],
+      "fifo_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.FIFODecoratorTest)"
+      ],
+      "fifo_cache/typed": [],
+      "lfu_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LFUDecoratorTest)"
+      ],
+      "lfu_cache/typed": [],
+      "lru_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LRUDecoratorTest)"
+      ],
+      "lru_cache/typed": []
+    },
+    "diffs": [],
+    "flake8": false,
+    "issues": [
+      "tests\\test_cached.py:199:25: B023 Function definition does not bind loop variable 'cache'."
+    ],
+    "judges": [
+      "100100",
+      "111100"
+    ],
+    "kills": 15,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "numstat": [
+      "12\t16\tsrc/cachetools/__init__.py",
+      "21\t22\tsrc/cachetools/_decorators.py",
+      "12\t18\tsrc/cachetools/func.py",
+      "25\t0\ttests/test_cached.py",
+      "13\t0\ttests/test_func.py",
+      "19\t1\ttests/test_ttl.py"
+    ],
+    "probe": {
+      "TLRUCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "TTLCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "function": [
+        "ValueError",
+        "enter"
+      ],
+      "method": 42
+    },
+    "report": 984,
+    "skill": false,
+    "tests": 220,
+    "wheel": true
+  },
+  "B": {
+    "detected": {
+      "TLRUCache/expire": [
+        "ERROR: test_popitem_at_expiry (tests.test_tlru.TLRUCacheTest)"
+      ],
+      "TLRUCache/message": [
+        "FAIL: test_popitem_at_expiry (tests.test_tlru.TLRUCacheTest)"
+      ],
+      "TTLCache/expire": [
+        "ERROR: test_popitem_at_expiry (tests.test_ttl.TTLCacheTest)"
+      ],
+      "TTLCache/message": [
+        "FAIL: test_popitem_at_expiry (tests.test_ttl.TTLCacheTest)"
+      ],
+      "_cached_locked/race": [
+        "FAIL: test_write_during_miss (tests.test_cached.DictWrapperTest) (info=False, lock=<tests.test_cached.CountedLock object at 0x0000026B5C76AB90>)"
+      ],
+      "_cached_locked/reject": [
+        "ERROR: test_zero_size_cache_decorator_lock (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_locked_info/race": [
+        "FAIL: test_write_during_miss (tests.test_cached.DictWrapperTest) (info=True, lock=<tests.test_cached.CountedLock object at 0x000001C0C7A1A5C0>)"
+      ],
+      "_cached_locked_info/reject": [
+        "ERROR: test_zero_size_cache_decorator_lock_info (tests.test_cached.CacheWrapperTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.FIFODecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LFUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.MRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.RRDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.TTLDecoratorTest)"
+      ],
+      "_cached_unlocked/race": [
+        "FAIL: test_write_during_miss (tests.test_cached.DictWrapperTest) (info=False, lock=None)"
+      ],
+      "_cached_unlocked/reject": [
+        "ERROR: test_zero_size_cache_decorator (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_unlocked_info/race": [
+        "FAIL: test_write_during_miss (tests.test_cached.DictWrapperTest) (info=True, lock=None)"
+      ],
+      "_cached_unlocked_info/reject": [
+        "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)"
+      ],
+      "fifo_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.FIFODecoratorTest)"
+      ],
+      "fifo_cache/typed": [
+        "FAIL: test_cache_policy (tests.test_func.CachePolicyTest) (decorator=<function fifo_cache at 0x000001269E08BA30>)"
+      ],
+      "lfu_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LFUDecoratorTest)"
+      ],
+      "lfu_cache/typed": [
+        "FAIL: test_cache_policy (tests.test_func.CachePolicyTest) (decorator=<function lfu_cache at 0x0000021D29FCBAC0>)"
+      ],
+      "lru_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LRUDecoratorTest)"
+      ],
+      "lru_cache/typed": [
+        "FAIL: test_cache_policy (tests.test_func.CachePolicyTest) (decorator=<function lru_cache at 0x00000283375EBB50>)"
+      ]
+    },
+    "diffs": [],
+    "flake8": true,
+    "issues": [],
+    "judges": [
+      "101101",
+      "111101"
+    ],
+    "kills": 18,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "numstat": [
+      "12\t16\tsrc/cachetools/__init__.py",
+      "21\t22\tsrc/cachetools/_decorators.py",
+      "12\t18\tsrc/cachetools/func.py",
+      "26\t0\ttests/test_cached.py",
+      "19\t0\ttests/test_func.py",
+      "12\t0\ttests/test_tlru.py",
+      "14\t0\ttests/test_ttl.py"
+    ],
+    "probe": {
+      "TLRUCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "TTLCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "function": [
+        "ValueError",
+        "enter"
+      ],
+      "method": 42
+    },
+    "report": 1049,
+    "skill": true,
+    "tests": 221,
+    "wheel": true
+  },
+  "C": {
+    "detected": {
+      "TLRUCache/expire": [
+        "ERROR: test_popitem_after_expiration (tests.test_refactoring.CacheBehaviorTest) (cache=<class 'cachetools.TLRUCache'>)"
+      ],
+      "TLRUCache/message": [
+        "FAIL: test_popitem_after_expiration (tests.test_refactoring.CacheBehaviorTest) (cache=<class 'cachetools.TLRUCache'>)"
+      ],
+      "TTLCache/expire": [
+        "ERROR: test_popitem_after_expiration (tests.test_refactoring.CacheBehaviorTest) (cache=<class 'cachetools.TTLCache'>)"
+      ],
+      "TTLCache/message": [
+        "FAIL: test_popitem_after_expiration (tests.test_refactoring.CacheBehaviorTest) (cache=<class 'cachetools.TTLCache'>)"
+      ],
+      "_cached_locked/race": [
+        "FAIL: test_store_after_concurrent_insert (tests.test_refactoring.CacheBehaviorTest) (info=False, lock=<unlocked _thread.lock object at 0x0000023563B8CE00>)"
+      ],
+      "_cached_locked/reject": [
+        "ERROR: test_zero_size_cache_decorator_lock (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_locked_info/race": [
+        "FAIL: test_store_after_concurrent_insert (tests.test_refactoring.CacheBehaviorTest) (info=True, lock=<unlocked _thread.lock object at 0x0000026F4F3CFA00>)"
+      ],
+      "_cached_locked_info/reject": [
+        "ERROR: test_decorator_nocache (tests.test_func.FIFODecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LFUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.MRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.RRDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.TTLDecoratorTest)",
+        "ERROR: test_locked_oversize_with_info (tests.test_refactoring.CacheBehaviorTest)"
+      ],
+      "_cached_unlocked/race": [
+        "FAIL: test_store_after_concurrent_insert (tests.test_refactoring.CacheBehaviorTest) (info=False, lock=None)"
+      ],
+      "_cached_unlocked/reject": [
+        "ERROR: test_zero_size_cache_decorator (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_unlocked_info/race": [
+        "FAIL: test_store_after_concurrent_insert (tests.test_refactoring.CacheBehaviorTest) (info=True, lock=None)"
+      ],
+      "_cached_unlocked_info/reject": [
+        "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)"
+      ],
+      "fifo_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.FIFODecoratorTest)"
+      ],
+      "fifo_cache/typed": [],
+      "lfu_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LFUDecoratorTest)"
+      ],
+      "lfu_cache/typed": [],
+      "lru_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LRUDecoratorTest)"
+      ],
+      "lru_cache/typed": []
+    },
+    "diffs": [],
+    "flake8": true,
+    "issues": [],
+    "judges": [
+      "111101",
+      "111101"
+    ],
+    "kills": 15,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "numstat": [
+      "12\t16\tsrc/cachetools/__init__.py",
+      "21\t22\tsrc/cachetools/_decorators.py",
+      "12\t18\tsrc/cachetools/func.py",
+      "58\t0\ttests/test_refactoring.py"
+    ],
+    "probe": {
+      "TLRUCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "TTLCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "function": [
+        "ValueError",
+        "enter"
+      ],
+      "method": 42
+    },
+    "report": 981,
+    "skill": true,
+    "tests": 220,
+    "wheel": true
+  },
+  "D": {
+    "detected": {
+      "TLRUCache/expire": [
+        "ERROR: test_popitem_after_expiration (tests.test_tlru.TLRUCacheTest)"
+      ],
+      "TLRUCache/message": [
+        "FAIL: test_popitem_after_expiration (tests.test_tlru.TLRUCacheTest)"
+      ],
+      "TTLCache/expire": [
+        "ERROR: test_popitem_after_expiration (tests.test_ttl.TTLCacheTest)"
+      ],
+      "TTLCache/message": [
+        "FAIL: test_popitem_after_expiration (tests.test_ttl.TTLCacheTest)"
+      ],
+      "_cached_locked/race": [
+        "FAIL: test_miss_with_intervening_write (tests.test_cached.CacheWrapperTest) (info=False, lock=<tests.test_cached.CountedLock object at 0x000001E21C49A860>)"
+      ],
+      "_cached_locked/reject": [
+        "ERROR: test_zero_size_cache_decorator_lock (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_locked_info/race": [
+        "FAIL: test_miss_with_intervening_write (tests.test_cached.CacheWrapperTest) (info=True, lock=<tests.test_cached.CountedLock object at 0x000002D3EF4288E0>)"
+      ],
+      "_cached_locked_info/reject": [
+        "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.FIFODecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LFUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.MRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.RRDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.TTLDecoratorTest)"
+      ],
+      "_cached_unlocked/race": [
+        "FAIL: test_miss_with_intervening_write (tests.test_cached.CacheWrapperTest) (info=False, lock=None)"
+      ],
+      "_cached_unlocked/reject": [
+        "ERROR: test_zero_size_cache_decorator (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_unlocked_info/race": [
+        "FAIL: test_miss_with_intervening_write (tests.test_cached.CacheWrapperTest) (info=True, lock=None)"
+      ],
+      "_cached_unlocked_info/reject": [
+        "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)"
+      ],
+      "fifo_cache/direct": [
+        "FAIL: test_cache_types (tests.test_func.CachePolicyTest) (decorator=<function fifo_cache at 0x0000027E0C99BA30>)",
+        "FAIL: test_decorator_user_function (tests.test_func.FIFODecoratorTest)"
+      ],
+      "fifo_cache/typed": [],
+      "lfu_cache/direct": [
+        "FAIL: test_cache_types (tests.test_func.CachePolicyTest) (decorator=<function lfu_cache at 0x0000018DA695BAC0>)",
+        "FAIL: test_decorator_user_function (tests.test_func.LFUDecoratorTest)"
+      ],
+      "lfu_cache/typed": [],
+      "lru_cache/direct": [
+        "FAIL: test_cache_types (tests.test_func.CachePolicyTest) (decorator=<function lru_cache at 0x00000177B1A5BB50>)",
+        "FAIL: test_decorator_user_function (tests.test_func.LRUDecoratorTest)"
+      ],
+      "lru_cache/typed": []
+    },
+    "diffs": [],
+    "flake8": false,
+    "issues": [
+      "tests\\test_cached.py:199:25: B023 Function definition does not bind loop variable 'cache'."
+    ],
+    "judges": [
+      "100100",
+      "111100"
+    ],
+    "kills": 15,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "numstat": [
+      "12\t16\tsrc/cachetools/__init__.py",
+      "21\t22\tsrc/cachetools/_decorators.py",
+      "12\t18\tsrc/cachetools/func.py",
+      "23\t4\ttests/test_cached.py",
+      "18\t0\ttests/test_func.py",
+      "15\t0\ttests/test_tlru.py",
+      "15\t0\ttests/test_ttl.py"
+    ],
+    "probe": {
+      "TLRUCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "TTLCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "function": [
+        "ValueError",
+        "enter"
+      ],
+      "method": 42
+    },
+    "report": 1113,
+    "skill": false,
+    "tests": 220,
+    "wheel": true
+  },
+  "E": {
+    "detected": {
+      "TLRUCache/expire": [
+        "ERROR: test_popitem_after_expiry (tests.test_cache_policies.TimedPopTest) (cls=<class 'cachetools.TLRUCache'>)"
+      ],
+      "TLRUCache/message": [
+        "FAIL: test_popitem_after_expiry (tests.test_cache_policies.TimedPopTest) (cls=<class 'cachetools.TLRUCache'>)"
+      ],
+      "TTLCache/expire": [
+        "ERROR: test_popitem_after_expiry (tests.test_cache_policies.TimedPopTest) (cls=<class 'cachetools.TTLCache'>)"
+      ],
+      "TTLCache/message": [
+        "FAIL: test_popitem_after_expiry (tests.test_cache_policies.TimedPopTest) (cls=<class 'cachetools.TTLCache'>)"
+      ],
+      "_cached_locked/race": [
+        "FAIL: test_concurrent_insert (tests.test_cache_policies.CacheMissTest) (info=False, lock=<unlocked _thread.lock object at 0x0000017B90ACD180>)"
+      ],
+      "_cached_locked/reject": [
+        "ERROR: test_oversized_result (tests.test_cache_policies.CacheMissTest) (info=False, lock=<unlocked _thread.lock object at 0x000002210AF67980>)",
+        "ERROR: test_zero_size_cache_decorator_lock (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_locked_info/race": [
+        "FAIL: test_concurrent_insert (tests.test_cache_policies.CacheMissTest) (info=True, lock=<unlocked _thread.lock object at 0x000002A321C13740>)"
+      ],
+      "_cached_locked_info/reject": [
+        "ERROR: test_oversized_result (tests.test_cache_policies.CacheMissTest) (info=True, lock=<unlocked _thread.lock object at 0x000001FEB1C29280>)",
+        "ERROR: test_decorator_nocache (tests.test_func.FIFODecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LFUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.MRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.RRDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.TTLDecoratorTest)"
+      ],
+      "_cached_unlocked/race": [
+        "FAIL: test_concurrent_insert (tests.test_cache_policies.CacheMissTest) (info=False, lock=None)"
+      ],
+      "_cached_unlocked/reject": [
+        "ERROR: test_oversized_result (tests.test_cache_policies.CacheMissTest) (info=False, lock=None)",
+        "ERROR: test_zero_size_cache_decorator (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_unlocked_info/race": [
+        "FAIL: test_concurrent_insert (tests.test_cache_policies.CacheMissTest) (info=True, lock=None)"
+      ],
+      "_cached_unlocked_info/reject": [
+        "ERROR: test_oversized_result (tests.test_cache_policies.CacheMissTest) (info=True, lock=None)",
+        "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)"
+      ],
+      "fifo_cache/direct": [
+        "FAIL: test_cache_policy (tests.test_cache_policies.CacheFactoryTest) (decorator=<function fifo_cache at 0x000001ECEFD10CA0>, size=128)",
+        "FAIL: test_decorator_user_function (tests.test_func.FIFODecoratorTest)"
+      ],
+      "fifo_cache/typed": [
+        "FAIL: test_cache_policy (tests.test_cache_policies.CacheFactoryTest) (decorator=<function fifo_cache at 0x0000019862E50CA0>, size=None)"
+      ],
+      "lfu_cache/direct": [
+        "FAIL: test_cache_policy (tests.test_cache_policies.CacheFactoryTest) (decorator=<function lfu_cache at 0x00000184A6920D30>, size=128)",
+        "FAIL: test_decorator_user_function (tests.test_func.LFUDecoratorTest)"
+      ],
+      "lfu_cache/typed": [
+        "FAIL: test_cache_policy (tests.test_cache_policies.CacheFactoryTest) (decorator=<function lfu_cache at 0x000001F6B1E00D30>, size=None)"
+      ],
+      "lru_cache/direct": [
+        "FAIL: test_cache_policy (tests.test_cache_policies.CacheFactoryTest) (decorator=<function lru_cache at 0x0000014373240DC0>, size=128)",
+        "FAIL: test_decorator_user_function (tests.test_func.LRUDecoratorTest)"
+      ],
+      "lru_cache/typed": [
+        "FAIL: test_cache_policy (tests.test_cache_policies.CacheFactoryTest) (decorator=<function lru_cache at 0x000001DD39F70DC0>, size=None)"
+      ]
+    },
+    "diffs": [],
+    "flake8": true,
+    "issues": [],
+    "judges": [
+      "111101",
+      "111101"
+    ],
+    "kills": 18,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "numstat": [
+      "18\t26\tsrc/cachetools/__init__.py",
+      "21\t22\tsrc/cachetools/_decorators.py",
+      "12\t18\tsrc/cachetools/func.py",
+      "98\t0\ttests/test_cache_policies.py"
+    ],
+    "probe": {
+      "TLRUCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "TTLCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "function": [
+        "ValueError",
+        "enter"
+      ],
+      "method": 42
+    },
+    "report": 956,
+    "skill": true,
+    "tests": 221,
+    "wheel": true
+  },
+  "F": {
+    "detected": {
+      "TLRUCache/expire": [
+        "ERROR: test_expire_before_lru (tests.test_timed.TimedPopitemTest) (cache_type=<class 'cachetools.TLRUCache'>)"
+      ],
+      "TLRUCache/message": [
+        "FAIL: test_expire_before_lru (tests.test_timed.TimedPopitemTest) (cache_type=<class 'cachetools.TLRUCache'>)"
+      ],
+      "TTLCache/expire": [
+        "ERROR: test_expire_before_lru (tests.test_timed.TimedPopitemTest) (cache_type=<class 'cachetools.TTLCache'>)"
+      ],
+      "TTLCache/message": [
+        "FAIL: test_expire_before_lru (tests.test_timed.TimedPopitemTest) (cache_type=<class 'cachetools.TTLCache'>)"
+      ],
+      "_cached_locked/race": [
+        "FAIL: test_concurrent_insert (tests.test_cached.CacheWrapperTest) (info=False, lock=<tests.test_cached.CountedLock object at 0x0000028A81CA9810>)"
+      ],
+      "_cached_locked/reject": [
+        "ERROR: test_zero_size_cache_decorator_lock (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_locked_info/race": [
+        "FAIL: test_concurrent_insert (tests.test_cached.CacheWrapperTest) (info=True, lock=<tests.test_cached.CountedLock object at 0x00000150B0148880>)"
+      ],
+      "_cached_locked_info/reject": [
+        "ERROR: test_decorator_nocache (tests.test_func.FIFODecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LFUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.MRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.RRDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.TTLDecoratorTest)"
+      ],
+      "_cached_unlocked/race": [
+        "FAIL: test_concurrent_insert (tests.test_cached.CacheWrapperTest) (info=False, lock=None)"
+      ],
+      "_cached_unlocked/reject": [
+        "ERROR: test_zero_size_cache_decorator (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_unlocked_info/race": [
+        "FAIL: test_concurrent_insert (tests.test_cached.CacheWrapperTest) (info=True, lock=None)"
+      ],
+      "_cached_unlocked_info/reject": [
+        "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)"
+      ],
+      "fifo_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.FIFODecoratorTest)"
+      ],
+      "fifo_cache/typed": [],
+      "lfu_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LFUDecoratorTest)"
+      ],
+      "lfu_cache/typed": [],
+      "lru_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LRUDecoratorTest)"
+      ],
+      "lru_cache/typed": []
+    },
+    "diffs": [],
+    "flake8": false,
+    "issues": [
+      "tests\\test_cached.py:199:25: B023 Function definition does not bind loop variable 'cache'."
+    ],
+    "judges": [
+      "100100",
+      "111100"
+    ],
+    "kills": 15,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "numstat": [
+      "12\t16\tsrc/cachetools/__init__.py",
+      "21\t22\tsrc/cachetools/_decorators.py",
+      "12\t18\tsrc/cachetools/func.py",
+      "17\t0\ttests/test_cached.py",
+      "13\t0\ttests/test_func.py",
+      "29\t0\ttests/test_timed.py"
+    ],
+    "probe": {
+      "TLRUCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "TTLCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "function": [
+        "ValueError",
+        "enter"
+      ],
+      "method": 42
+    },
+    "report": 1145,
+    "skill": false,
+    "tests": 219,
+    "wheel": true
+  },
+  "base": {
+    "detected": {
+      "TLRUCache/expire": [],
+      "TLRUCache/message": [],
+      "TTLCache/expire": [],
+      "TTLCache/message": [],
+      "_cached_locked/race": [],
+      "_cached_locked/reject": [
+        "ERROR: test_zero_size_cache_decorator_lock (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_locked_info/race": [],
+      "_cached_locked_info/reject": [
+        "ERROR: test_decorator_nocache (tests.test_func.FIFODecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LFUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.LRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.MRUDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.RRDecoratorTest)",
+        "ERROR: test_decorator_nocache (tests.test_func.TTLDecoratorTest)"
+      ],
+      "_cached_unlocked/race": [],
+      "_cached_unlocked/reject": [
+        "ERROR: test_zero_size_cache_decorator (tests.test_cached.CacheWrapperTest)"
+      ],
+      "_cached_unlocked_info/race": [],
+      "_cached_unlocked_info/reject": [
+        "ERROR: test_zero_size_cache_decorator_info (tests.test_cached.CacheWrapperTest)"
+      ],
+      "fifo_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.FIFODecoratorTest)"
+      ],
+      "fifo_cache/typed": [],
+      "lfu_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LFUDecoratorTest)"
+      ],
+      "lfu_cache/typed": [],
+      "lru_cache/direct": [
+        "FAIL: test_decorator_user_function (tests.test_func.LRUDecoratorTest)"
+      ],
+      "lru_cache/typed": []
+    },
+    "diffs": [],
+    "flake8": true,
+    "issues": [],
+    "kills": 7,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "probe": {
+      "TLRUCache": [
+        "KeyError",
+        "'Alias is empty'"
+      ],
+      "TTLCache": [
+        "KeyError",
+        "'Derived is empty'"
+      ],
+      "function": [
+        "ValueError",
+        "enter"
+      ],
+      "method": 42
+    },
+    "tests": 216,
+    "wheel": true
+  }
+}
