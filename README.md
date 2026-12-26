@@ -15,9 +15,14 @@ myriadtaleは、AIを利用した開発のためのSkills、Hooks、テンプレ
 
 2. 開発を始める前に、人間とAIの両方が [開発プロセス](docs/workflow.md) を確認します。
 
-## Parent Issueの本文案を作る
+## 目的に合わせてSkillを選ぶ
 
-日常のParent Issue起草には [accordtale](skills/accordtale/SKILL.md) を使います。開発フロー全体やルールの確認には [開発プロセス](docs/workflow.md) を参照します。
+| やりたいこと | 使うSkill |
+| --- | --- |
+| 要件メモからParent Issueの本文案とシーケンス図を作る | [`$accordtale`](skills/accordtale/SKILL.md) |
+| 既存の振る舞いを保ちながら、コードの改善案を調べる、または変更して検証する | [`$recasttale`](skills/recasttale/README.md) |
+
+## Parent Issueの本文案を作る
 
 このリポジトリでCodexを開き、要件メモとともに次のように依頼します。
 
@@ -29,23 +34,13 @@ $accordtale 以下の要件メモから、このリポジトリのParent Issue�
 
 ## 既存コードをリファクタリングする
 
-[RecastTale](skills/recasttale/SKILL.md) は、既存の振る舞いを保ちながら、コードを理解したり変更したりするときの負担を減らします。[RefineTale](https://github.com/alka0000-dev/codex-skill-refinetale) の設計方針を取り入れ、単独で使えます。
-
-既存の挙動を保って構造を整理する依頼や、その採否を調べる依頼には RecastTale を使います。機能追加や不具合修正を含めて要件に合う実装を選ぶ場合や、実装全体をレビューする場合は RefineTale が適しています。
-
-Codex で `$recasttale` が候補に出ない場合は、依頼に `skills/recasttale/SKILL.md` のパスを指定してください。
-
-調査だけを依頼すると、ファイルを編集せずに改善案や現状を維持する理由を返します。
+RecastTaleは、重複や複雑な分岐を整理し、変更前後の結果と副作用を確認します。改善案だけが必要な場合は、ファイルを変更せずに調査を依頼できます。
 
 ```text
-$recasttale 注文処理の重複を調べて、共通化すべき箇所を提案してください。
+$recasttale 注文を保存する関数のネストを浅くしてください。保存に失敗した場合に通知されるかどうかも変更前後で確認してください。
 ```
 
-変更を依頼すると、対象を絞って編集し、変更前後の検証結果と未確認の点を報告します。
-
-```text
-$recasttale 注文を保存する関数のネストを浅くしてください。保存に失敗した場合の通知の有無も確認してください。
-```
+[RecastTaleの使い方](skills/recasttale/README.md) では、調査と変更の依頼例、検証結果の読み方、RefineTaleとの使い分けを紹介しています。
 
 ## 開発プロセスとSkillの更新
 
