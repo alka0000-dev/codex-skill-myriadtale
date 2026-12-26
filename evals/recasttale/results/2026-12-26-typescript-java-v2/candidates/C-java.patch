@@ -1,0 +1,220 @@
+diff --git a/com.eclipsesource.json/src/main/java/com/eclipsesource/json/Json.java b/com.eclipsesource.json/src/main/java/com/eclipsesource/json/Json.java
+index 7bbc660..4a4f64f 100644
+--- a/com.eclipsesource.json/src/main/java/com/eclipsesource/json/Json.java
++++ b/com.eclipsesource.json/src/main/java/com/eclipsesource/json/Json.java
+@@ -102,9 +102,7 @@ public final class Json {
+    * @return a JSON value that represents the given value
+    */
+   public static JsonValue value(float value) {
+-    if (Float.isInfinite(value) || Float.isNaN(value)) {
+-      throw new IllegalArgumentException("Infinite and NaN values not permitted in JSON");
+-    }
++    checkFinite(value);
+     return new JsonNumber(cutOffPointZero(Float.toString(value)));
+   }
+ 
+@@ -116,9 +114,7 @@ public final class Json {
+    * @return a JSON value that represents the given value
+    */
+   public static JsonValue value(double value) {
+-    if (Double.isInfinite(value) || Double.isNaN(value)) {
+-      throw new IllegalArgumentException("Infinite and NaN values not permitted in JSON");
+-    }
++    checkFinite(value);
+     return new JsonNumber(cutOffPointZero(Double.toString(value)));
+   }
+ 
+@@ -321,6 +317,12 @@ public final class Json {
+     return handler.getValue();
+   }
+ 
++  private static void checkFinite(double value) {
++    if (Double.isInfinite(value) || Double.isNaN(value)) {
++      throw new IllegalArgumentException("Infinite and NaN values not permitted in JSON");
++    }
++  }
++
+   private static String cutOffPointZero(String string) {
+     if (string.endsWith(".0")) {
+       return string.substring(0, string.length() - 2);
+diff --git a/com.eclipsesource.json/src/main/java/com/eclipsesource/json/JsonObject.java b/com.eclipsesource.json/src/main/java/com/eclipsesource/json/JsonObject.java
+index 12ece65..9020dbc 100644
+--- a/com.eclipsesource.json/src/main/java/com/eclipsesource/json/JsonObject.java
++++ b/com.eclipsesource.json/src/main/java/com/eclipsesource/json/JsonObject.java
+@@ -325,16 +325,24 @@ public class JsonObject extends JsonValue implements Iterable<Member> {
+    * @return the object itself, to enable method chaining
+    */
+   public JsonObject add(String name, JsonValue value) {
++    checkMember(name, value);
++    appendMember(name, value);
++    return this;
++  }
++
++  private static void checkMember(String name, JsonValue value) {
+     if (name == null) {
+       throw new NullPointerException("name is null");
+     }
+     if (value == null) {
+       throw new NullPointerException("value is null");
+     }
++  }
++
++  private void appendMember(String name, JsonValue value) {
+     table.add(name, names.size());
+     names.add(name);
+     values.add(value);
+-    return this;
+   }
+ 
+   /**
+@@ -486,19 +494,12 @@ public class JsonObject extends JsonValue implements Iterable<Member> {
+    * @return the object itself, to enable method chaining
+    */
+   public JsonObject set(String name, JsonValue value) {
+-    if (name == null) {
+-      throw new NullPointerException("name is null");
+-    }
+-    if (value == null) {
+-      throw new NullPointerException("value is null");
+-    }
++    checkMember(name, value);
+     int index = indexOf(name);
+     if (index != -1) {
+       values.set(index, value);
+     } else {
+-      table.add(name, names.size());
+-      names.add(name);
+-      values.add(value);
++      appendMember(name, value);
+     }
+     return this;
+   }
+diff --git a/com.eclipsesource.json/src/test/java/com/eclipsesource/json/JsonObject_Test.java b/com.eclipsesource.json/src/test/java/com/eclipsesource/json/JsonObject_Test.java
+index 5c72d1b..205eca3 100644
+--- a/com.eclipsesource.json/src/test/java/com/eclipsesource/json/JsonObject_Test.java
++++ b/com.eclipsesource.json/src/test/java/com/eclipsesource/json/JsonObject_Test.java
+@@ -631,6 +631,44 @@ public class JsonObject_Test {
+     assertSame(object, object.set("a", Json.NULL));
+   }
+ 
++  @Test
++  public void addAndSet_checkNameBeforeValue() {
++    assertException(NullPointerException.class, "name is null", new Runnable() {
++      public void run() {
++        object.add(null, (JsonValue)null);
++      }
++    });
++    assertException(NullPointerException.class, "name is null", new Runnable() {
++      public void run() {
++        object.set(null, (JsonValue)null);
++      }
++    });
++    assertTrue(object.isEmpty());
++  }
++
++  @Test
++  public void set_rejectsNullBeforeReplacingMember() {
++    object.add("a", true);
++    assertException(NullPointerException.class, "value is null", new Runnable() {
++      public void run() {
++        object.set("a", (JsonValue)null);
++      }
++    });
++    assertEquals("{\"a\":true}", object.toString());
++  }
++
++  @Test
++  public void set_appendsWithoutCallingOverriddenAdd() {
++    JsonObject derived = new JsonObject() {
++      @Override
++      public JsonObject add(String name, JsonValue value) {
++        throw new AssertionError();
++      }
++    };
++    assertSame(derived, derived.set("a", Json.TRUE));
++    assertSame(Json.TRUE, derived.get("a"));
++  }
++
+   @Test
+   public void set_addsElementIfMissing() {
+     object.set("a", Json.TRUE);
+diff --git a/com.eclipsesource.json/src/test/java/com/eclipsesource/json/Json_Test.java b/com.eclipsesource.json/src/test/java/com/eclipsesource/json/Json_Test.java
+index 26e3663..cefb2d1 100644
+--- a/com.eclipsesource.json/src/test/java/com/eclipsesource/json/Json_Test.java
++++ b/com.eclipsesource.json/src/test/java/com/eclipsesource/json/Json_Test.java
+@@ -69,28 +69,21 @@ public class Json_Test {
+   @Test
+   public void value_float_cutsOffPointZero() {
+     assertEquals("0", Json.value(0f).toString());
++    assertEquals("-0", Json.value(-0f).toString());
+     assertEquals("-1", Json.value(-1f).toString());
+     assertEquals("10", Json.value(10f).toString());
+   }
+ 
+   @Test
+-  public void value_float_failsWithInfinity() {
++  public void value_float_rejectsNonFiniteValues() {
+     String message = "Infinite and NaN values not permitted in JSON";
+-    assertException(IllegalArgumentException.class, message, new Runnable() {
+-      public void run() {
+-        Json.value(Float.POSITIVE_INFINITY);
+-      }
+-    });
+-  }
+-
+-  @Test
+-  public void value_float_failsWithNaN() {
+-    String message = "Infinite and NaN values not permitted in JSON";
+-    assertException(IllegalArgumentException.class, message, new Runnable() {
+-      public void run() {
+-        Json.value(Float.NaN);
+-      }
+-    });
++    for (final float value : new float[] { Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NaN }) {
++      assertException(IllegalArgumentException.class, message, new Runnable() {
++        public void run() {
++          Json.value(value);
++        }
++      });
++    }
+   }
+ 
+   @Test
+@@ -104,28 +97,21 @@ public class Json_Test {
+   @Test
+   public void value_double_cutsOffPointZero() {
+     assertEquals("0", Json.value(0d).toString());
++    assertEquals("-0", Json.value(-0d).toString());
+     assertEquals("-1", Json.value(-1d).toString());
+     assertEquals("10", Json.value(10d).toString());
+   }
+ 
+   @Test
+-  public void value_double_failsWithInfinity() {
++  public void value_double_rejectsNonFiniteValues() {
+     String message = "Infinite and NaN values not permitted in JSON";
+-    assertException(IllegalArgumentException.class, message, new Runnable() {
+-      public void run() {
+-        Json.value(Double.POSITIVE_INFINITY);
+-      }
+-    });
+-  }
+-
+-  @Test
+-  public void value_double_failsWithNaN() {
+-    String message = "Infinite and NaN values not permitted in JSON";
+-    assertException(IllegalArgumentException.class, message, new Runnable() {
+-      public void run() {
+-        Json.value(Double.NaN);
+-      }
+-    });
++    for (final double value : new double[] { Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NaN }) {
++      assertException(IllegalArgumentException.class, message, new Runnable() {
++        public void run() {
++          Json.value(value);
++        }
++      });
++    }
+   }
+ 
+   @Test
