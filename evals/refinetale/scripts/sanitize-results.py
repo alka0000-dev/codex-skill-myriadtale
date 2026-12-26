@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from eval_redaction import sanitize_text
+
 
 TEXT_SUFFIXES = {".csv", ".json", ".jsonl", ".log", ".md", ".txt"}
 FORWARD_WORKSPACE_PATTERNS = (
@@ -60,8 +62,6 @@ def main() -> None:
     root = args.result_dir.resolve()
 
     replacements = {
-        str(Path.home()): "<USER_HOME>",
-        Path.home().name: "<USER>",
         "/private/tmp": "<TMP_ROOT>",
         "/tmp": "<TMP_ROOT>",
     }
@@ -87,10 +87,7 @@ def main() -> None:
         sanitized = content
         for pattern in FORWARD_WORKSPACE_PATTERNS:
             sanitized = pattern.sub("<EVAL_WORKSPACE>", sanitized)
-        for source, target in sorted(
-            replacements.items(), key=lambda item: len(item[0]), reverse=True
-        ):
-            sanitized = sanitized.replace(source, target)
+        sanitized = sanitize_text(sanitized, list(replacements.items()))
         if sanitized != content:
             path.write_text(sanitized, encoding="utf-8")
         redact_external_skill_output(path)

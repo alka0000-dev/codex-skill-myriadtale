@@ -10,8 +10,12 @@ import json
 import os
 import signal
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from eval_redaction import sanitize_text  # noqa: E402
 
 
 BENCH_ROOT = Path(__file__).resolve().parents[1]
@@ -140,8 +144,6 @@ def run_judge(
         replacements = [
             (str(workspace), "<JUDGE_WORKSPACE>"),
             (temporary, "<JUDGE_TEMP>"),
-            (str(Path.home()), "<USER_HOME>"),
-            (Path.home().name, "<USER>"),
         ]
         if temporary.startswith("/var/"):
             replacements.extend(
@@ -154,9 +156,8 @@ def run_judge(
             (path, f"<DISABLED_SKILL_{index}>")
             for index, path in enumerate(disabled_paths, 1)
         )
-        for source, target in sorted(replacements, key=lambda item: -len(item[0])):
-            stdout = stdout.replace(source, target)
-            stderr = stderr.replace(source, target)
+        stdout = sanitize_text(stdout, replacements)
+        stderr = sanitize_text(stderr, replacements)
 
     prefix = f"judge-{judge_number}"
     (task_dir / f"{prefix}.events.jsonl").write_text(stdout, encoding="utf-8")

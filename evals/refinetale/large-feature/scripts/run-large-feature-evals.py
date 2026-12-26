@@ -14,9 +14,13 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from eval_redaction import sanitize_text  # noqa: E402
 
 
 BENCH_ROOT = Path(__file__).resolve().parents[1]
@@ -185,13 +189,6 @@ def extract_usage(events: str) -> dict[str, int]:
                 if isinstance(value, int)
             }
     return {}
-
-
-def sanitize_text(text: str, replacements: list[tuple[str, str]]) -> str:
-    sanitized = text
-    for source, target in sorted(replacements, key=lambda item: -len(item[0])):
-        sanitized = sanitized.replace(source, target)
-    return sanitized
 
 
 def collect_diff(workspace: Path) -> str:
@@ -448,8 +445,6 @@ def run_task(
             (str(temporary_root), "<EVAL_TEMP>"),
             (str(template), "<TEMPLATE_CHECKOUT>"),
             (str(SKILL_ROOT), "<REFINETALE_SOURCE>"),
-            (str(Path.home()), "<USER_HOME>"),
-            (Path.home().name, "<USER>"),
         ]
         if str(temporary_root).startswith("/var/"):
             replacements.extend(
