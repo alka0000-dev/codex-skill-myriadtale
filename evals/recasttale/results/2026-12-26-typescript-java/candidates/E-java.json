@@ -1,0 +1,6 @@
+{
+  "com.eclipsesource.json/src/main/java/com/eclipsesource/json/Json.java": "5b99a46827231596e84862f6774ed5bb708afb09e6d5dd0cfb6cb0728e43275a",
+  "com.eclipsesource.json/src/main/java/com/eclipsesource/json/JsonObject.java": "2ffae62ad8eba3457e78cbf04f46963c70d0013f44058a105bdc5b326a088471",
+  "com.eclipsesource.json/src/test/java/com/eclipsesource/json/JsonObject_Test.java": "0798544f2f4644c08f62613540b2051a3565d4bcb2a3dea2dffde450e6875380",
+  "com.eclipsesource.json/src/test/java/com/eclipsesource/json/Json_Test.java": "121468e7720e6d9f37885ee1462b06da6f3eee8a6c3e1268c14c272b3480f8bf"
+}
