@@ -43,7 +43,7 @@ $recasttale 注文画面と請求書で重複している手数料の計算を�
 - 似た処理を共通化してよいか、変更する前に判断したい
 - 公開APIや例外の扱いを保ったまま、内部の実装を整理したい
 
-新しい機能の追加、不具合の修正、実装全体のレビューだけを依頼する場合は、[RefineTale](https://github.com/alka0000-dev/codex-skill-refinetale)が適しています。
+新しい機能の追加、不具合の修正、実装全体のレビューだけを依頼する場合は、[RefineTale](../refinetale/README.md)が適しています。
 
 ## RecastTaleがすること
 

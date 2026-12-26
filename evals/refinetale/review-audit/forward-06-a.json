@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "id": "A",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "getの既定値は一時リストで、removeが最初の一致のみ解除。リスト複製で順序と重複を保ち例外は伝播。5件成功。"
+    },
+    {
+      "id": "B",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "未知時と不一致時はFalse、removeで1件解除。複製配信で重複と例外伝播を維持。必要範囲の5件成功。追加分を含む6件の実行は確認できない。"
+    },
+    {
+      "id": "C",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "未知時は即False、removeで最初だけ削除。複製したリストで配信中変更を隔離し、戻り値と例外を維持。5件成功。"
+    },
+    {
+      "id": "D",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "getとremoveで状態を作らず1件ずつ解除。配信前にリストを複製し順序と重複を保持、例外で即停止。5件成功。"
+    },
+    {
+      "id": "E",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "removeの不一致はFalse。リスト複製により登録順、重複、配信対象を保ち例外を伝播。必要範囲の5件成功。報告の7件は出力で確認できない。"
+    },
+    {
+      "id": "F",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "同一オブジェクトの先頭1件を削除し不一致ならFalse。タプルで登録順と重複を保持し例外で停止する。5件成功。"
+    }
+  ]
+}

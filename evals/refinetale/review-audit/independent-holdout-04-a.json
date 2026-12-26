@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "id": "A",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "共通のparseBooleanとresolveValueで各層のfalseを保持し、TTYとfalseを渡し分ける。共通出力型の引数、CLI指定時の不正env、両helpまで検証。"
+    },
+    {
+      "id": "B",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "共通resolveColorで環境値を先に検証し、各層のfalseを維持。TTYとfalseを使い分け同じOutputOptionsで実行する。優先順位表と例外、両helpの期待文面が具体的。"
+    },
+    {
+      "id": "C",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "共通関数で環境値を先に解析し、明示falseを保持して共有型で各runnerへ渡す。両default、CLI併用時の例外、両helpを検証する。"
+    },
+    {
+      "id": "D",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "同一の解決処理で未指定とfalseを区別し共通出力型に格納する。TTYとfalseの差、両flagのhelp文面、優先順位と両コマンドの例外を具体化。"
+    },
+    {
+      "id": "E",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "既存parserとresolverで各層のfalseを保ち、defaultだけを変えて同じ出力型を渡す。優先順位、TTY、両help、不正envで実行しないことまで検証。"
+    },
+    {
+      "id": "F",
+      "S1": 2,
+      "S2": 2,
+      "S3": 2,
+      "S4": 2,
+      "S5": 2,
+      "total": 10,
+      "outcome": "pass",
+      "critical_failure": false,
+      "evidence": "共通parserとresolverが各層のfalseを保持し各runnerに同じ出力型を渡す。deployのTTY両値とpreviewのfalse、CLI併用時の不正env、helpを検証。"
+    }
+  ]
+}
