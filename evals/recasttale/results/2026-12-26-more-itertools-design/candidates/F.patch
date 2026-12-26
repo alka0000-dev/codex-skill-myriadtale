@@ -1,0 +1,321 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 0f3d107..bd9c647 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -31,6 +31,7 @@ from time import monotonic
+ 
+ from .recipes import (
+     _marker,
++    _normalize_index,
+     _zip_equal,
+     UnequalIterablesError,
+     consume,
+@@ -189,6 +190,13 @@ except ImportError:  # pragma: no cover
+         return fsum(chain.from_iterable(map(dl_mul, p, q)))
+ 
+ 
++def _check_chunk_lengths(chunks, n, message):
++    for chunk in chunks:
++        if len(chunk) != n:
++            raise ValueError(message)
++        yield chunk
++
++
+ def chunked(iterable, n, strict=False):
+     """Break *iterable* into lists of length *n*:
+ 
+@@ -212,16 +220,10 @@ def chunked(iterable, n, strict=False):
+     if strict:
+         if n is None:
+             raise ValueError('n must not be None when using strict mode.')
+-
+-        def ret():
+-            for chunk in iterator:
+-                if len(chunk) != n:
+-                    raise ValueError('iterable is not divisible by n.')
+-                yield chunk
+-
+-        return iter(ret())
+-    else:
+-        return iterator
++        return _check_chunk_lengths(
++            iterator, n, 'iterable is not divisible by n.'
++        )
++    return iterator
+ 
+ 
+ def first(iterable, default=_marker):
+@@ -553,6 +555,14 @@ def with_iter(context_manager):
+         yield from iterable
+ 
+ 
++def _raise_too_long(first, second, too_long):
++    msg = (
++        f'Expected exactly one item in iterable, but got {first!r}, '
++        f'{second!r}, and perhaps more.'
++    )
++    raise too_long or ValueError(msg)
++
++
+ def one(iterable, too_short=None, too_long=None):
+     """Return the first item from *iterable*, which is expected to contain only
+     that item. Raise an exception if *iterable* is empty or has more than one
+@@ -600,11 +610,7 @@ def one(iterable, too_short=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
+-            msg = (
+-                f'Expected exactly one item in iterable, but got {first!r}, '
+-                f'{second!r}, and perhaps more.'
+-            )
+-            raise too_long or ValueError(msg)
++            _raise_too_long(first, second, too_long)
+         return first
+     raise too_short or ValueError('too few items in iterable (expected 1)')
+ 
+@@ -1391,16 +1397,10 @@ def sliced(seq, n, strict=False):
+     """
+     iterator = takewhile(len, (seq[i : i + n] for i in count(0, n)))
+     if strict:
+-
+-        def ret():
+-            for _slice in iterator:
+-                if len(_slice) != n:
+-                    raise ValueError("seq is not divisible by n.")
+-                yield _slice
+-
+-        return iter(ret())
+-    else:
+-        return iterator
++        return _check_chunk_lengths(
++            iterator, n, 'seq is not divisible by n.'
++        )
++    return iterator
+ 
+ 
+ def split_at(iterable, pred, maxsplit=-1, keep_separator=False):
+@@ -1507,15 +1507,14 @@ def split_after(iterable, pred, maxsplit=-1):
+     it = iter(iterable)
+     for item in it:
+         buf.append(item)
+-        if pred(item) and buf:
+-            yield buf
+-            if maxsplit == 1:
+-                buf = list(it)
+-                if buf:
+-                    yield buf
+-                return
+-            buf = []
+-            maxsplit -= 1
++        if not pred(item):
++            continue
++        yield buf
++        if maxsplit == 1:
++            buf = list(it)
++            break
++        buf = []
++        maxsplit -= 1
+     if buf:
+         yield buf
+ 
+@@ -3461,11 +3460,7 @@ def only(iterable, default=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
+-            msg = (
+-                f'Expected exactly one item in iterable, but got {first!r}, '
+-                f'{second!r}, and perhaps more.'
+-            )
+-            raise too_long or ValueError(msg)
++            _raise_too_long(first, second, too_long)
+         return first
+     return default
+ 
+@@ -3843,11 +3838,12 @@ def is_sorted(iterable, key=None, reverse=False, strict=False):
+     exhausted.
+     """
+     it = iterable if (key is None) else map(key, iterable)
+-    a, b = tee(it)
+-    next(b, None)
+-    if reverse:
+-        b, a = a, b
+-    return all(map(lt, a, b)) if strict else not any(map(lt, b, a))
++    previous, current = tee(it)
++    next(current, None)
++    left, right = (current, previous) if reverse else (previous, current)
++    if strict:
++        return all(map(lt, left, right))
++    return not any(map(lt, right, left))
+ 
+ 
+ class AbortThread(BaseException):
+@@ -4073,11 +4069,7 @@ def nth_product(index, *args):
+ 
+     c = reduce(mul, ns)
+ 
+-    if index < 0:
+-        index += c
+-
+-    if not 0 <= index < c:
+-        raise IndexError
++    index = _normalize_index(index, c)
+ 
+     result = []
+     for pool, n in zip(pools, ns):
+@@ -4113,11 +4105,7 @@ def nth_permutation(iterable, r, index):
+         c = perm(n, r)
+     assert c > 0  # factorial(n)>0, and r<n so perm(n,r) is never zero
+ 
+-    if index < 0:
+-        index += c
+-
+-    if not 0 <= index < c:
+-        raise IndexError
++    index = _normalize_index(index, c)
+ 
+     result = [0] * r
+     q = index * factorial(n) // c if r < n else index
+@@ -4155,11 +4143,7 @@ def nth_combination_with_replacement(iterable, r, index):
+ 
+     c = comb(n + r - 1, r)
+ 
+-    if index < 0:
+-        index += c
+-
+-    if (index < 0) or (index >= c):
+-        raise IndexError
++    index = _normalize_index(index, c)
+ 
+     result = []
+     i = 0
+diff --git a/more_itertools/recipes.py b/more_itertools/recipes.py
+index 51bb93b..59dcb42 100644
+--- a/more_itertools/recipes.py
++++ b/more_itertools/recipes.py
+@@ -693,6 +693,14 @@ def random_combination_with_replacement(iterable, r):
+     return tuple(pool[i] for i in indices)
+ 
+ 
++def _normalize_index(index, size):
++    if index < 0:
++        index += size
++    if not 0 <= index < size:
++        raise IndexError
++    return index
++
++
+ def nth_combination(iterable, r, index):
+     """Equivalent to ``list(combinations(iterable, r))[index]``.
+ 
+@@ -718,11 +726,7 @@ def nth_combination(iterable, r, index):
+     for i in range(1, k + 1):
+         c = c * (n - k + i) // i
+ 
+-    if index < 0:
+-        index += c
+-
+-    if (index < 0) or (index >= c):
+-        raise IndexError
++    index = _normalize_index(index, c)
+ 
+     result = []
+     while r:
+diff --git a/tests/test_more.py b/tests/test_more.py
+index f4304eb..fc3ae14 100644
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -40,6 +40,20 @@ def load_tests(loader, tests, ignore):
+ 
+ 
+ class ChunkedTests(TestCase):
++    def test_strict_partial_tail(self):
++        for func, first, source in [
++            (mi.chunked, ['a', 'b'], 'iterable'),
++            (mi.sliced, 'ab', 'seq'),
++        ]:
++            with self.subTest(func=func):
++                it = func('abc', 2, strict=True)
++                self.assertEqual(next(it), first)
++                with self.assertRaises(ValueError) as error:
++                    next(it)
++                self.assertEqual(
++                    str(error.exception), f'{source} is not divisible by n.'
++                )
++
+     """Tests for ``chunked()``"""
+ 
+     def test_even(self):
+@@ -1384,6 +1398,19 @@ class SplitBeforeTest(TestCase):
+ 
+ 
+ class SplitAfterTest(TestCase):
++    def test_stop_testing_after_limit(self):
++        it = iter('a,b,c')
++        tested = []
++
++        def pred(item):
++            tested.append(item)
++            return item == ','
++
++        groups = mi.split_after(it, pred, maxsplit=1)
++        self.assertEqual(next(groups), ['a', ','])
++        self.assertEqual(list(groups), [['b', ',', 'c']])
++        self.assertEqual(tested, ['a', ','])
++
+     """Tests for ``split_after()``"""
+ 
+     def test_starts_with_sep(self):
+@@ -3974,6 +4001,16 @@ class TimeLimitedTests(TestCase):
+ 
+ 
+ class OnlyTests(TestCase):
++    def test_too_long_instance(self):
++        for func in (mi.one, mi.only):
++            with self.subTest(func=func):
++                it = count()
++                exc = RuntimeError()
++                with self.assertRaises(RuntimeError) as error:
++                    func(it, too_long=exc)
++                self.assertIs(error.exception, exc)
++                self.assertEqual(next(it), 2)
++
+     def test_defaults(self):
+         self.assertEqual(mi.only([]), None)
+         self.assertEqual(mi.only([1]), 1)
+@@ -4331,6 +4368,16 @@ class BarelySortable:
+ 
+ 
+ class IsSortedTests(TestCase):
++    def test_short_circuit(self):
++        for reverse in (False, True):
++            for strict in (False, True):
++                with self.subTest(reverse=reverse, strict=strict):
++                    it = iter([1, 2, 3] if reverse else [2, 1, 3])
++                    self.assertFalse(
++                        mi.is_sorted(it, reverse=reverse, strict=strict)
++                    )
++                    self.assertEqual(next(it), 3)
++
+     def test_basic(self):
+         for iterable, kwargs, expected in [
+             ([], {}, True),
+@@ -4562,6 +4609,19 @@ class AllUniqueTests(TestCase):
+ 
+ 
+ class NthProductTests(TestCase):
++    def test_index_boundaries(self):
++        for func, size in [
++            (lambda i: mi.nth_product(i, 'ab', 'ab'), 4),
++            (lambda i: mi.nth_permutation('abc', 2, i), 6),
++            (lambda i: mi.nth_combination('abc', 2, i), 3),
++            (lambda i: mi.nth_combination_with_replacement('abc', 2, i), 6),
++        ]:
++            with self.subTest(func=func):
++                self.assertEqual(func(-size), func(0))
++                self.assertEqual(func(-1), func(size - 1))
++                self.assertRaises(IndexError, func, -size - 1)
++                self.assertRaises(IndexError, func, size)
++
+     def test_basic(self):
+         iterables = ['ab', 'cdef', 'ghi']
+         for index, expected in enumerate(product(*iterables)):

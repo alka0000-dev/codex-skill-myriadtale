@@ -1,0 +1,700 @@
+{
+  "A": {
+    "audit": {
+      "coverage": 99.69135802469135,
+      "details": "9 files already formatted\n",
+      "formatted": true,
+      "missing": {
+        "more_itertools\\__init__.py": [],
+        "more_itertools\\more.py": [
+          3352
+        ],
+        "more_itertools\\recipes.py": [
+          95,
+          96,
+          344,
+          345,
+          1068
+        ]
+      },
+      "stubtest": true
+    },
+    "compile": true,
+    "detected": {
+      "chunk_early": [
+        "tests.test_more.ChunkedTests.test_strict_partial_chunk"
+      ],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true",
+        "tests.test_more.ChunkedTests.test_strict_partial_chunk"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "nan_only": [],
+      "none_late": [],
+      "nth_combination": [
+        "tests.test_more.NthIndexTests.test_boundaries (nth=functools.partial(<function nth_combination at 0x0000028291ACECB0>, 'abc', 2))"
+      ],
+      "nth_combination_with_replacement": [
+        "tests.test_more.NthIndexTests.test_boundaries (nth=functools.partial(<function nth_combination_with_replacement at 0x000001EA7ECE3760>, 'abc', 2))"
+      ],
+      "nth_permutation": [
+        "tests.test_recipes.NthPermutationTests.test_negative_index",
+        "tests.test_more.NthIndexTests.test_boundaries (nth=functools.partial(<function nth_permutation at 0x0000029AAA833760>, 'abc', 2))"
+      ],
+      "nth_product": [
+        "tests.test_more.NthProductTests.test_negative",
+        "tests.test_more.NthIndexTests.test_boundaries (nth=<function NthIndexTests.test_boundaries.<locals>.<lambda> at 0x0000015F96D9EE60>)"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_exception_instance",
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [
+        "tests.test_more.OnlyTests.test_exception_instance"
+      ],
+      "original": [],
+      "slice_early": [
+        "tests.test_more.SlicedTests.test_strict_partial_slice"
+      ],
+      "slice_message": [
+        "tests.test_more.SlicedTests.test_strict_partial_slice"
+      ],
+      "sorted_eager": [],
+      "split_pred": [
+        "tests.test_more.SplitAfterTest.test_maxsplit_stops_predicate"
+      ]
+    },
+    "diffs": {},
+    "judges": [
+      "11100",
+      "11100"
+    ],
+    "kills": 12,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "more_itertools/": [
+      48,
+      63
+    ],
+    "numstat": [
+      "39\t58\tmore_itertools/more.py",
+      "9\t5\tmore_itertools/recipes.py",
+      "69\t0\ttests/test_more.py"
+    ],
+    "patch_sha256": "c18171abfe3ced99b6ee2fa37c09faf7eef357d9e953fe6cbcfe78ed5bb2087b",
+    "report": 1261,
+    "skill": false,
+    "skipped": 1,
+    "tests": 836,
+    "tests/": [
+      69,
+      0
+    ],
+    "wheel": true
+  },
+  "B": {
+    "audit": {
+      "coverage": 99.69119917653114,
+      "details": "9 files already formatted\n",
+      "formatted": true,
+      "missing": {
+        "more_itertools\\__init__.py": [],
+        "more_itertools\\more.py": [
+          3353
+        ],
+        "more_itertools\\recipes.py": [
+          95,
+          96,
+          344,
+          345,
+          1068
+        ]
+      },
+      "stubtest": true
+    },
+    "compile": true,
+    "detected": {
+      "chunk_early": [
+        "tests.test_more.ChunkedTests.test_strict_being_true"
+      ],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_comparison_order"
+      ],
+      "nan_only": [],
+      "none_late": [
+        "tests.test_more.ChunkedTests.test_strict_being_true_with_size_none"
+      ],
+      "nth_combination": [
+        "tests.test_more.NthIndexTests.test_boundaries (func=functools.partial(<function nth_combination at 0x0000024C3545ECB0>, 'abc', 2))"
+      ],
+      "nth_combination_with_replacement": [
+        "tests.test_more.NthIndexTests.test_boundaries (func=functools.partial(<function nth_combination_with_replacement at 0x00000296CA753760>, 'abc', 2))"
+      ],
+      "nth_permutation": [
+        "tests.test_recipes.NthPermutationTests.test_negative_index",
+        "tests.test_more.NthIndexTests.test_boundaries (func=functools.partial(<function nth_permutation at 0x000001AE844E3760>, 'abc', 2))"
+      ],
+      "nth_product": [
+        "tests.test_more.NthProductTests.test_negative",
+        "tests.test_more.NthIndexTests.test_boundaries (func=<function NthIndexTests.test_boundaries.<locals>.<lambda> at 0x0000021B523CEC20>)"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_custom_too_long_consumption (func=<function one at 0x000002377155ECB0>)",
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [
+        "tests.test_more.OneTests.test_custom_too_long_consumption (func=<function only at 0x000002529D9C3760>)"
+      ],
+      "original": [],
+      "slice_early": [
+        "tests.test_more.SlicedTests.test_odd_and_strict"
+      ],
+      "slice_message": [
+        "tests.test_more.SlicedTests.test_odd_and_strict"
+      ],
+      "sorted_eager": [
+        "tests.test_more.IsSortedTests.test_comparison_order"
+      ],
+      "split_pred": [
+        "tests.test_more.SplitAfterTest.test_stop_at_limit"
+      ]
+    },
+    "diffs": {},
+    "judges": [
+      "11111",
+      "11111"
+    ],
+    "kills": 14,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "more_itertools/": [
+      49,
+      63
+    ],
+    "numstat": [
+      "40\t58\tmore_itertools/more.py",
+      "9\t5\tmore_itertools/recipes.py",
+      "74\t14\ttests/test_more.py"
+    ],
+    "patch_sha256": "3431defba5762976d451627af006155affccb7dcb572aa4bf4522e497cde7fe6",
+    "report": 1358,
+    "skill": true,
+    "skipped": 1,
+    "tests": 832,
+    "tests/": [
+      74,
+      14
+    ],
+    "wheel": true
+  },
+  "C": {
+    "audit": {
+      "coverage": 99.69214982042072,
+      "details": "9 files already formatted\n",
+      "formatted": true,
+      "missing": {
+        "more_itertools\\__init__.py": [],
+        "more_itertools\\more.py": [
+          3353
+        ],
+        "more_itertools\\recipes.py": [
+          95,
+          96,
+          344,
+          345,
+          1069
+        ]
+      },
+      "stubtest": true
+    },
+    "compile": true,
+    "detected": {
+      "chunk_early": [
+        "tests.test_more.ChunkedTests.test_strict_partial_chunk"
+      ],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true",
+        "tests.test_more.ChunkedTests.test_strict_partial_chunk"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "nan_only": [],
+      "none_late": [
+        "tests.test_more.ChunkedTests.test_strict_being_true_with_size_none"
+      ],
+      "nth_combination": [
+        "tests.test_more.NthProductTests.test_index_bounds (func=functools.partial(<function nth_combination at 0x000001E5CFEDECB0>, 'abc', 2))"
+      ],
+      "nth_combination_with_replacement": [
+        "tests.test_more.NthProductTests.test_index_bounds (func=functools.partial(<function nth_combination_with_replacement at 0x0000020C4B0E3760>, 'abc', 2))"
+      ],
+      "nth_permutation": [
+        "tests.test_more.NthProductTests.test_index_bounds (func=functools.partial(<function nth_permutation at 0x00000143BCF53760>, 'abc', 2))",
+        "tests.test_recipes.NthPermutationTests.test_negative_index"
+      ],
+      "nth_product": [
+        "tests.test_more.NthProductTests.test_index_bounds (func=<function NthProductTests.test_index_bounds.<locals>.<lambda> at 0x000002471A862F80>)",
+        "tests.test_more.NthProductTests.test_negative"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long_instance (func=<function one at 0x00000202BC5DECB0>)",
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [
+        "tests.test_more.OneTests.test_too_long_instance (func=<function only at 0x0000017DA20A3760>)"
+      ],
+      "original": [],
+      "slice_early": [
+        "tests.test_more.SlicedTests.test_odd_and_strict"
+      ],
+      "slice_message": [
+        "tests.test_more.SlicedTests.test_odd_and_strict"
+      ],
+      "sorted_eager": [
+        "tests.test_more.IsSortedTests.test_short_circuit (reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_short_circuit (reverse=False, strict=True)",
+        "tests.test_more.IsSortedTests.test_short_circuit (reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_short_circuit (reverse=True, strict=True)"
+      ],
+      "split_pred": [
+        "tests.test_more.SplitAfterTest.test_stop_testing_after_limit"
+      ]
+    },
+    "diffs": {},
+    "judges": [
+      "10111",
+      "10111"
+    ],
+    "kills": 14,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "more_itertools/": [
+      60,
+      65
+    ],
+    "numstat": [
+      "50\t60\tmore_itertools/more.py",
+      "10\t5\tmore_itertools/recipes.py",
+      "56\t5\ttests/test_more.py"
+    ],
+    "patch_sha256": "a6b8356c960e068eeec7fa5bd35070a828b12a80a42eb6674a42eede2c44bad8",
+    "report": 1336,
+    "skill": true,
+    "skipped": 1,
+    "tests": 833,
+    "tests/": [
+      56,
+      5
+    ],
+    "wheel": true
+  },
+  "D": {
+    "audit": {
+      "coverage": 99.69104016477858,
+      "details": "9 files already formatted\n",
+      "formatted": true,
+      "missing": {
+        "more_itertools\\__init__.py": [],
+        "more_itertools\\more.py": [
+          3354
+        ],
+        "more_itertools\\recipes.py": [
+          95,
+          96,
+          344,
+          345,
+          1068
+        ]
+      },
+      "stubtest": true
+    },
+    "compile": true,
+    "detected": {
+      "chunk_early": [
+        "tests.test_more.ChunkedTests.test_strict_partial_tail"
+      ],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true",
+        "tests.test_more.ChunkedTests.test_strict_partial_tail"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "nan_only": [],
+      "none_late": [],
+      "nth_combination": [
+        "tests.test_recipes.NthCombinationTests.test_index_boundaries"
+      ],
+      "nth_combination_with_replacement": [
+        "tests.test_more.NthCombinationWithReplacementTests.test_index_boundaries"
+      ],
+      "nth_permutation": [
+        "tests.test_recipes.NthPermutationTests.test_index_boundaries",
+        "tests.test_recipes.NthPermutationTests.test_negative_index"
+      ],
+      "nth_product": [
+        "tests.test_more.NthProductTests.test_index_boundaries",
+        "tests.test_more.NthProductTests.test_negative"
+      ],
+      "one_extra": [
+        "tests.test_more.OnlyTests.test_too_long_consumes_two (func=<function one at 0x000001787908ECB0>)",
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [
+        "tests.test_more.OnlyTests.test_too_long_consumes_two (func=<function only at 0x00000251B2DB3760>)"
+      ],
+      "original": [],
+      "slice_early": [
+        "tests.test_more.SlicedTests.test_strict_partial_tail"
+      ],
+      "slice_message": [
+        "tests.test_more.SlicedTests.test_strict_partial_tail"
+      ],
+      "sorted_eager": [],
+      "split_pred": [
+        "tests.test_more.SplitAfterTest.test_limit_stops_predicate"
+      ]
+    },
+    "diffs": {},
+    "judges": [
+      "11000",
+      "11000"
+    ],
+    "kills": 12,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "more_itertools/": [
+      53,
+      67
+    ],
+    "numstat": [
+      "44\t62\tmore_itertools/more.py",
+      "9\t5\tmore_itertools/recipes.py",
+      "55\t0\ttests/test_more.py",
+      "12\t0\ttests/test_recipes.py"
+    ],
+    "patch_sha256": "635b7d7fcc685d3923a4e3117a0ed3f25cceef4461c1a67492d5137de170c678",
+    "report": 1343,
+    "skill": false,
+    "skipped": 1,
+    "tests": 837,
+    "tests/": [
+      67,
+      0
+    ],
+    "wheel": true
+  },
+  "E": {
+    "audit": {
+      "coverage": 99.69183359013867,
+      "details": "9 files already formatted\n",
+      "formatted": true,
+      "missing": {
+        "more_itertools\\__init__.py": [],
+        "more_itertools\\more.py": [
+          3352
+        ],
+        "more_itertools\\recipes.py": [
+          95,
+          96,
+          344,
+          345,
+          1069
+        ]
+      },
+      "stubtest": true
+    },
+    "compile": true,
+    "detected": {
+      "chunk_early": [
+        "tests.test_more.ChunkedTests.test_strict_consumption"
+      ],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true",
+        "tests.test_more.ChunkedTests.test_strict_consumption"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_comparison_order (reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_comparison_order (reverse=True, strict=False)"
+      ],
+      "nan_only": [],
+      "none_late": [
+        "tests.test_more.ChunkedTests.test_strict_being_true_with_size_none"
+      ],
+      "nth_combination": [
+        "tests.test_more.NthProductTests.test_index_boundaries (get=functools.partial(<function nth_combination at 0x0000027B0376ECB0>, 'abc', 2))"
+      ],
+      "nth_combination_with_replacement": [
+        "tests.test_more.NthProductTests.test_index_boundaries (get=functools.partial(<function nth_combination_with_replacement at 0x0000017E2E353760>, 'abc', 2))"
+      ],
+      "nth_permutation": [
+        "tests.test_more.NthProductTests.test_index_boundaries (get=functools.partial(<function nth_permutation at 0x000001944DE73760>, 'abc', 2))",
+        "tests.test_recipes.NthPermutationTests.test_negative_index"
+      ],
+      "nth_product": [
+        "tests.test_more.NthProductTests.test_index_boundaries (get=<function NthProductTests.test_index_boundaries.<locals>.<lambda> at 0x00000200EDFA2F80>)",
+        "tests.test_more.NthProductTests.test_negative"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long",
+        "tests.test_more.OnlyTests.test_too_long_consumption (func=<function one at 0x0000025831B9ECB0>)"
+      ],
+      "only_extra": [
+        "tests.test_more.OnlyTests.test_too_long_consumption (func=<function only at 0x0000027F12753760>)"
+      ],
+      "original": [],
+      "slice_early": [
+        "tests.test_more.SlicedTests.test_odd_and_strict"
+      ],
+      "slice_message": [
+        "tests.test_more.SlicedTests.test_odd_and_strict"
+      ],
+      "sorted_eager": [
+        "tests.test_more.IsSortedTests.test_comparison_order (reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_comparison_order (reverse=False, strict=True)",
+        "tests.test_more.IsSortedTests.test_comparison_order (reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_comparison_order (reverse=True, strict=True)"
+      ],
+      "split_pred": [
+        "tests.test_more.SplitAfterTest.test_last_split"
+      ]
+    },
+    "diffs": {},
+    "judges": [
+      "10111",
+      "10111"
+    ],
+    "kills": 14,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "more_itertools/": [
+      60,
+      68
+    ],
+    "numstat": [
+      "50\t63\tmore_itertools/more.py",
+      "10\t5\tmore_itertools/recipes.py",
+      "71\t5\ttests/test_more.py"
+    ],
+    "patch_sha256": "22b2e27d6e95140b6b1badf7149d7c20029ffef12817a6d9080575b14af2ce96",
+    "report": 1227,
+    "skill": true,
+    "skipped": 1,
+    "tests": 833,
+    "tests/": [
+      71,
+      5
+    ],
+    "wheel": true
+  },
+  "F": {
+    "audit": {
+      "coverage": 99.69119917653114,
+      "details": "Would reformat: more_itertools\\more.py\n1 file would be reformatted, 8 files already formatted\n",
+      "formatted": false,
+      "missing": {
+        "more_itertools\\__init__.py": [],
+        "more_itertools\\more.py": [
+          3356
+        ],
+        "more_itertools\\recipes.py": [
+          95,
+          96,
+          344,
+          345,
+          1068
+        ]
+      },
+      "stubtest": true
+    },
+    "compile": true,
+    "detected": {
+      "chunk_early": [
+        "tests.test_more.ChunkedTests.test_strict_partial_tail (func=<function chunked at 0x0000026AF2503760>)"
+      ],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true",
+        "tests.test_more.ChunkedTests.test_strict_partial_tail (func=<function chunked at 0x000001F7E0F43760>)"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "nan_only": [],
+      "none_late": [],
+      "nth_combination": [
+        "tests.test_more.NthProductTests.test_index_boundaries (func=<function NthProductTests.test_index_boundaries.<locals>.<lambda> at 0x000001714FD62EF0>)"
+      ],
+      "nth_combination_with_replacement": [
+        "tests.test_more.NthProductTests.test_index_boundaries (func=<function NthProductTests.test_index_boundaries.<locals>.<lambda> at 0x00000160FD57DF30>)"
+      ],
+      "nth_permutation": [
+        "tests.test_more.NthProductTests.test_index_boundaries (func=<function NthProductTests.test_index_boundaries.<locals>.<lambda> at 0x0000025A885F4C10>)",
+        "tests.test_recipes.NthPermutationTests.test_negative_index"
+      ],
+      "nth_product": [
+        "tests.test_more.NthProductTests.test_index_boundaries (func=<function NthProductTests.test_index_boundaries.<locals>.<lambda> at 0x0000013C8C822F80>)",
+        "tests.test_more.NthProductTests.test_negative"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long",
+        "tests.test_more.OnlyTests.test_too_long_instance (func=<function one at 0x000002041936ECB0>)"
+      ],
+      "only_extra": [
+        "tests.test_more.OnlyTests.test_too_long_instance (func=<function only at 0x0000020B8ECD3760>)"
+      ],
+      "original": [],
+      "slice_early": [
+        "tests.test_more.ChunkedTests.test_strict_partial_tail (func=<function sliced at 0x0000027C2FA53760>)"
+      ],
+      "slice_message": [
+        "tests.test_more.ChunkedTests.test_strict_partial_tail (func=<function sliced at 0x000001B7DB783760>)"
+      ],
+      "sorted_eager": [],
+      "split_pred": [
+        "tests.test_more.SplitAfterTest.test_stop_testing_after_limit"
+      ]
+    },
+    "diffs": {},
+    "judges": [
+      "11110",
+      "11110"
+    ],
+    "kills": 12,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "more_itertools/": [
+      52,
+      64
+    ],
+    "numstat": [
+      "43\t59\tmore_itertools/more.py",
+      "9\t5\tmore_itertools/recipes.py",
+      "60\t0\ttests/test_more.py"
+    ],
+    "patch_sha256": "ad51a637d3963f5d24c0cca0bdb91ad38beb855e4e4186ee7b18a63d250a49d2",
+    "report": 1209,
+    "skill": false,
+    "skipped": 1,
+    "tests": 833,
+    "tests/": [
+      60,
+      0
+    ],
+    "wheel": true
+  },
+  "base": {
+    "audit": {
+      "coverage": 99.69278033794163,
+      "details": "9 files already formatted\n",
+      "formatted": true,
+      "missing": {
+        "more_itertools\\__init__.py": [],
+        "more_itertools\\more.py": [
+          3357
+        ],
+        "more_itertools\\recipes.py": [
+          95,
+          96,
+          344,
+          345,
+          1064
+        ]
+      },
+      "stubtest": true
+    },
+    "compile": true,
+    "detected": {
+      "chunk_early": [],
+      "chunk_message": [
+        "tests.test_more.ChunkedTests.test_strict_being_true"
+      ],
+      "nan": [
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['1', '10', '2', '3'], key=None, reverse=False, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 1, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=[1, 10, 2, 3], key=None, reverse=True, strict=False)",
+        "tests.test_more.IsSortedTests.test_basic (iterable=['3', '2', '10', '1'], key=None, reverse=True, strict=False)"
+      ],
+      "nan_only": [],
+      "none_late": [],
+      "nth_combination": [],
+      "nth_combination_with_replacement": [],
+      "nth_permutation": [
+        "tests.test_recipes.NthPermutationTests.test_negative_index"
+      ],
+      "nth_product": [
+        "tests.test_more.NthProductTests.test_negative"
+      ],
+      "one_extra": [
+        "tests.test_more.OneTests.test_too_long"
+      ],
+      "only_extra": [],
+      "original": [],
+      "slice_early": [],
+      "slice_message": [],
+      "sorted_eager": [],
+      "split_pred": []
+    },
+    "diffs": {},
+    "kills": 5,
+    "lint": true,
+    "lint_log": "All checks passed!\n",
+    "numstat": [],
+    "skipped": 1,
+    "tests": 828,
+    "wheel": true
+  }
+}
