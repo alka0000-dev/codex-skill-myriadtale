@@ -1,0 +1,44 @@
+{
+  "M": {
+    "added": 24,
+    "removed": 21,
+    "test_lines": 68,
+    "chars": 679,
+    "failed": {},
+    "detected": [
+      "empty",
+      "cleanup",
+      "round",
+      "free",
+      "ahead",
+      "partial",
+      "missing",
+      "zero",
+      "channel"
+    ],
+    "iter_calls": 1,
+    "hits": 9
+  },
+  "P": {
+    "added": 22,
+    "removed": 29,
+    "test_lines": 69,
+    "chars": 747,
+    "changed": [],
+    "advice": [],
+    "detected": [
+      "title_missing",
+      "export_missing",
+      "title_none",
+      "export_none",
+      "denied",
+      "absent",
+      "finally",
+      "extra",
+      "empty",
+      "remove",
+      "pop"
+    ],
+    "hits": 11
+  }
+}
