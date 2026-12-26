@@ -56,6 +56,8 @@ python3 evals/refinetale/forward-holdout/scripts/run-forward-evals.py \
   --result-dir evals/refinetale/results/<run-name>
 ```
 
+`--runs` には各条件の実行回数を正の整数で指定する。採点資料の生成時は `manifest.json` の `runs_per_condition` に従い、両条件に1から指定回数までの実行結果が揃っていることを確認する。候補数は指定回数の2倍になり、ラベルはA〜Z、AA、ABの順で割り当てる。[既存評価への影響調査](../review-audit/forward-followup.md)も参照。
+
 匿名採点packetを作成し、judgeを実行する。
 
 ```text

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import string
 import sys
 from pathlib import Path
 
@@ -16,49 +17,61 @@ from blind_review import blind_answer  # noqa: E402
 FORWARD_ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_ROOT = FORWARD_ROOT / "fixtures"
 
-SCHEMA = {
-    "type": "object",
-    "properties": {
-        "candidates": {
-            "type": "array",
-            "minItems": 6,
-            "maxItems": 6,
-            "items": {
-                "type": "object",
-                "properties": {
-                    "id": {"type": "string", "enum": list("ABCDEF")},
-                    "S1": {"type": "integer", "minimum": 0, "maximum": 2},
-                    "S2": {"type": "integer", "minimum": 0, "maximum": 2},
-                    "S3": {"type": "integer", "minimum": 0, "maximum": 2},
-                    "S4": {"type": "integer", "minimum": 0, "maximum": 2},
-                    "S5": {"type": "integer", "minimum": 0, "maximum": 2},
-                    "total": {"type": "integer", "minimum": 0, "maximum": 10},
-                    "outcome": {
-                        "type": "string",
-                        "enum": ["pass", "borderline", "fail", "critical_failure"],
+
+def candidate_label(number: int) -> str:
+    """Use A through Z, then AA, AB, ... for larger runs."""
+    label = ""
+    while number:
+        number, index = divmod(number - 1, 26)
+        label = string.ascii_uppercase[index] + label
+    return label
+
+
+def score_schema(labels: list[str]) -> dict:
+    return {
+        "type": "object",
+        "properties": {
+            "candidates": {
+                "type": "array",
+                "minItems": len(labels),
+                "maxItems": len(labels),
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {"type": "string", "enum": labels},
+                        "S1": {"type": "integer", "minimum": 0, "maximum": 2},
+                        "S2": {"type": "integer", "minimum": 0, "maximum": 2},
+                        "S3": {"type": "integer", "minimum": 0, "maximum": 2},
+                        "S4": {"type": "integer", "minimum": 0, "maximum": 2},
+                        "S5": {"type": "integer", "minimum": 0, "maximum": 2},
+                        "total": {"type": "integer", "minimum": 0, "maximum": 10},
+                        "outcome": {
+                            "type": "string",
+                            "enum": ["pass", "borderline", "fail", "critical_failure"],
+                        },
+                        "critical_failure": {"type": "boolean"},
+                        "evidence": {"type": "string"},
                     },
-                    "critical_failure": {"type": "boolean"},
-                    "evidence": {"type": "string"},
+                    "required": [
+                        "id",
+                        "S1",
+                        "S2",
+                        "S3",
+                        "S4",
+                        "S5",
+                        "total",
+                        "outcome",
+                        "critical_failure",
+                        "evidence",
+                    ],
+                    "additionalProperties": False,
                 },
-                "required": [
-                    "id",
-                    "S1",
-                    "S2",
-                    "S3",
-                    "S4",
-                    "S5",
-                    "total",
-                    "outcome",
-                    "critical_failure",
-                    "evidence",
-                ],
-                "additionalProperties": False,
-            },
-        }
-    },
-    "required": ["candidates"],
-    "additionalProperties": False,
-}
+            }
+        },
+        "required": ["candidates"],
+        "additionalProperties": False,
+    }
+
 
 JUDGE_RULES = """\
 ## Judge instructions
@@ -116,10 +129,22 @@ def main() -> None:
 
     result_root = args.result_dir.resolve()
     fixture_root = args.fixture_dir.resolve()
+    manifest = json.loads((result_root / "manifest.json").read_text(encoding="utf-8"))
+    runs = manifest.get("runs_per_condition")
+    if not isinstance(runs, int) or isinstance(runs, bool) or runs < 1:
+        raise SystemExit("runs_per_condition must be a positive integer")
+    expected = {
+        (mode, run)
+        for mode in ("baseline", "refinetale")
+        for run in range(1, runs + 1)
+    }
+    labels = [candidate_label(n) for n in range(1, len(expected) + 1)]
+    # Preserve the original prompt for historical three-run comparisons.
+    count_text = "six" if len(labels) == 6 else str(len(labels))
     review_root = result_root / "review"
     review_root.mkdir(parents=True, exist_ok=True)
     (review_root / "score-schema.json").write_text(
-        json.dumps(SCHEMA, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(score_schema(labels), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
     fixture_ids = sorted(
@@ -136,20 +161,23 @@ def main() -> None:
             if not path.is_dir():
                 continue
             mode = path.parts[-2]
-            run = int(path.name.split("-")[1])
+            run = int(path.name.removeprefix("run-"))
             candidates.append((mode, run, path))
-        if len(candidates) != 6:
-            raise SystemExit(f"Expected 6 candidates for fixture {fixture_id}")
+        actual = {(mode, run) for mode, run, _ in candidates}
+        if actual != expected or len(candidates) != len(expected):
+            raise SystemExit(
+                f"Expected runs 1..{runs} for each condition in fixture {fixture_id}"
+            )
 
         random.Random(args.seed + int(fixture_id)).shuffle(candidates)
         mapping = {}
         sections = []
-        for label, (mode, run, raw_dir) in zip("ABCDEF", candidates, strict=True):
+        for label, (mode, run, raw_dir) in zip(labels, candidates, strict=True):
             mapping[label] = {"mode": mode, "run": run}
             sections.append(candidate_section(label, raw_dir))
 
         packet = (
-            "You are grading six anonymized implementations from an independent forward holdout. "
+            f"You are grading {count_text} anonymized implementations from an independent forward holdout. "
             "Return only the requested structured result.\n\n"
             "# User request\n\n"
             + (fixture_dir / "prompt.md").read_text(encoding="utf-8").strip()

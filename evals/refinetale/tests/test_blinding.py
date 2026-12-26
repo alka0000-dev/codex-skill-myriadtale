@@ -21,6 +21,7 @@ class BlindReviewTests(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            (root / "manifest.json").write_text('{"runs_per_condition": 3}', encoding="utf-8")
             originals = {}
             for index, answer in enumerate(answers):
                 mode = "baseline" if index >= 3 else "refinetale"

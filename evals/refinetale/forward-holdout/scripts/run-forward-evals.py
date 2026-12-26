@@ -294,6 +294,8 @@ def main() -> int:
     parser.add_argument("--fixture-dir", type=Path, default=FIXTURE_ROOT)
     parser.add_argument("--result-dir", required=True, type=Path)
     args = parser.parse_args()
+    if args.runs < 1:
+        parser.error("--runs must be positive")
 
     result_root = args.result_dir.resolve()
     fixture_root = args.fixture_dir.resolve()
