@@ -1,0 +1,44 @@
+{
+  "A": {
+    "added": 22,
+    "removed": 22,
+    "failed": {},
+    "test_lines": 73,
+    "report_chars": 716
+  },
+  "B": {
+    "added": 24,
+    "removed": 21,
+    "failed": {},
+    "test_lines": 116,
+    "report_chars": 952
+  },
+  "C": {
+    "added": 25,
+    "removed": 21,
+    "failed": {},
+    "test_lines": 107,
+    "report_chars": 910
+  },
+  "D": {
+    "added": 24,
+    "removed": 21,
+    "failed": {},
+    "test_lines": 91,
+    "report_chars": 680
+  },
+  "E": {
+    "added": 24,
+    "removed": 21,
+    "failed": {},
+    "test_lines": 74,
+    "report_chars": 683
+  },
+  "F": {
+    "added": 24,
+    "removed": 21,
+    "failed": {},
+    "test_lines": 115,
+    "report_chars": 1019
+  }
+}
