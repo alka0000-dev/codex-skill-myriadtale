@@ -93,7 +93,7 @@ def read_verify_config(fixture_dir: Path) -> dict:
     return config
 
 
-def initialize_git(workspace: Path) -> None:
+def initialize_git(workspace: Path) -> str:
     subprocess.run(["git", "init", "-q"], cwd=workspace, check=True)
     subprocess.run(["git", "add", "-A"], cwd=workspace, check=True)
     subprocess.run(
@@ -110,6 +110,9 @@ def initialize_git(workspace: Path) -> None:
         cwd=workspace,
         check=True,
     )
+    return subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=workspace, text=True
+    ).strip()
 
 
 def install_skill(workspace: Path) -> None:
@@ -157,7 +160,7 @@ def run_verification(workspace: Path, config: dict) -> dict:
     return result
 
 
-def collect_diff(workspace: Path) -> str:
+def collect_diff(workspace: Path, baseline: str) -> str:
     subprocess.run(["git", "add", "-N", "-A"], cwd=workspace, check=True)
     completed = subprocess.run(
         [
@@ -165,7 +168,7 @@ def collect_diff(workspace: Path) -> str:
             "diff",
             "--no-ext-diff",
             "--binary",
-            "HEAD",
+            baseline,
             "--",
             ".",
             ":(exclude).agents",
@@ -180,12 +183,12 @@ def collect_diff(workspace: Path) -> str:
     return completed.stdout
 
 
-def restore_verification_assets(workspace: Path) -> None:
+def restore_verification_assets(workspace: Path, baseline: str, source: Path) -> None:
     paths = ["tests"]
-    if (workspace / "verify.json").exists():
+    if (source / "verify.json").is_file():
         paths.append("verify.json")
     subprocess.run(
-        ["git", "restore", "--source=HEAD", "--", *paths],
+        ["git", "restore", f"--source={baseline}", "--", *paths],
         cwd=workspace,
         check=True,
     )
@@ -208,7 +211,7 @@ def run_task(
     with tempfile.TemporaryDirectory(prefix="refinetale-forward-run-") as temporary:
         workspace = Path(temporary) / "workspace"
         shutil.copytree(fixture_dir / "workspace", workspace)
-        initialize_git(workspace)
+        baseline = initialize_git(workspace)
         if task.mode == "refinetale":
             install_skill(workspace)
 
@@ -237,8 +240,8 @@ def run_task(
             check=False,
         )
         finished_at = dt.datetime.now(dt.timezone.utc)
-        diff = collect_diff(workspace)
-        restore_verification_assets(workspace)
+        diff = collect_diff(workspace, baseline)
+        restore_verification_assets(workspace, baseline, fixture_dir / "workspace")
         verification = run_verification(workspace, verify_config)
 
     (output_dir / "events.jsonl").write_text(completed.stdout, encoding="utf-8")
