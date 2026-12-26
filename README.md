@@ -27,6 +27,24 @@ $accordtale 以下の要件メモから、このリポジトリのParent Issue�
 
 `accordtale` は、タイトル案とMermaidシーケンス図付きのMarkdown本文案を提示します。起草に必要な手順はSkill内に記載しています。
 
+## 既存コードをリファクタリングする
+
+[RecastTale](skills/recasttale/SKILL.md) は、既存の振る舞いを保ちながら、コードを理解したり変更したりするときの負担を減らします。[RefineTale](https://github.com/alka0000-dev/codex-skill-refinetale) の設計方針を取り入れ、単独で使えます。
+
+Codex で `$recasttale` が候補に出ない場合は、依頼に `skills/recasttale/SKILL.md` のパスを指定してください。
+
+調査だけを依頼すると、ファイルを編集せずに改善案や現状を維持する理由を返します。
+
+```text
+$recasttale 注文処理の重複を調べて、共通化すべき箇所を提案してください。
+```
+
+変更を依頼すると、対象を絞って編集し、変更前後の検証結果と未確認の点を報告します。
+
+```text
+$recasttale 注文を保存する関数のネストを浅くしてください。保存に失敗した場合の通知の有無も確認してください。
+```
+
 ## 開発プロセスとSkillの更新
 
 開発プロセスの正本は `docs/workflow.md` です。
