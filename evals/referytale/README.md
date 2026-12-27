@@ -20,6 +20,8 @@
 
 [事実確認手順の3条件比較](fidelity-comparison-2026-12-27/README.md)では、既存3題と新規3題の計18原稿を監査し、読者の自由回答288件を採点した。
 
+[事実確認手順の回帰テストと最終レビュー](regression-2026-12-27/README.md)では、旧入力を含む93件と読者回答216件を検証した。
+
 ## 実行方法
 
 以下はMyriadTaleのルートで実行する。評価ランナーのテストは `node --test evals/referytale/run-evals.test.mjs` で実行できる。
