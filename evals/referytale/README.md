@@ -14,6 +14,8 @@
 
 [文書別指針の3条件比較](document-comparison-2026-12-27/README.md)では、6問を追加し、計72原稿を匿名で採点した。
 
+[読者の理解度と正確性の比較](reader-comprehension-2026-12-27/README.md)では、新規9資料から作った原稿を使い、AI読者の自由回答144件を評価した。
+
 ## 実行方法
 
 以下はMyriadTaleのルートで実行する。評価ランナーのテストは `node --test evals/referytale/run-evals.test.mjs` で実行できる。
