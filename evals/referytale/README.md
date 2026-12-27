@@ -12,6 +12,8 @@
 
 [業務文書・仕様書・インタビュー記事の比較](document-holdout-2026-12-27/README.md)では、事実への忠実さと読みやすさを分けて評価した。
 
+[文書別指針の3条件比較](document-comparison-2026-12-27/README.md)では、6問を追加し、計72原稿を匿名で採点した。
+
 ## 実行方法
 
 以下はMyriadTaleのルートで実行する。評価ランナーのテストは `node --test evals/referytale/run-evals.test.mjs` で実行できる。
