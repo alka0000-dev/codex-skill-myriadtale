@@ -1,4 +1,4 @@
 interface:
   display_name: "ReferyTale"
-  short_description: "事実・語彙・人物の声を保ち、AI臭さのない自然な日本語へ整える"
+  short_description: "資料や発言に忠実なまま、読者が要点をつかめる日本語に整える"
   default_prompt: "Use $referytale to preserve the source material, vocabulary, and voice while making this Japanese writing feel natural."
