@@ -1,0 +1,386 @@
+{
+  "B11": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "control",
+    "note": "冒頭で未決定と会議時刻が目に入り、配布済みの98％が何を指すかも分かる。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "control",
+      "note": "既報の98％が何を指すか分かり、未実施分を含む進捗と区別できる。"
+    }
+  },
+  "B12": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "tie",
+    "note": "どちらも最初の二文で未決定と判断時刻が分かり、PMの意向は別段落で読める。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "control",
+      "note": "PMの希望と会議の判断基準を明示的に区別している。"
+    }
+  },
+  "B21": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "tie",
+    "note": "どちらも購入日で判断するよう冒頭で促し、7月購入品の扱いをすぐに示している。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "tie",
+      "note": "購入日を起点に、7月購入品の扱いと店舗別の手順をどちらもすぐに追える。"
+    }
+  },
+  "B22": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "control",
+    "note": "端末停止時の対応が独立した項目で、停止中の受付から復旧後の処理まで拾いやすい。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "control",
+      "note": "端末停止中の受付と復旧後の対応を独立した一項で確認できる。"
+    }
+  },
+  "B31": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "control",
+    "note": "見出しで再送を控える必要が分かり、対象を送信時間帯で判断できる。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "control",
+      "note": "見出しで再送を控える必要が分かり、本文で対象時間帯を特定できる。"
+    }
+  },
+  "B32": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "control",
+    "note": "再送を控える依頼が独立して目立ち、直前の時間帯と照合しやすい。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "control",
+      "note": "再送を控える対象と期限が独立した段落で目に入る。"
+    }
+  },
+  "B41": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "tie",
+    "note": "どちらも冒頭で解約費を除く増減が分かり、表の後で解約費と試用者数の確認状況を追える。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "control",
+      "note": "初年度と翌年以降の金額が並び、評価割合を知るための確認事項も明示されている。"
+    }
+  },
+  "B42": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "control",
+    "note": "年度別の差額を表で直接比較でき、解約費の有無と金額という確認点も具体的。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "control",
+      "note": "年度別の差額を表で直接比較でき、解約費の確認内容も具体的。"
+    }
+  },
+  "S11": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "tie",
+    "note": "どちらも指定方法と処理を同じ順で対照でき、未決事項も表の直下にある。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "tie",
+      "note": "入力ごとの処理と未決の例外を同じ順序で確認できる。"
+    }
+  },
+  "S12": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "control",
+    "note": "長さ判定の行から空白だけの入力を明示的に外し、未決の扱いを別項目で探せる。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "control",
+      "note": "長さ判定の行から空白だけの入力を除き、未決事項として別に示している。"
+    }
+  },
+  "S21": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "tie",
+    "note": "どちらも保全中の一律禁止を先に示し、保全外の権限を同じ表で確認できる。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "control",
+      "note": "権限未決の監査者も保全中は削除不可と明示している。"
+    }
+  },
+  "S22": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "control",
+    "note": "最優先の判定条件と公開済みの列で所有者を区別しないことが明示されている。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "control",
+      "note": "法務保全を先に判定し、公開済みなら所有者を問わないことが明確。"
+    }
+  },
+  "S31": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "tie",
+    "note": "表でも番号順の手順でも、各タイムアウトからの待ち時間と最終通知の条件を追える。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "tie",
+      "note": "どちらも直前のタイムアウトからの待ち時間と最後の通知条件を順に追える。"
+    }
+  },
+  "S32": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "tie",
+    "note": "どちらも共通の終了条件を先に示し、各待ち時間の起点と通知のタイミングが明確。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "tie",
+      "note": "実行ごとの待機条件と途中終了の条件はどちらでも明確。"
+    }
+  },
+  "S41": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "tie",
+    "note": "どちらも法人の例外を期間の直後に置き、件数上限と区別できる。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "tie",
+      "note": "どちらも法人の例外が日数だけにかかり、件数上限と区別できる。"
+    }
+  },
+  "S42": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "tie",
+    "note": "どちらも法人の期間を示した後に、共通の件数上限を独立した文で示している。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "tie",
+      "note": "法人の対象期間と共通の件数上限はどちらでも読み分けられる。"
+    }
+  },
+  "I11": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "control",
+    "note": "手伝いから就職までが一文でつながり、見出しで触れた緊張の理由を本人の言葉で読める。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "tie",
+      "note": "どちらも店を手伝い始めてから就職するまでの経緯と本人の言葉を追える。"
+    }
+  },
+  "I12": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "control",
+    "note": "店での仕事について話すという導入があり、経歴から本人の言葉への移り方が自然。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "control",
+      "note": "店での仕事を話題にする一文が、経歴から本人の言葉への橋渡しになる。"
+    }
+  },
+  "I21": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "skill",
+    "note": "見出しと結びの「かな」が呼応し、本人がためらいながら変化を語る調子が一貫している。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "skill",
+      "note": "見出しの「かな」が本文末の控えめな語りと自然につながる。"
+    }
+  },
+  "I22": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "tie",
+    "note": "どちらも問いを自分の言葉で受け直し、一呼吸置いて小さな変化を語っている。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "tie",
+      "note": "どちらも深呼吸の後の間や変化を言い切らない口調が自然。"
+    }
+  },
+  "I31": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "control",
+    "note": "冒頭で試した班が分かり、最後の遠藤の問いに地の文が答える流れを追いやすい。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "control",
+      "note": "導入で試行した班が分かり、二人の立場を把握してから対話を読める。"
+    }
+  },
+  "I32": {
+    "order": [
+      "control",
+      "skill"
+    ],
+    "verdict": "tie",
+    "note": "どちらも発言者が明確で、遠藤の推測と記事側の補足を区別しやすい。",
+    "reverse": {
+      "order": [
+        "skill",
+        "control"
+      ],
+      "verdict": "skill",
+      "note": "「夕方のまま」が朝に変更した班との違いを自然に伝え、李の発言にもつながる。"
+    }
+  },
+  "I41": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "control",
+    "note": "「その三枚」が前日の作業と作品に使うかどうかの話をつないでいる。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "control",
+      "note": "「その三枚」で切り取った模様から作品に使うかどうかへ自然につながる。"
+    }
+  },
+  "I42": {
+    "order": [
+      "skill",
+      "control"
+    ],
+    "verdict": "control",
+    "note": "「取材の前日」とあるので、後から図録を読む人にも三枚を切り取った時点が分かる。",
+    "reverse": {
+      "order": [
+        "control",
+        "skill"
+      ],
+      "verdict": "control",
+      "note": "「取材の前日」とあるので、図録を読む時点に左右されず作業の日が分かる。"
+    }
+  }
+}

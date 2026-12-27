@@ -2,7 +2,7 @@
 
 *Countless tales, endless possibilities.*
 
-myriadtaleは、AIを利用した開発のためのSkills、Hooks、テンプレート、ワークフローを管理するプロジェクトです。要件整理、Issue・ADR・シーケンス図の作成、実装、レビューまでを、人間とAIが共通の手順で進められるようにします。
+myriadtaleは、AIを利用した開発と文章作成のためのSkills、Hooks、テンプレート、ワークフローを管理するプロジェクトです。要件整理、Issue・ADR・シーケンス図の作成、実装、レビューまでを、人間とAIが共通の手順で進められるようにします。
 
 ## はじめ方
 
@@ -21,6 +21,7 @@ myriadtaleは、AIを利用した開発のためのSkills、Hooks、テンプレ
 | --- | --- |
 | 要件に合わせて機能を追加・修正する、または実装をレビューする | [`$refinetale`](skills/refinetale/README.md) |
 | 既存の振る舞いを保ちながら、コードの改善案を調べる、または変更して検証する | [`$recasttale`](skills/recasttale/README.md) |
+| 書き手の事実や語り口を保って日本語の文章を作成・推敲する | [`$referytale`](skills/referytale/README.md) |
 
 ## 機能を実装・レビューする
 
@@ -39,6 +40,16 @@ $recasttale 注文を保存する関数のネストを浅くしてください�
 ```
 
 [RecastTaleの使い方](skills/recasttale/README.md) では、調査と変更の依頼例、検証結果の読み方、RefineTaleとの使い分けを紹介しています。
+
+## 日本語の文章を作成・推敲する
+
+[ReferyTale](skills/referytale/README.md) は、メモや原稿にない経験や意見を足さず、書き手の語彙や視点を保ちながら文章を整えます。
+
+```text
+$referytale この原稿の語り口を残しながら、重複した説明を整理してください。
+```
+
+[評価方法と結果](evals/referytale/README.md)も参照できます。
 
 ## 開発プロセスとSkillの更新
 
