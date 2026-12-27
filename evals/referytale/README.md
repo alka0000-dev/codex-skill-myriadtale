@@ -8,6 +8,8 @@
 
 [指示整理前後の3条件比較](comparison-2026-12-27/README.md)は、以下のランナーによる過去の評価とは別に記録している。
 
+[新規の実務執筆12課題での比較](writing-holdout-2026-12-27/README.md)には、課題、全48回答、匿名採点結果を収録している。
+
 ## 実行方法
 
 以下はMyriadTaleのルートで実行する。評価ランナーのテストは `node --test evals/referytale/run-evals.test.mjs` で実行できる。
