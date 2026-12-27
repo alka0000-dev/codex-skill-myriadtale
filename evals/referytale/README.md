@@ -10,6 +10,8 @@
 
 [新規の実務執筆12課題での比較](writing-holdout-2026-12-27/README.md)には、課題、全48回答、匿名採点結果を収録している。
 
+[業務文書・仕様書・インタビュー記事の比較](document-holdout-2026-12-27/README.md)では、事実への忠実さと読みやすさを分けて評価した。
+
 ## 実行方法
 
 以下はMyriadTaleのルートで実行する。評価ランナーのテストは `node --test evals/referytale/run-evals.test.mjs` で実行できる。
