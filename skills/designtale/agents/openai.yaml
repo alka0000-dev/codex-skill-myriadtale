@@ -1,0 +1,4 @@
+interface:
+  display_name: "DesignTale"
+  short_description: "目的に合わせてUIを設計し、文言・配置・操作の一貫性を整える"
+  default_prompt: "$designtale 予約一覧から空き状況を確認して予約できる画面を、PCとスマホ向けに設計してください。"

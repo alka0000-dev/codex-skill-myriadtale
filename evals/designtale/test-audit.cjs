@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict')
+const {chromium}=require('playwright-core')
+const audit=require('../../skills/designtale/scripts/audit.cjs')
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome'})
+ try{
+ const page=await b.newPage({viewport:{width:390,height:844},offline:true})
+ await page.setContent('<!doctype html><style>body{margin:0}input{border:1px solid red;outline:2px solid blue}button{position:absolute;top:450px}</style><div style="width:500px;height:5px"></div><input id="i" aria-invalid="true"><button>Next</button><img src="data:image/png,invalid">')
+ await page.focus('input')
+ assert.deepEqual((await audit.inspect(page)).issues,['page-overflow','i: check-label','i: check-error-focus','image-unavailable'])
+ const sample=await audit.compact(page,['#i','button'],{settle:20})
+ assert.deepEqual(sample.map(x=>x.missing),[[],['button']])
+ assert.equal(page.viewportSize().height,844)
+ await page.setContent('<!doctype html><label>数量<input></label><button>Next</button><div style="position:fixed;inset:0"></div>')
+ assert.deepEqual((await audit.inspect(page)).issues,[])
+ assert.deepEqual((await audit.compact(page,['input','button','#gone'],{settle:20}))[0].missing,['input','button','#gone'])
+ await assert.rejects(audit.compact(page,['['],{settle:10}))
+ assert.equal(page.viewportSize().height,844)
+ console.log('audit checks OK')
+ }finally{await b.close()}
+})()
