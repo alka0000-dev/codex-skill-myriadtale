@@ -22,6 +22,17 @@ myriadtaleは、AIを利用した開発と文章作成のためのSkills、Hooks
 | 要件に合わせて機能を追加・修正する、または実装をレビューする | [`$refinetale`](skills/refinetale/README.md) |
 | 既存の振る舞いを保ちながら、コードの改善案を調べる、または変更して検証する | [`$recasttale`](skills/recasttale/README.md) |
 | 書き手の事実や語り口を保って日本語の文章を作成・推敲する | [`$referytale`](skills/referytale/README.md) |
+| UIを設計・改善する、または画面をレビューする | [`$designtale`](skills/designtale/README.md) |
+
+## UIを設計・改善する
+
+[DesignTale](skills/designtale/README.md) は、利用者の作業に合わせて画面を設計し、10原則に沿って文言、配置、操作時の表示を整えます。
+
+```text
+$designtale 予約一覧から空き時間を選べる画面を、PCとスマホ向けに設計してください。
+```
+
+[DesignTale 1.0.0 の評価方法と結果](evals/designtale/README.md)も参照できます。
 
 ## 機能を実装・レビューする
 
